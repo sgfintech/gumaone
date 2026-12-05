@@ -2,19 +2,11 @@ import React from "react";
 import Photo from "./Photo";
 import { Stagger, Item } from "./Payong";
 import { PHOTOS } from "@/lib/photos";
-import { APPS } from "@/lib/apps";
-import CountUp from "./CountUp";
 
 const scrollTo = (href) => document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
 
 /* Who we are, on one inset panel, with the street-cart photograph cut to the payong. */
 export default function Bayanihan() {
-  const live = APPS.filter((a) => a.status === "live" || a.status === "beta").length;
-  const facts = [
-    [String(APPS.length), "apps under the umbrella"],
-    [String(live), "live or in beta today"],
-    ["1", "account, wallet and login"],
-  ];
   return (
     <section id="kami" className="bg-white px-3 md:px-5 scroll-mt-24">
       <div className="relative overflow-hidden bg-sun text-night rounded-none">
@@ -38,14 +30,6 @@ export default function Bayanihan() {
             <Item as="h3" className="mt-12 t-lead">Our problems, not another country’s</Item>
             <Item as="p" className="mt-3">
               We also know why OFWs can’t be sure where their remittance went. Those are the problems Guma One solves, from Porac, Pampanga.
-            </Item>
-            <Item as="dl" className="mt-12 grid grid-cols-3 gap-4">
-              {facts.map(([v, l]) => (
-                <div key={l}>
-                  <dt className="display t-head"><CountUp to={Number(v)} /></dt>
-                  <dd className="mt-1 t-small font-semibold leading-snug">{l}</dd>
-                </div>
-              ))}
             </Item>
             <Item>
               <button onClick={() => scrollTo("#contact")} className="mt-12 rounded-full bg-night text-white px-7 py-4 font-semibold transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.98]">

@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import Photo from "./Photo";
 import { Stagger, Item } from "./Payong";
-import { APPS, FOR_WHOM, STATUS } from "@/lib/apps";
+import { APPS, FOR_WHOM, STATUS, MARQUEE_LOGOS } from "@/lib/apps";
 
 /*
   The one live thing on the page: the visitor says who they are and the apps
@@ -18,15 +18,21 @@ const CHOICES = [
   { key: "makina", label: "The engine itself" },
 ];
 
-const STATUS_TONE = { live: "text-leaf", beta: "text-leaf", building: "text-sunink", soon: "text-slate2" };
+const STATUS_TONE = { live: "text-leaf", beta: "text-leaf", building: "text-night-3", soon: "text-slate2" };
 
 function AppRow({ app }) {
   const isAvailable = (app.status === "live" || app.status === "beta") && !!app.url;
   const Wrapper = "a";
+  const logo = app.image?.startsWith("/logos/") ? MARQUEE_LOGOS[app.key] || app.image : null;
   const props = isAvailable ? { href: app.url, target: "_blank", rel: "noopener" } : { href: `/apps/${app.key}` };
   return (
-    <Wrapper {...props} className="group grid grid-cols-[72px_1fr] gap-x-5 items-start">
-      <Photo src={app.image} alt={app.alt} shape="payong" className="w-[72px] aspect-[6/5] mt-1" imgClassName="transition-transform duration-500 group-hover:scale-110" />
+    <Wrapper {...props} className={`group grid gap-x-5 items-start ${logo ? "grid-cols-1" : "grid-cols-[72px_1fr]"}`}>
+      {logo ? (
+        /* Brand marks are shown whole (trimmed, no payong crop) above the name. */
+        <img src={logo} alt={`${app.name} logo`} loading="lazy" decoding="async" className="block h-10 w-auto max-w-[220px] object-contain object-left mb-3 transition-transform duration-500 origin-left group-hover:scale-105" />
+      ) : (
+        <Photo src={app.image} alt={app.alt} shape="payong" className="w-[72px] aspect-[6/5] mt-1" imgClassName="transition-transform duration-500 group-hover:scale-110" />
+      )}
       <div className="min-w-0">
         <div className="flex items-baseline justify-between gap-4">
           <h4 className="font-semibold text-night group-hover:text-sunink transition-colors">

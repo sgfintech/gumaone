@@ -1,5 +1,5 @@
 /*
-  The Guma One app registry — single source of truth for the landing page.
+  The Guma One app registry: single source of truth for the landing page.
 
   Every card on the home page, every footer link and the sitemap-ish lists
   come from here. To add an app: append an object; to relaunch one: change
@@ -39,13 +39,14 @@ export const CATEGORIES = [
 export const APPS = [
   {
     key: "gumakart",
-    pitch: "Turn chats into checkouts—and sellers into businesses.",
+    pitch: "Turn chats into checkouts, and sellers into real businesses.",
     forWhom: "tindahan",
     name: "Guma Kart",
     category: "commerce",
     categoryLabel: "Commerce platform",
     tagline: "Turn social selling into scalable commerce.",
-    description: "Give Filipino merchants one simpler path from customer inquiry to payment and delivery—without forcing them to abandon the channels where they already sell.",
+    description: "Your customers already message you on Facebook and Viber. Guma Kart turns those chats into an order, a payment link and a delivery, without making you leave the apps you already sell on.",
+
     status: "beta",
     url: "https://kart.guma.one",
     image: pexels(37212313),
@@ -56,7 +57,7 @@ export const APPS = [
   },
   {
     key: "kuyaeddie",
-    pitch: "Local help, made accessible—even from abroad.",
+    pitch: "Local help you can book, even from abroad.",
     forWhom: "bahay",
     name: "Kuya Eddie",
     category: "marketplace",
@@ -95,7 +96,8 @@ export const APPS = [
     category: "print",
     categoryLabel: "Print SaaS (PMOS)",
     tagline: "The operating system for independent print shops.",
-    description: "Help printers manage quotations, jobs and customer follow-up in one workflow—reducing administrative friction and improving capacity to serve buyers.",
+    description: "Quotes, jobs and customer follow-ups in one place, so a small print shop spends less time on paperwork and more time printing.",
+
     status: "building",
     url: "https://frontdesk.guma.one",
     image: "/logos/gumaprint.png",
@@ -111,7 +113,8 @@ export const APPS = [
     category: "commerce",
     categoryLabel: "Point of sale",
     tagline: "Smarter checkout. Clearer inventory. Stronger margins.",
-    description: "Equip small retailers and food businesses with practical point-of-sale, stock visibility and resilient operations—without enterprise-level complexity.",
+    description: "Point of sale and stock tracking for small shops and food stalls, without the cost and complexity of enterprise systems.",
+
     status: "building",
     url: "https://veyronpos.guma.one",
     image: pexels(12935081),
@@ -127,10 +130,11 @@ export const APPS = [
     category: "logistics",
     categoryLabel: "Delivery & mobility",
     tagline: "Local delivery infrastructure beyond big cities.",
-    description: "Enable merchants, riders and households to coordinate affordable local fulfillment—helping direct-to-consumer businesses reach customers outside major urban centers.",
+    description: "Affordable local delivery for merchants, riders and households outside the big cities, so a seller in Porac can reach a buyer in the next town.",
+
     status: "building",
     url: "https://bayango.guma.one",
-    image: "/logos/bayango.png",
+    image: "/logos/bayango-logo-lockup.png",
     alt: "Delivery rider passing a flower shop in Manila",
     credit: "Visionsofnico / Pexels",
     gradient: "from-lime-600 to-green-800",
@@ -169,7 +173,7 @@ export const APPS = [
   },
   {
     key: "farmmer",
-    pitch: "Let farmers earn from the market—not just the farmgate.",
+    pitch: "Let farmers earn from the market, not just the farmgate.",
     forWhom: "bahay",
     name: "FARMMER",
     category: "marketplace",
@@ -240,7 +244,8 @@ export const APPS = [
     category: "intelligence",
     categoryLabel: "Creative & agent studio",
     tagline: "Useful AI workflows without an AI department.",
-    description: "Give merchants accessible tools to create marketing content, customer assistants and repeatable workflows—with human review and control.",
+    description: "Make marketing posts, customer chat assistants and repeat workflows yourself. A person reviews anything important before it goes out.",
+
     status: "soon",
     url: null,
     image: "/logos/aistudio.png",
@@ -259,8 +264,8 @@ export const APPS = [
     description: "Plan a multi-category marketplace with transparent delivered-price comparisons, seller intelligence and direct channels for local producers.",
     status: "soon",
     url: null,
-    image: pexels(5632402),
-    alt: "Customer browsing an online marketplace",
+    image: "/logos/gumalo.webp",
+    alt: "GUMALO brand logo",
     gradient: "from-orange-500 to-purple-700",
   },
   {
@@ -286,7 +291,8 @@ export const APPS = [
     category: "marketplace",
     categoryLabel: "Solar advisory marketplace",
     tagline: "AI-assisted solar advice. Human-led installation.",
-    description: "Help households and small businesses assess potential solar savings, compare proposals and connect directly with qualified installers—without promising guaranteed returns.",
+    description: "See what solar could save your home or shop, compare installer proposals side by side and deal with qualified installers directly. No promises of guaranteed returns.",
+
     status: "building",
     url: null,
     image: "/logos/solarekta.png",
@@ -304,7 +310,7 @@ export const MARQUEE_PHOTOS = {
   printair: pexels(9550363),
   gumaprint: pexels(9550363),
   veyron: pexels(12935081),
-  bayango: pexels(33634164),
+  bayango: "/photos/bayango-rider-800.webp",
   rekta: pexels(37441565),
   seafoodsgo: pexels(23106805),
   farmmer: pexels(36033665),
@@ -318,9 +324,13 @@ export const MARQUEE_PHOTOS = {
 };
 
 export const MARQUEE_LOGOS = {
+  gumakart: "/logos/marquee-gumakart.webp",
+  kuyaeddie: "/logos/marquee-kuyaeddie.webp",
+  printair: "/logos/marquee-printair.webp",
+  gumalo: "/logos/marquee-gumalo-h.webp",
   gumaprint: "/logos/marquee-gumaprint.webp",
   veyron: "/logos/marquee-veyron.webp",
-  bayango: "/logos/marquee-bayango.webp",
+  bayango: "/logos/marquee-bayango-wordmark.webp",
   rekta: "/logos/marquee-rekta.webp",
   seafoodsgo: "/logos/marquee-seafoodsgo.webp",
   farmmer: "/logos/marquee-farmmer.webp",

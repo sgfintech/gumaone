@@ -8,7 +8,7 @@ const PEOPLE = [
     photo: PHOTOS.tindera,
     tile: "bg-sun",
     who: "Aling Nena, market vendor",
-    body: "A seller should be able to turn a customer inquiry into a clear order, payment request and delivery plan—without juggling disconnected tools.",
+    body: "A seller should be able to turn an inquiry into an order, a payment request and a delivery plan without juggling five different apps.",
     apps: "Guma Kart, Veyron POS, GumaPrint",
   },
   {
@@ -32,9 +32,9 @@ export default function ParaKanino() {
     <section id="para-kanino" className="bg-tone text-night scroll-mt-24">
       <div className="max-w-7xl mx-auto px-6 py-24 md:py-40 grid lg:grid-cols-12 gap-12 lg:gap-6">
         <Stagger className="lg:col-span-12 lg:flex lg:items-end lg:justify-between lg:gap-10">
-          <Item as="h2" className="t-head max-w-[16ch]">Built around real customers.</Item>
+          <Item as="h2" className="t-head max-w-[16ch]">Built for people like these.</Item>
           <Item as="p" className="mt-6 lg:mt-0 text-night max-w-[40ch]">
-            Not for Silicon Valley. Every app is made for a real person with a real problem.
+            Three of the people we design for. The names are illustrative; the problems are real, and they are why each app exists.
           </Item>
         </Stagger>
 

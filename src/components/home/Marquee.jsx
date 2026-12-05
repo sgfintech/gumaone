@@ -14,14 +14,14 @@ export default function Marquee() {
           return (
             <div key={`${app.key}-${index}`} className="w-[150px] sm:w-[200px] shrink-0" aria-hidden={index >= APPS.length ? "true" : undefined}>
               <Photo src={image} alt={app.alt || `${app.name} industry photograph`} shape="payong" className="w-full aspect-[5/4]" />
-              <div className="mt-3 h-11 flex items-center justify-start" title={app.name}>
+              <div className="mt-3 h-14 flex items-center justify-center" title={app.name}>
                 {logo ? (
-                  <img src={logo} alt={`${app.name} logo`} loading="lazy" decoding="async" className="block max-w-full max-h-10 w-auto h-auto object-contain" />
+                  <img src={logo} alt={`${app.name} logo`} loading="lazy" decoding="async" className="block max-w-full max-h-12 w-auto h-auto object-contain" />
                 ) : (
                   <p className="font-semibold text-night leading-tight">{app.name}</p>
                 )}
               </div>
-              <p className="t-small text-slate2 truncate">{app.categoryLabel}</p>
+              <p className="t-small text-slate2 truncate text-center">{app.categoryLabel}</p>
             </div>
           );
         })}

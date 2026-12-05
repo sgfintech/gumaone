@@ -51,29 +51,29 @@ module.exports = {
   				'5': 'hsl(var(--chart-5))'
   			},
   			obsidian: '#020617',
-  			ink: '#2B1D14',
-  			muted2: '#7A6553',
-  			line: '#E8DCCB',
-  			mist: '#F3E9DA',
-  			cream: '#FBF6EE',
+  			ink: '#0F2F51',
+  			muted2: '#50637A',
+  			line: '#D6E4EE',
+  			mist: '#E6EFF5',
+  			cream: '#F5F9FB',
   			brand: {
-  				DEFAULT: '#C8501E',
-  				dark: '#A9420F',
-  				soft: '#FBE3D6'
+  				DEFAULT: '#016F65',
+  				dark: '#01584F',
+  				soft: '#E0F1EE'
   			},
-  			mango: '#F2A93B',
-  			night: { DEFAULT: '#13203F', 2: '#1C2C55', 3: '#24376A' },
-  			paper: '#F3F5F9',
-  			haze: '#B8C2DA',
-  			tone: { DEFAULT: '#F3F5F9', 2: '#E9EDF4', 3: '#DDE3EE' },
-  			slate2: '#555F76',
-  			sunink: '#B8400F',
-  			sun: { DEFAULT: '#F25A26', 2: '#F57C50' },
+  			mango: '#2BA8E0',
+  			night: { DEFAULT: '#0F2F51', 2: '#173E68', 3: '#1F4D80' },
+  			paper: '#F2F7FA',
+  			haze: '#B5CBDD',
+  			tone: { DEFAULT: '#F2F7FA', 2: '#E6EFF5', 3: '#D6E4EE' },
+  			slate2: '#50637A',
+  			sunink: '#016F65',
+  			sun: { DEFAULT: '#6EAE1E', 2: '#8DC63F' },
   			leaf: {
-  				DEFAULT: '#2F6B3A',
-  				soft: '#E4EFE3'
+  				DEFAULT: '#3D7A12',
+  				soft: '#EAF4DD'
   			},
-  			coral: '#C8501E',
+  			coral: '#016F65',
   			teal: {
   				DEFAULT: '#2DD4BF',
   				light: '#5EEAD4',

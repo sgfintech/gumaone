@@ -9,6 +9,7 @@ import Marquee from "@/components/home/Marquee";
 import AppsEditorial from "@/components/home/AppsEditorial";
 import Steps from "@/components/home/Steps";
 import Bayanihan from "@/components/home/Bayanihan";
+import InvestorBand from "@/components/home/InvestorBand";
 import Contact from "@/components/home/Contact";
 import { PayongClipDefs } from "@/components/home/Payong";
 
@@ -26,6 +27,7 @@ export default function Home() {
         <AppsEditorial />
         <Steps />
         <Bayanihan />
+        <InvestorBand />
         <Contact />
       </main>
       <Footer />

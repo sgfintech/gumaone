@@ -2,8 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { PayongMark, Stagger, Item } from "./Payong";
-import { APPS, STATUS } from "@/lib/apps";
-import { SmartImg } from "./Photo";
+import { APPS, STATUS, MARQUEE_LOGOS } from "@/lib/apps";
+import DotField from "./DotField";
 
 /*
   Guma One at the centre, every app revolving around it.
@@ -15,7 +15,7 @@ const SIZE = 880;
 const C = SIZE / 2;
 const TURN = 150; // seconds per revolution; both rings turn together so cards never collide
 const RINGS = [
-  { r: 160, stack: true, keys: ["gumakart", "kuyaeddie", "printair", "bayango", "veyron"] },
+  { r: 172, stack: true, keys: ["gumakart", "kuyaeddie", "printair", "bayango", "veyron"] },
   { r: 345, stack: false, keys: ["gumaprint", "rekta", "seafoodsgo", "farmmer", "abios", "gumadial", "gumaweb", "aistudio"] },
 ];
 
@@ -40,6 +40,7 @@ function AppPill({ app, stack }) {
   const Tag = app.url ? "a" : "div";
   const link = app.url ? { href: app.url, target: "_blank", rel: "noopener", "aria-label": `${app.name}, ${STATUS[app.status].label}` } : {};
   const live = app.status === "live" || app.status === "beta";
+  const logo = MARQUEE_LOGOS[app.key];
   const status = (
     <span className={`flex items-center gap-1.5 text-[13px] ${live ? "text-leaf" : "text-slate2"}`}>
       <span className={`w-1.5 h-1.5 rounded-full ${live ? "bg-leaf" : "bg-tone-3"}`} />
@@ -49,22 +50,29 @@ function AppPill({ app, stack }) {
   return (
     <Tag {...link} className="block rounded-[14px] transition-transform duration-300 hover:scale-[1.06] focus-visible:scale-[1.06]">
       {stack ? (
-        <span data-ui className="ui-card flex flex-col w-[128px] p-2">
-          <span className="block w-full h-[52px] rounded-[10px] overflow-hidden bg-tone-2">
-            <SmartImg src={app.image} alt="" loading="lazy" referrerPolicy="no-referrer" className="w-full h-full object-cover" />
+        /* Flagship apps (inner ring): the full brand mark, larger. */
+        <span data-ui className="ui-card flex flex-col items-center w-[164px] px-3 pt-3 pb-2.5">
+          <span className="sr-only">{app.name}</span>
+          <span className="flex items-center justify-center w-full h-[58px]">
+            {logo ? (
+              <img src={logo} alt="" loading="lazy" decoding="async" className="max-w-full max-h-full object-contain" />
+            ) : (
+              <span className="text-[15px] font-semibold text-night">{app.name}</span>
+            )}
           </span>
-          <span className="mt-1.5 px-0.5 block text-[14px] font-semibold text-night truncate">{app.name}</span>
-          <span className="px-0.5">{status}</span>
+          <span className="mt-2">{status}</span>
         </span>
       ) : (
-        <span data-ui className="ui-card flex items-center gap-2.5 w-[184px] p-2 pr-3">
-          <span className="w-11 h-11 shrink-0 rounded-[10px] overflow-hidden bg-tone-2">
-            <SmartImg src={app.image} alt="" loading="lazy" referrerPolicy="no-referrer" className="w-full h-full object-cover" />
+        <span data-ui className="ui-card flex flex-col w-[184px] px-3 pt-2.5 pb-2">
+          <span className="sr-only">{app.name}</span>
+          <span className="flex items-center w-full h-[34px]">
+            {logo ? (
+              <img src={logo} alt="" loading="lazy" decoding="async" className="max-w-full max-h-full object-contain object-left" />
+            ) : (
+              <span className="text-[14px] font-semibold text-night truncate">{app.name}</span>
+            )}
           </span>
-          <span className="min-w-0">
-            <span className="block text-[14px] font-semibold text-night truncate">{app.name}</span>
-            {status}
-          </span>
+          <span className="mt-1">{status}</span>
         </span>
       )}
     </Tag>
@@ -102,6 +110,16 @@ function Stage() {
         <span className="absolute w-3 h-3 rounded-full bg-mango g1-float" style={{ left: 742, top: 742, animationDelay: "-2s" }} />
         <span className="absolute w-2.5 h-2.5 rounded-full bg-night g1-float" style={{ left: 780, top: 196, animationDelay: "-4s" }} />
 
+        {/* the engine breathes: rings ripple outward from the centre */}
+        {[0, 1.2, 2.4].map((d) => (
+          <span
+            key={d}
+            aria-hidden="true"
+            className="absolute rounded-full border-2 border-sun/60 g1-ripple"
+            style={{ left: C - 88, top: C - 88, width: 176, height: 176, animationDelay: `${d}s` }}
+          />
+        ))}
+
         {/* the engine */}
         <motion.div
           initial={reduce ? false : { scale: 0.6, opacity: 0 }}
@@ -120,8 +138,27 @@ function Stage() {
           <div
             key={r}
             className="absolute inset-0 g1-spin"
-            style={{ animationDuration: `${TURN}s`, animationPlayState: play }}
+            style={{ animationDuration: `${TURN}s`, animationPlayState: play, zIndex: stack ? 2 : 1 }}
           >
+            <svg width={SIZE} height={SIZE} className="absolute inset-0 pointer-events-none" aria-hidden="true">
+              {keys.map((key, i) => {
+                const a = (i / keys.length) * Math.PI * 2 - Math.PI / 2;
+                const x = C + r * Math.cos(a), y = C + r * Math.sin(a);
+                const d = `M${C + 92 * Math.cos(a)} ${C + 92 * Math.sin(a)} L${x} ${y}`;
+                const colour = stack ? "#6EAE1E" : "#2BA8E0";
+                return (
+                  <g key={key}>
+                    <path d={d} stroke="#D6E4EE" strokeWidth="1.5" />
+                    <path d={d} stroke={colour} strokeWidth="2.5" strokeLinecap="round" className="g1-flow" style={{ animationDelay: `${-i * 0.25}s` }} />
+                    {!reduce && (
+                      <circle r={stack ? 4 : 3} fill={colour}>
+                        <animateMotion dur={`${stack ? 2.2 : 3}s`} begin={`${(i * 0.37) % 2}s`} repeatCount="indefinite" path={d} />
+                      </circle>
+                    )}
+                  </g>
+                );
+              })}
+            </svg>
             {keys.map((key, i) => {
               const app = APPS.find((a) => a.key === key);
               if (!app) return null;
@@ -164,8 +201,9 @@ export default function AppOrbit() {
     "Riders that reach the provincial towns others skip",
   ];
   return (
-    <section id="engine" className="bg-white text-night scroll-mt-24 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 pt-8 pb-16 md:pt-12 md:pb-24 grid lg:grid-cols-12 gap-16 lg:gap-10 items-center">
+    <section id="engine" className="relative bg-white text-night scroll-mt-24 overflow-hidden">
+      <DotField rest="30% 50%" />
+      <div className="relative max-w-7xl mx-auto px-6 pt-8 pb-16 md:pt-12 md:pb-24 grid lg:grid-cols-12 gap-16 lg:gap-10 items-center">
         <div className="lg:col-span-7 order-last lg:order-first">
           <Stage />
         </div>

@@ -35,7 +35,7 @@ function Paid() {
 }
 
 const STEPS = [
-  { title: "Create one Guma account", body: "A shared sign-in experience is planned as more products connect to Guma Core.", Shot: SignUp, tile: "bg-sun" },
+  { title: "Create one Guma account", body: "One sign-in for every Guma app, rolling out as each app connects.", Shot: SignUp, tile: "bg-sun" },
   { title: "Pick the apps for your work", body: "A store, a print desk, home services or delivery. Turn on what you need, add more later.", Shot: Pick, tile: "bg-mango" },
   { title: "Sell, get paid, get it delivered", body: "Accept orders through supported payment options and arrange fulfillment where delivery coverage is available.", Shot: Paid, tile: "bg-night" },
 ];
@@ -46,7 +46,7 @@ export default function Steps() {
       <div className="max-w-7xl mx-auto px-6 py-24 md:py-40">
         <Stagger className="max-w-3xl">
           <Item as="h2" className="t-head">Get started in three steps.</Item>
-          <Item as="p" className="mt-6 max-w-[48ch]">Start with the tool that fits your business. Our goal is to make commerce software practical for everyday Filipino merchants.</Item>
+          <Item as="p" className="mt-6 max-w-[48ch]">Start with one app. Add the others when your business is ready for them.</Item>
         </Stagger>
         <Stagger className="mt-16 grid md:grid-cols-3 gap-6">
           {STEPS.map(({ title, body, Shot, tile }) => (

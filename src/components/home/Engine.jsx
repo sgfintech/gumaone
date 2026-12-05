@@ -5,10 +5,10 @@ import { Stagger, Item } from "./Payong";
 import { AgentPanel, LedgerPanel, RoutePanel, DossierPanel } from "./Fragments";
 
 const PILLARS = [
-  { title: "GUMA ABIOS", tl: "the brain", Panel: AgentPanel, body: "A proposed AI layer for intake, quoting and follow-up, with clear permission boundaries and human review." },
-  { title: "Shared identity and payments", tl: "the pocket", Panel: LedgerPanel, body: "A roadmap for simpler sign-in, payment integrations and reconciliation across participating products—not a claim that a universal wallet is live." },
-  { title: "BayanGo", tl: "the legs", Panel: RoutePanel, body: "BayanGo is being developed as a local-delivery option for merchants and marketplaces, subject to service coverage and partner capacity." },
-  { title: "Guma Intelligence", tl: "the eyes", Panel: DossierPanel, body: "A proposed business intelligence capability to support merchant discovery, onboarding and relevant sales workflows." },
+  { title: "GUMA ABIOS", tl: "the brain", Panel: AgentPanel, body: "AI that answers inquiries, prepares quotes and follows up. It works inside set permissions, and a person reviews anything important. Still being built." },
+  { title: "Shared identity and payments", tl: "the pocket", Panel: LedgerPanel, body: "Simpler sign-in, payments and reconciliation across the apps that join. It is on our roadmap; a single shared wallet is not live yet." },
+  { title: "BayanGo", tl: "the legs", Panel: RoutePanel, body: "Local delivery for merchants and marketplaces, in development now. Where it runs will depend on coverage and how many rider partners we have." },
+  { title: "Guma Intelligence", tl: "the eyes", Panel: DossierPanel, body: "Helps us find merchants who could use these apps, get them set up and suggest their next sale. Still in planning." },
 ];
 
 /* Open one part of the engine and its screen appears beside it. Turns by itself until touched. */
@@ -29,7 +29,7 @@ export default function Engine() {
           <Stagger>
             <Item as="h2" className="t-head max-w-[14ch]">What’s inside the engine.</Item>
             <Item as="p" className="mt-6 max-w-[44ch]">
-              Four parts, built once and shared by every app. AI screens, speeds up and automates; when everything is ready, a person takes over.
+              Four parts, built once and shared by every app. AI handles the repetitive work. A person steps in for anything that matters.
             </Item>
           </Stagger>
           <div className="mt-10 space-y-2">

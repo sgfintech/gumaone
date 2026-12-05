@@ -224,7 +224,7 @@ export function PhoneSale({ className = "" }) {
     <div data-ui className={`relative w-[236px] h-[468px] rounded-[38px] bg-night p-[9px] ${className}`} style={{ boxShadow: "0 30px 60px -20px rgba(16,24,40,.45)" }}>
       <div className="w-full h-full rounded-[30px] bg-[#F6F7FB] overflow-hidden flex flex-col">
         <div className="bg-white px-4 pt-6 pb-3 flex items-center gap-2.5">
-          <span className="w-8 h-8 rounded-full bg-sun text-white text-[13px] font-semibold flex items-center justify-center">AN</span>
+          <span className="w-8 h-8 rounded-full bg-sunink text-white text-[13px] font-semibold flex items-center justify-center">AN</span>
           <span>
             <span className="block text-[13px] font-semibold text-night">Aling Nena’s Store</span>
             <span className="block text-[13px] text-leaf">Guma Kart · online</span>
@@ -253,10 +253,14 @@ export function PhoneSale({ className = "" }) {
   );
 }
 
-export function Chip({ icon: Icon, label, tint = "bg-sun", className = "" }) {
+export function Chip({ icon: Icon, img, label, tint = "bg-sun", className = "" }) {
   return (
     <span data-ui className={`ui-card inline-flex items-center gap-2 rounded-full pl-1.5 pr-4 py-1.5 text-[14px] font-semibold text-night ${className}`}>
-      <span className={`w-7 h-7 rounded-full ${tint} text-white flex items-center justify-center`}><Icon size={14} /></span>
+      {img ? (
+        <img src={img} alt="" width={32} height={32} className="w-8 h-8 object-contain" />
+      ) : (
+        <span className={`w-7 h-7 rounded-full ${tint} text-white flex items-center justify-center`}><Icon size={14} /></span>
+      )}
       {label}
     </span>
   );

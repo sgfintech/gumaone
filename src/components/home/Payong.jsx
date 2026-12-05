@@ -3,14 +3,14 @@ import { motion, useReducedMotion } from "framer-motion";
 
 /*
   The payong (market umbrella) is the one shape on the home page.
-  - <Canopy>: the big orange-and-mango canopy, cropped by the screen.
+  - <Canopy>: the big canopy in the logo colours, cropped by the screen.
   - <PayongMark>: the same canopy at text size (list bullets, band).
   - <PayongClipDefs>: the umbrella outline used to cut every photograph.
   - <Stagger>/<Item>: section entrances (text rises, media opens from a blur).
 */
 
-const SUN = "#F25A26";
-const MANGO = "#F2A93B";
+/* Canopy panels cycle through the Guma One logo colours. */
+const CANOPY = ["#6EAE1E", "#016F65", "#2BA8E0"];
 
 function canopyPanels({ width, height, panels, sag, dip, inset = 24 }) {
   const apex = { x: width / 2, y: -height * 4 };
@@ -27,7 +27,7 @@ function canopyPanels({ width, height, panels, sag, dip, inset = 24 }) {
     const my = (t.y + n.y) / 2 - dip;
     return {
       d: `M${apex.x} ${apex.y} L${t.x} ${t.y} Q${mx} ${my} ${n.x} ${n.y} Z`,
-      fill: i % 2 ? MANGO : SUN,
+      fill: CANOPY[i % CANOPY.length],
     };
   });
 }
@@ -59,7 +59,7 @@ export function PayongMark({ className = "", two = true }) {
       </clipPath>
       <g clipPath="url(#pm-dome)">
         {shapes.map((s, i) => (
-          <path key={i} d={s.d} fill={two ? s.fill : MANGO} />
+          <path key={i} d={s.d} fill={two ? s.fill : CANOPY[0]} />
         ))}
       </g>
     </svg>

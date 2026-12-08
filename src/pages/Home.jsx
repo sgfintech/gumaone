@@ -219,7 +219,7 @@ function Founder() {
 function Merchants() {
   const previews = PRODUCTS.filter((p) => p.preview);
   return (
-    <section id="contact" className="bg-white scroll-mt-24">
+    <section id="contact" className="bg-white scroll-mt-40">
       <div className="max-w-7xl mx-auto px-6 py-14 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <p className="t-lead font-semibold max-w-[34ch]">Merchant or partner? Try a public preview or write to us.</p>
         <div className="flex flex-wrap items-center gap-2">

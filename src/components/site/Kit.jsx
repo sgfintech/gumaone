@@ -20,7 +20,7 @@ export function PageShell({ children }) {
     <div className="g1 min-h-screen bg-white text-night overflow-x-hidden">
       <PayongClipDefs />
       <Navbar />
-      <main className="pt-20">{children}</main>
+      <main className="pt-[120px]">{children}</main>
       <Footer />
       <BackToTop />
     </div>
@@ -31,7 +31,7 @@ export function PageShell({ children }) {
 export function Section({ id, eyebrow, title, lead, tone = "white", children, className = "" }) {
   const bg = tone === "tone" ? "bg-tone" : tone === "night" ? "bg-night text-white" : "bg-white";
   return (
-    <section id={id} className={`${bg} scroll-mt-32 ${className}`}>
+    <section id={id} className={`${bg} scroll-mt-40 ${className}`}>
       <div className="max-w-7xl mx-auto px-6 py-20 md:py-28">
         {(eyebrow || title || lead) && (
           <Stagger className="max-w-3xl">

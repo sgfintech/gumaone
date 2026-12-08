@@ -10,7 +10,7 @@ import { UPCOMING_APPS } from "@/lib/apps";
 
 function ProductCard({ p }) {
   return (
-    <li id={p.key} className="scroll-mt-28 rounded-[24px] ring-1 ring-tone-3 p-6 sm:p-8 grid lg:grid-cols-12 gap-6">
+    <li id={p.key} className="scroll-mt-36 rounded-[24px] ring-1 ring-tone-3 p-6 sm:p-8 grid lg:grid-cols-12 gap-6">
       <div className="lg:col-span-4">
         <div className="flex items-center gap-4">
           <img src={p.icon} alt="" className="w-14 h-14 rounded-2xl" loading="lazy" />

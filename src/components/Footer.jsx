@@ -76,6 +76,9 @@ export default function Footer() {
       <div className="bg-sunink text-white">
         <div className="max-w-7xl mx-auto px-6 pt-20 md:pt-28 pb-10">
           <Wordmark />
+          <p className="mt-6 md:mt-8 font-spartan font-bold tracking-[-0.01em] text-[clamp(1.25rem,0.9rem+1.4vw,2rem)] leading-tight">
+            <span className="text-[#D9F0B8]">AI-engineered.</span> <span className="text-white">Human-led.</span> <span className="text-white/70">Business-optimized platform.</span>
+          </p>
 
           <div className="mt-20 md:mt-28 grid grid-cols-2 md:grid-cols-12 gap-x-8 gap-y-12">
             <div className="col-span-2 md:col-span-4">

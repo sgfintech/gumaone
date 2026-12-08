@@ -82,7 +82,7 @@ const RISKS = [
 
 function Proposition() {
   return (
-    <section id="proposition" className="bg-night text-white scroll-mt-32">
+    <section id="proposition" className="bg-night text-white scroll-mt-40">
       <div className="max-w-7xl mx-auto px-6 pt-16 md:pt-24 pb-16 md:pb-20 grid lg:grid-cols-12 gap-12 items-end">
         <Stagger className="lg:col-span-7">
           <Item as="p" className="t-small font-bold uppercase tracking-[0.08em] text-sun-2">For investors</Item>
@@ -117,7 +117,7 @@ function Proposition() {
 
 function PageNav() {
   return (
-    <nav aria-label="On this page" className="sticky top-20 z-30 bg-white/95 backdrop-blur border-b border-tone-2">
+    <nav aria-label="On this page" className="sticky top-[120px] z-30 bg-white/95 backdrop-blur border-b border-tone-2">
       <div className="max-w-7xl mx-auto px-6 flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
         {NAV.map(([id, label]) => (
           <a key={id} href={`#${id}`} className="shrink-0 rounded-full px-3 py-1.5 t-small font-semibold text-slate2 hover:bg-tone hover:text-night">{label}</a>
@@ -308,7 +308,7 @@ export default function Investors() {
         </div>
       </Section>
 
-      <section id="contact" className="bg-night text-white scroll-mt-32">
+      <section id="contact" className="bg-night text-white scroll-mt-40">
         <div className="max-w-7xl mx-auto px-6 py-20 md:py-28 grid lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5">
             <p className="t-small font-bold uppercase tracking-[0.08em] text-sun-2">Investor engagement</p>

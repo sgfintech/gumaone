@@ -7,7 +7,7 @@ export default function PrivacyPolicy() {
   return (
     <div className="min-h-screen bg-ghost dark:bg-obsidian">
       <Navbar />
-      <main className="pt-32 pb-20">
+      <main className="pt-40 pb-20">
         <div className="max-w-3xl mx-auto px-6">
           <h1 className="font-heading font-black text-4xl md:text-5xl text-obsidian dark:text-ghost mb-4">
             Privacy Policy

@@ -17,10 +17,13 @@ const url = (key) => APPS.find((a) => a.key === key)?.url;
 
 /* The phone sits under the payong; the apps float around it on slowly turning rings. */
 const FLOATERS = [
+  { kind: "chip", img: "/logos/icon-gumaweb.webp", label: "GumaWeb", pos: "left-[6%] top-[-2%]", delay: 1.6, href: url("gumaweb") || "/apps/gumaweb" },
+  { kind: "chip", img: "/logos/icon-aistudio.webp", label: "Guma AI Studio", pos: "right-[4%] top-[1%]", delay: 0.4, href: url("aistudio") || "/apps/aistudio" },
   { kind: "chip", img: "/logos/icon-gumakart.webp", label: "Guma Kart", pos: "left-[0%] top-[18%]", delay: 0, href: url("gumakart") },
   { kind: "chip", img: "/logos/icon-kuyaeddie.webp", label: "Kuya Eddie", pos: "right-[0%] top-[22%]", delay: 1.1, href: url("kuyaeddie") },
   { kind: "chip", img: "/logos/icon-printair.webp", label: "PrintAir", pos: "left-[2%] top-[48%]", delay: 2.2, href: url("printair") },
   { kind: "chip", img: "/logos/icon-bayango.webp", label: "BayanGo", pos: "right-[2%] top-[54%]", delay: 0.7, href: url("bayango") },
+  { kind: "chip", img: "/logos/icon-veyron.webp", label: "Veyron POS", pos: "left-[0%] top-[76%]", delay: 1.9, href: url("veyron") },
   { kind: "card", C: BayanGoTrack, pos: "right-[-4%] bottom-[2%]", delay: 2.8, desk: true },
 ];
 
@@ -36,6 +39,9 @@ const DOTS = [
   own 100 x 102 box so they stay attached to the chips at every size.
 */
 const FLOWS = [
+  { d: "M17 3 Q32 9 46 40", dir: 1 },
+  { d: "M83 6 Q69 12 54 40", dir: 1 },
+  { d: "M12 79 Q30 76 46 62", dir: 1 },
   { d: "M11 21 Q28 21 47 44", dir: 1 },
   { d: "M89 25 Q72 24 53 44", dir: 1 },
   { d: "M13 51 Q30 58 46 52", dir: 1 },
@@ -125,7 +131,7 @@ function Orbit() {
 
       {FLOATERS.map((f, i) => {
         const Tag = f.href ? "a" : "div";
-        const link = f.href ? { href: f.href, target: "_blank", rel: "noopener" } : {};
+        const link = !f.href ? {} : f.href.startsWith("http") ? { href: f.href, target: "_blank", rel: "noopener" } : { href: f.href };
         return (
           <motion.div
             key={i}

@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUp } from "lucide-react";
 import SeaMap from "@/components/home/SeaMap";
 import wordmarkSrc from "@/assets/gumaone-wordmark-light.webp";
-import { APPS, STATUS } from "@/lib/apps";
+import { PRODUCTS } from "@/lib/company";
 
 /* The name in the logo's own lettering, edge to edge. It wipes in once, left to right. */
 function Wordmark() {
@@ -26,19 +26,9 @@ function Wordmark() {
 }
 
 export default function Footer() {
-  const navigate = useNavigate();
   const location = useLocation();
   const [email, setEmail] = useState("");
 
-  // Section links work from every page: hop home first, then scroll.
-  const goTo = (hash) => {
-    if (location.pathname !== "/") {
-      navigate("/");
-      setTimeout(() => document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" }), 150);
-    } else {
-      document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
-    }
-  };
   useEffect(() => setEmail(""), [location.pathname]);
 
   const subscribe = (e) => {
@@ -64,7 +54,7 @@ export default function Footer() {
               Join the loop.
             </p>
             <p className="mt-5 text-haze max-w-[42ch]">
-              Merchants start free. Investors can see the full case. Either way, it starts with one conversation.
+              One connected ecosystem for Philippine small businesses. If you invest in early-stage companies, we would like to talk.
             </p>
             <p className="mt-6 t-small text-haze/90 max-w-[40ch] flex items-center gap-2">
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-sun-2 shrink-0" aria-hidden="true" />
@@ -72,11 +62,11 @@ export default function Footer() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <button onClick={() => goTo("#apps")} className="group inline-flex items-center gap-2 rounded-full bg-sun text-night px-6 py-3.5 font-semibold transition-[transform,background-color] duration-200 hover:bg-white hover:-translate-y-0.5">
-              Start free <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
-            </button>
-            <Link to="/investors" className="inline-flex items-center gap-2 rounded-full ring-1 ring-white/30 px-6 py-3.5 font-semibold transition-[transform,background-color] duration-200 hover:bg-white/10 hover:-translate-y-0.5">
-              For investors
+            <Link to="/investors#contact" className="group inline-flex items-center gap-2 rounded-full bg-sun text-night px-6 py-3.5 font-semibold transition-[transform,background-color] duration-200 hover:bg-white hover:-translate-y-0.5">
+              Investor inquiry <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
+            </Link>
+            <Link to="/ecosystem" className="inline-flex items-center gap-2 rounded-full ring-1 ring-white/30 px-6 py-3.5 font-semibold transition-[transform,background-color] duration-200 hover:bg-white/10 hover:-translate-y-0.5">
+              How GUMA OS works
             </Link>
           </div>
         </div>
@@ -89,31 +79,23 @@ export default function Footer() {
 
           <div className="mt-20 md:mt-28 grid grid-cols-2 md:grid-cols-12 gap-x-8 gap-y-12">
             <div className="col-span-2 md:col-span-4">
-              <h4 className={head}>Apps</h4>
+              <h4 className={head}>Core products</h4>
               <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2.5">
-                {APPS.map((a) => (
-                  <li key={a.key}>
-                    {a.url ? (
-                      <a href={a.url} target="_blank" rel="noopener" className={`inline-flex items-center gap-1 font-semibold ${link}`}>
-                        {a.name} <ArrowUpRight size={14} />
-                      </a>
-                    ) : (
-                      <Link to={`/apps/${a.key}`} className="text-white/75 hover:text-white transition-colors" title={STATUS[a.status].label}>
-                        {a.name}
-                      </Link>
-                    )}
+                {PRODUCTS.map((p) => (
+                  <li key={p.key}>
+                    <Link to={`/apps#${p.key}`} className={link}>{p.name}</Link>
                   </li>
                 ))}
+                <li><Link to="/apps#upcoming" className="text-white/75 hover:text-white transition-colors">Upcoming concepts</Link></li>
               </ul>
             </div>
 
             <div className="md:col-span-2">
               <h4 className={head}>Guma One</h4>
               <ul className="mt-5 space-y-2.5">
-                {[["The engine", "#engine"], ["Who it’s for", "#para-kanino"], ["Apps", "#apps"], ["Contact", "#contact"]].map(([l, h]) => (
-                  <li key={l}><button onClick={() => goTo(h)} className={link}>{l}</button></li>
+                {[["Ecosystem", "/ecosystem"], ["Products", "/apps"], ["Investors", "/investors"], ["About", "/about"], ["Contact", "/investors#contact"]].map(([l, to]) => (
+                  <li key={l}><Link to={to} className={link}>{l}</Link></li>
                 ))}
-                <li><Link to="/investors" className={link}>Investors</Link></li>
               </ul>
             </div>
 

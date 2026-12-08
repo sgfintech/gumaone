@@ -1,16 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Logo from "@/components/Logo";
-import { liveApps } from "@/lib/apps";
 
 const NAV = [
-  { label: "Apps", href: "#apps" },
-  { label: "The engine", href: "#engine" },
-  { label: "Who it’s for", href: "#para-kanino" },
+  { label: "Ecosystem", to: "/ecosystem" },
+  { label: "Products", to: "/apps" },
   { label: "Investors", to: "/investors" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", to: "/about" },
 ];
 
 export default function Navbar() {
@@ -57,12 +55,9 @@ export default function Navbar() {
           ))}
         </nav>
         <div className="hidden lg:flex items-center gap-2">
-          <a href={liveApps()[0]?.url} target="_blank" rel="noopener" className={`inline-flex items-center gap-1.5 px-3 py-2.5 text-[15px] font-semibold whitespace-nowrap ${link}`}>
-            Guma Kart <ArrowUpRight size={15} />
-          </a>
-          <button onClick={() => go({ href: "#contact" })} className="px-5 py-2.5 rounded-full text-[15px] font-semibold transition-[transform,background-color] duration-200 whitespace-nowrap bg-sunink text-white hover:bg-night hover:-translate-y-0.5 active:scale-[0.97]">
-            Partner with us
-          </button>
+          <Link to="/investors#contact" className="px-5 py-2.5 rounded-full text-[15px] font-semibold transition-[transform,background-color] duration-200 whitespace-nowrap bg-sunink text-white hover:bg-night hover:-translate-y-0.5 active:scale-[0.97]">
+            Investor inquiry
+          </Link>
         </div>
         <button onClick={() => setOpen((v) => !v)} className="lg:hidden inline-flex items-center rounded-full bg-tone px-3 py-2 text-night" aria-label="Menu">
           {open ? <X size={18} /> : <Menu size={18} />}
@@ -77,8 +72,8 @@ export default function Navbar() {
                   {item.label}
                 </button>
               ))}
-              <Link to="/" onClick={() => go({ href: "#contact" })} className="mt-4 text-center px-5 py-3 rounded-full bg-sunink text-white font-semibold">
-                Partner with us
+              <Link to="/investors#contact" className="mt-4 text-center px-5 py-3 rounded-full bg-sunink text-white font-semibold">
+                Investor inquiry
               </Link>
             </div>
           </motion.div>

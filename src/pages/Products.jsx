@@ -1,0 +1,81 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
+import { Stagger, Item } from "@/components/home/Payong";
+import { PageShell, Section, StageBadge, InvestorCta } from "@/components/site/Kit";
+import { PRODUCTS, STAGES } from "@/lib/company";
+import { UPCOMING_APPS } from "@/lib/apps";
+
+/* The seven core products, then upcoming concepts kept clearly apart. */
+
+function ProductCard({ p }) {
+  return (
+    <li id={p.key} className="scroll-mt-28 rounded-[24px] ring-1 ring-tone-3 p-6 sm:p-8 grid lg:grid-cols-12 gap-6">
+      <div className="lg:col-span-4">
+        <div className="flex items-center gap-4">
+          <img src={p.icon} alt="" className="w-14 h-14 rounded-2xl" loading="lazy" />
+          <div>
+            <h2 className="t-lead font-semibold leading-tight">{p.name}</h2>
+            <p className="t-small font-semibold text-sunink">{p.function}</p>
+          </div>
+        </div>
+        <p className="mt-4">{p.purpose}</p>
+        <div className="mt-4"><StageBadge stage={p.stage} /></div>
+        <div className="mt-6">
+          {p.preview ? (
+            <a href={p.preview} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-full bg-sunink px-5 py-2.5 font-semibold text-white hover:bg-night transition-colors">
+              Open the public preview <ArrowUpRight size={16} />
+            </a>
+          ) : (
+            <Link to="/investors#contact" className="inline-flex items-center rounded-full bg-tone px-5 py-2.5 font-semibold hover:bg-tone-2 transition-colors">
+              Ask about {p.name}
+            </Link>
+          )}
+        </div>
+      </div>
+      <dl className="lg:col-span-8 grid sm:grid-cols-3 gap-4">
+        {[["Who it is for", p.customer], ["The problem", p.problem], ["Role in GUMA OS", p.osRole]].map(([k, v]) => (
+          <div key={k} className="rounded-2xl bg-tone p-5">
+            <dt className="t-small font-bold uppercase tracking-[0.06em] text-slate2">{k}</dt>
+            <dd className="mt-2">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </li>
+  );
+}
+
+export default function Products() {
+  return (
+    <PageShell>
+      <section className="bg-white">
+        <div className="max-w-7xl mx-auto px-6 pt-16 md:pt-24 pb-4">
+          <Stagger className="max-w-3xl">
+            <Item as="p" className="t-small font-bold uppercase tracking-[0.08em] text-sunink">Products</Item>
+            <Item as="h1" className="mt-4 t-display lg:!text-[clamp(2.5rem,1.4rem+2.6vw,3.75rem)]">The seven core products of GUMA OS.</Item>
+            <Item as="p" className="mt-6 t-lead text-slate2">Each one solves one business job and is being built to work with the others. A business adopts only the products it needs.</Item>
+          </Stagger>
+          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 t-small text-slate2">
+            {Object.values(STAGES).map((s) => <li key={s.label}><span className="font-semibold text-night">{s.label}:</span> {s.note}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <Section>
+        <ul className="space-y-4 -mt-8">{PRODUCTS.map((p) => <ProductCard key={p.key} p={p} />)}</ul>
+        <p className="mt-6 t-small text-slate2 max-w-[80ch]">A public preview is a site anyone can open. It does not mean the product is generally available or used by paying customers.</p>
+      </Section>
+
+      <Section id="upcoming" tone="tone" eyebrow="Upcoming concepts" title="Ideas for later, not part of the core."
+        lead="The team has explored other products. They are not part of the seven-product plan and are not what the seed round funds.">
+        <ul className="mt-8 flex flex-wrap gap-2">
+          {UPCOMING_APPS.map((a) => (
+            <li key={a.key}><Link to={`/apps/${a.key}`} className="inline-flex rounded-full bg-white px-4 py-2 t-small font-semibold text-slate2 hover:text-night">{a.name}</Link></li>
+          ))}
+        </ul>
+      </Section>
+
+      <InvestorCta />
+    </PageShell>
+  );
+}

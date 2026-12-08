@@ -99,7 +99,7 @@ export const APPS = [
     description: "Quotes, jobs and customer follow-ups in one place, so a small print shop spends less time on paperwork and more time printing.",
 
     status: "building",
-    url: "https://frontdesk.guma.one",
+    url: null, // frontdesk.guma.one does not resolve (checked 9 Dec 2026)
     image: "/logos/gumaprint.png",
     alt: "Printer holding freshly printed sheets beside a press",
     credit: "Shkrabaanthony / Pexels",
@@ -116,7 +116,7 @@ export const APPS = [
     description: "Point of sale and stock tracking for small shops and food stalls, without the cost and complexity of enterprise systems.",
 
     status: "building",
-    url: "https://veyronpos.guma.one",
+    url: null, // veyronpos.guma.one does not resolve (checked 9 Dec 2026)
     image: pexels(12935081),
     alt: "Cashier using a touchscreen point-of-sale terminal",
     credit: "iMin Technology / Pexels",
@@ -133,7 +133,7 @@ export const APPS = [
     description: "Affordable local delivery for merchants, riders and households outside the big cities, so a seller in Porac can reach a buyer in the next town.",
 
     status: "building",
-    url: "https://bayango.guma.one",
+    url: null, // bayango.guma.one does not resolve (checked 9 Dec 2026)
     image: "/logos/bayango-logo-lockup.png",
     alt: "Delivery rider passing a flower shop in Manila",
     credit: "Visionsofnico / Pexels",
@@ -149,7 +149,7 @@ export const APPS = [
     tagline: "Direct from producers to Filipino households.",
     description: "Build a direct-to-consumer channel where producers can reach buyers with fewer unnecessary markups, transparent sourcing and commercially viable fulfillment.",
     status: "soon",
-    url: "https://rekta.guma.one",
+    url: null, // rekta.guma.one does not resolve (checked 9 Dec 2026)
     image: "/logos/rekta.png",
     alt: "Street vendors selling taho in Taal, Batangas",
     credit: "Meetjoeblack / Pexels",
@@ -165,7 +165,7 @@ export const APPS = [
     tagline: "From coastal catch to customer.",
     description: "Connect fishing communities directly with households, restaurants and hotels, pairing transparent sourcing with planned quality-controlled distribution.",
     status: "soon",
-    url: "https://seafoodsgo.guma.one",
+    url: null, // seafoodsgo.guma.one does not resolve (checked 9 Dec 2026)
     image: "/logos/seafoodsgo.png",
     alt: "Fisherman holding a fresh fish, Philippines",
     credit: "Khurt Create / Pexels",

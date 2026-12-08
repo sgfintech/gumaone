@@ -13,7 +13,7 @@ const fade = (d) => ({ initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y:
 function HomeHero() {
   return (
     <section className="relative isolate bg-white overflow-hidden">
-      <div aria-hidden="true" className="absolute inset-0 bg-white/80 lg:bg-transparent lg:bg-gradient-to-r lg:from-white lg:via-white/85 lg:to-white/25" />
+      <div aria-hidden="true" className="absolute inset-0 bg-white/60 lg:bg-transparent lg:bg-gradient-to-r lg:from-white lg:from-[30%] lg:via-white/70 lg:via-[48%] lg:to-transparent" />
       <div className="relative max-w-7xl mx-auto px-6 pt-10 lg:pt-16 pb-20 lg:pb-28 grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
         <div className="lg:col-span-6">
           <motion.p {...fade(0)} className="inline-flex flex-wrap items-center gap-x-2 rounded-full bg-night px-4 py-2 text-[14px] text-white">
@@ -42,7 +42,7 @@ function HomeHero() {
             which is at 72.27% across and 44.29% down the image (measured from the screen outline).
           */}
           <div aria-hidden="true" className="absolute left-1/2 top-1/2 -z-10 w-[260%] aspect-[2400/1500] pointer-events-none" style={{ transform: "translate(-72.27%, -44.29%)" }}>
-            <img src="/photos/hero-hand-phone.webp" alt="" width={2400} height={1500} decoding="async" fetchPriority="high" className="w-full h-full opacity-60 select-none" draggable={false} />
+            <img src="/photos/hero-hand-phone.webp" alt="" width={2400} height={1500} decoding="async" fetchPriority="high" className="w-full h-full opacity-90 select-none" draggable={false} />
           </div>
           <AppWheel />
         </div>

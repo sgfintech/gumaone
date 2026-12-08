@@ -2,7 +2,6 @@ import React from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Check, Minus } from "lucide-react";
 import AppWheel from "@/components/home/AppWheel";
-import DotField from "@/components/home/DotField";
 import { Stagger, Item } from "@/components/home/Payong";
 import { PageShell, Section, StageBadge, PrimaryLink, SecondaryLink, InvestorCta } from "@/components/site/Kit";
 import EcosystemFlow from "@/components/site/EcosystemFlow";
@@ -14,7 +13,9 @@ const fade = (d) => ({ initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y:
 function HomeHero() {
   return (
     <section className="relative bg-white overflow-hidden">
-      <DotField rest="72% 45%" />
+      {/* Background: a hand holding a phone (Pexels, Jakub Zerdzicki; screen recoloured), faded behind the copy. */}
+      <img src="/photos/hero-hand-phone.webp" alt="" width={2400} height={1500} decoding="async" fetchPriority="high" className="absolute inset-0 w-full h-full object-cover object-[78%_40%] opacity-60 select-none pointer-events-none" draggable={false} />
+      <div aria-hidden="true" className="absolute inset-0 bg-white/80 lg:bg-transparent lg:bg-gradient-to-r lg:from-white lg:via-white/85 lg:to-white/25" />
       <div className="relative max-w-7xl mx-auto px-6 pt-10 lg:pt-16 pb-20 lg:pb-28 grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
         <div className="lg:col-span-6">
           <motion.p {...fade(0)} className="inline-flex flex-wrap items-center gap-x-2 rounded-full bg-night px-4 py-2 text-[14px] text-white">

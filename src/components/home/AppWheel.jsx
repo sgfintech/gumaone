@@ -1,6 +1,5 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { PhoneScreen } from "./Fragments";
 import { APPS } from "@/lib/apps";
 
 /*
@@ -34,27 +33,6 @@ const at = (r, deg) => {
 
 const hrefFor = (key) => APPS.find((a) => a.key === key)?.url || `/apps/${key}`;
 
-/* The chat is laid out at a fixed phone size (276 x 596) and scaled to fit the photo's screen. */
-const SCREEN_W = 276, SCREEN_H = 596;
-function ScaledScreen() {
-  const ref = React.useRef(null);
-  const [k, setK] = React.useState(1);
-  React.useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([e]) => setK(e.contentRect.width / SCREEN_W));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-  return (
-    <div ref={ref} className="absolute overflow-hidden rounded-[10%/4.9%] bg-[#F6F7FB]" style={{ left: "3.96%", top: "1.85%", right: "5.04%", bottom: "2.02%" }}>
-      <div style={{ width: SCREEN_W, height: SCREEN_H, transform: `scale(${k})`, transformOrigin: "top left" }}>
-        <PhoneScreen />
-      </div>
-    </div>
-  );
-}
-
 export default function AppWheel() {
   const reduce = useReducedMotion();
   const spin = reduce ? undefined : { animation: `g1-spin ${TURN} linear infinite` };
@@ -62,21 +40,6 @@ export default function AppWheel() {
 
   return (
     <div className="relative mx-auto w-full max-w-[600px] aspect-square">
-      {/* the phone, behind the wheel */}
-      <motion.div
-        initial={reduce ? false : { opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-        className="absolute inset-0 flex items-center justify-center pointer-events-none"
-        aria-hidden="true"
-      >
-        {/* A real iPhone photo (Pexels, Katrin Bolovtsova; screen cut out) with the chat on its screen. */}
-        <div className="relative w-[46%] aspect-[556/1137] opacity-[0.34]">
-          <ScaledScreen />
-          <img src="/photos/iphone-frame.webp" alt="" width={556} height={1137} decoding="async" className="absolute inset-0 w-full h-full select-none" draggable={false} />
-        </div>
-      </motion.div>
-
       {/* rim glow */}
       <div className="absolute inset-[3%] rounded-full bg-[radial-gradient(circle,rgba(141,198,63,0.10)_0%,rgba(43,168,224,0.08)_45%,transparent_70%)]" aria-hidden="true" />
 

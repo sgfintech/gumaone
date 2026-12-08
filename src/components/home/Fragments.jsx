@@ -211,48 +211,6 @@ export function DossierPanel() {
 }
 
 /* A phone running a Messenger sale through Guma Kart: the whole engine in one chat. */
-/* The chat screen on its own, sized to whatever box holds it (used inside the iPhone photo). */
-export function PhoneScreen({ className = "" }) {
-  const reduce = useReducedMotion();
-  return (
-    <div className={`w-full h-full bg-[#F6F7FB] overflow-hidden flex flex-col ${className}`}>
-      <div className="bg-white px-[7%] pt-[16%] pb-3 flex items-center gap-2.5">
-        <span className="w-8 h-8 rounded-full bg-sunink text-white text-[13px] font-semibold flex items-center justify-center">AN</span>
-        <span>
-          <span className="block text-[13px] font-semibold text-night">Aling Nena’s Store</span>
-          <span className="block text-[13px] text-leaf">Guma Kart · online</span>
-        </span>
-      </div>
-      <div className="flex-1 px-3 py-3 space-y-2">
-        {PHONE_MSGS.map(([k, t], i) => (
-          <motion.div
-            key={i}
-            initial={reduce ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1 + i * 0.7, duration: 0.5 }}
-            className={
-              k === "sys"
-                ? "mx-auto w-fit rounded-full bg-leaf-soft text-leaf text-[13px] font-semibold px-3 py-1"
-                : `max-w-[82%] rounded-2xl px-3 py-2 text-[13px] ${k === "in" ? "bg-white text-night" : "ml-auto bg-sunink text-white"}`
-            }
-          >
-            {t}
-          </motion.div>
-        ))}
-      </div>
-      <div className="mx-3 mb-[9%] rounded-full bg-white px-4 py-2 text-[13px] text-slate2">Message…</div>
-    </div>
-  );
-}
-
-const PHONE_MSGS = [
-  ["in", "MINE po! Longganisa 1 kg + ube halaya"],
-  ["out", "Salamat! Your checkout link: kart.guma.one/nena/1042"],
-  ["sys", "Paid ₱500 via GCash"],
-  ["sys", "BayanGo rider booked · 18 min"],
-  ["in", "Ang bilis, salamat!"],
-];
-
 export function PhoneSale({ className = "" }) {
   const reduce = useReducedMotion();
   const msgs = [

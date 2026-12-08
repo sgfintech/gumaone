@@ -39,9 +39,9 @@ function HomeHero() {
           {/*
             Background: a hand holding a phone (Pexels, Jakub Zerdzicki; screen recoloured).
             Anchored to the wheel so the hub always sits on the centre of the phone screen,
-            which is at 69.16% across and 51.19% down the image.
+            which is at 72.27% across and 44.29% down the image (measured from the screen outline).
           */}
-          <div aria-hidden="true" className="absolute left-1/2 top-1/2 -z-10 w-[260%] aspect-[2400/1500] pointer-events-none" style={{ transform: "translate(-69.16%, -51.19%)" }}>
+          <div aria-hidden="true" className="absolute left-1/2 top-1/2 -z-10 w-[260%] aspect-[2400/1500] pointer-events-none" style={{ transform: "translate(-72.27%, -44.29%)" }}>
             <img src="/photos/hero-hand-phone.webp" alt="" width={2400} height={1500} decoding="async" fetchPriority="high" className="w-full h-full opacity-60 select-none" draggable={false} />
           </div>
           <AppWheel />

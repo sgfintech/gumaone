@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
 import Photo from "@/components/home/Photo";
 import { PayongClipDefs, PayongMark, Stagger, Item } from "@/components/home/Payong";
-import { APPS, MARQUEE_LOGOS } from "@/lib/apps";
+import { APPS, CORE_APPS, UPCOMING_APPS, MARQUEE_LOGOS } from "@/lib/apps";
 import { PHOTOS } from "@/lib/photos";
 
 /*
@@ -133,7 +133,7 @@ export default function Investors() {
                 The engine for Southeast Asia’s small businesses, starting at home.
               </Item>
               <Item as="p" className="mt-8 t-lead max-w-[38ch]">
-                Guma One is a family of {APPS.length} apps on one shared engine: account, payments, AI and local delivery. We are proving it with Filipino merchants first, then taking it to the region’s ~{TAM_M} million small businesses.
+                Guma One is seven core apps being built on one shared engine: account, payments, AI and local delivery. We are proving it with Filipino merchants first, then taking it to the region’s ~{TAM_M} million small businesses.
               </Item>
               <Item className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
                 <a href={mail("Guma One investor brief request")} className="group inline-flex items-center gap-2 rounded-full bg-sunink text-white px-7 py-4 font-semibold transition-[transform,background-color] duration-200 hover:bg-night hover:-translate-y-0.5 active:scale-[0.98]">
@@ -149,7 +149,7 @@ export default function Investors() {
               <Item as="dl" className="rounded-[24px] bg-tone p-7 sm:p-9 divide-y divide-tone-3">
                 {[
                   ["Stage", "Seed. Exploring a ₱5 million round"],
-                  ["Portfolio", `${APPS.length} apps, ${live.length} live or in beta today`],
+                  ["Portfolio", `${CORE_APPS.length} core apps, ${live.length} live or in beta today; ${UPCOMING_APPS.length} more in the works`],
                   ["Live now", live.map((a) => a.name).join(", ")],
                   ["Market", `~${TAM_M}M MSMEs across six Asian markets; 1.1M serviceable today`],
                   ["Business model", "Transaction fees, subscriptions and value-added services"],

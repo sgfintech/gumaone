@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import CountUp from "./CountUp";
 import AppWheel from "./AppWheel";
-import { APPS } from "@/lib/apps";
+import { APPS, CORE_APPS } from "@/lib/apps";
 import DotField from "./DotField";
 
 /* The full business loop every Guma One app plugs into. */
@@ -81,7 +81,7 @@ export default function Hero() {
           </motion.div>
           <motion.div {...fade(0.4)} className="mt-12">
             <p className="text-slate2">
-              <span className="font-spartan font-bold t-lead tracking-[-0.03em] text-night"><CountUp to={APPS.length} /></span> apps, one ecosystem
+              <span className="font-spartan font-bold t-lead tracking-[-0.03em] text-night"><CountUp to={CORE_APPS.length} /></span> core apps, one ecosystem
               <span className="mx-3 text-tone-3" aria-hidden="true">·</span>
               <span className="font-spartan font-bold t-lead tracking-[-0.03em] text-night"><CountUp to={live.length} /></span> to try today
             </p>

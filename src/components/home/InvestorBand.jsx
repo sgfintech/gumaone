@@ -2,14 +2,14 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Stagger, Item } from "./Payong";
-import { APPS } from "@/lib/apps";
+import { APPS, CORE_APPS, UPCOMING_APPS } from "@/lib/apps";
 
 /* The investor case in one band on the home page; the full story lives on /investors. */
 export default function InvestorBand() {
   const live = APPS.filter((a) => a.status === "live" || a.status === "beta").length;
   const facts = [
     ["~71M", "small businesses across our six target Asian markets"],
-    [String(APPS.length), `apps on one engine, ${live} live or in beta`],
+    [String(CORE_APPS.length), `core apps, ${live} live or in beta, ${UPCOMING_APPS.length} more in the works`],
     ["₱5M", "seed round being explored"],
   ];
   return (

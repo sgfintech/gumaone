@@ -342,6 +342,23 @@ export const MARQUEE_LOGOS = {
   solarekta: "/logos/marquee-solarekta.webp",
 };
 
+/*
+  The seven core apps of GUMA OS, in the order the site presents them.
+  Everything else in APPS is an upcoming app: shown, but quietly.
+  `roles` drives the "What do you do?" filter on the home page.
+*/
+export const CORE_APPS = [
+  { key: "gumakart", name: "Guma Kart", role: "Social commerce", icon: "/logos/icon-gumakart.webp", roles: ["sell"] },
+  { key: "gumaweb", name: "GumaWeb", role: "Digital business presence", icon: "/logos/icon-gumaweb.webp", roles: ["sell"] },
+  { key: "aistudio", name: "Guma AI Studio", role: "AI content and automation", icon: "/logos/icon-aistudio.webp", roles: ["sell", "behind"] },
+  { key: "kuyaeddie", name: "Kuya Eddie", role: "Errands and services at home", icon: "/logos/icon-kuyaeddie.webp", roles: ["family"] },
+  { key: "printair", name: "PrintAir", role: "On-demand printing", icon: "/logos/icon-printair.webp", roles: ["sell"] },
+  { key: "veyron", name: "Veyron POS", role: "Point of sale and stock", icon: "/logos/icon-veyron.webp", roles: ["sell"] },
+  { key: "bayango", name: "BayanGo", role: "Delivery and fulfillment", icon: "/logos/icon-bayango.webp", roles: ["road", "behind"] },
+];
+export const CORE_KEYS = new Set(CORE_APPS.map((c) => c.key));
+export const UPCOMING_APPS = APPS.filter((a) => !CORE_KEYS.has(a.key));
+
 /* "Para kanino" groups used by the editorial app list on the home page. */
 export const FOR_WHOM = [
   { key: "tindahan", label: "For sellers", sub: "If you sell online, at the market or from a print shop" },

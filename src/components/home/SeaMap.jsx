@@ -113,7 +113,7 @@ export default function SeaMap({ className = "" }) {
       ctx.globalAlpha = 1;
 
       // the six markets
-      ctx.font = "600 12px Figtree, system-ui, sans-serif";
+      ctx.font = "600 12px \"DM Sans\", system-ui, sans-serif";
       for (const hub of HUBS) {
         const [x, y] = proj(hub.lon, hub.lat);
         const p = reduce ? 0.5 : ((t / (hub.home ? 1800 : 2600)) + hub.lon) % 1;

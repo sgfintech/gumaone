@@ -17,7 +17,7 @@ export function PageShell({ children }) {
     return () => clearTimeout(t);
   }, []);
   return (
-    <div className="g1 min-h-screen bg-white text-night overflow-x-hidden">
+    <div className="g1 min-h-screen bg-white text-night overflow-x-clip">
       <PayongClipDefs />
       <Navbar />
       <main className="pt-[120px]">{children}</main>

@@ -94,8 +94,9 @@ module.exports = {
   		},
   		fontFamily: {
   			heading: ['var(--font-heading)'],
-  			spartan: ['"League Spartan"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-  			figtree: ['Figtree', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+  			// Class names kept so components need no edits: "spartan" is now the heading face, "figtree" the body face.
+  			spartan: ['"Space Grotesk"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+  			figtree: ['"DM Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
   			serif: ['var(--font-serif)'],
   			body: ['var(--font-body)'],
   			display: ['var(--font-display)'],

@@ -20,7 +20,7 @@ function HomeHero() {
             <span className="font-spartan font-bold">GUMA OS</span>
             <span className="text-haze">SMB Digital Operating Ecosystem</span>
           </motion.p>
-          <motion.h1 {...fade(0.08)} className="mt-7 t-display lg:!text-[clamp(2.5rem,1.2rem+2.5vw,3.6rem)] max-w-[18ch]">
+          <motion.h1 {...fade(0.08)} className="mt-7 t-display lg:!text-[clamp(2.4rem,1.1rem+2.3vw,3.3rem)] max-w-[21ch]">
             <span className="block">One connected ecosystem.</span>
             <span className="block text-sunink">Every business operation working together.</span>
           </motion.h1>

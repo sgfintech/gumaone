@@ -1,7 +1,4 @@
-/* Self-hosted faces for the home page (latin subset, from Fontsource, OFL). */
-@font-face { font-family: "League Spartan"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/league-spartan-latin-700-normal.woff2") format("woff2"); }
-@font-face { font-family: "Figtree"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/figtree-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "Figtree"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/figtree-latin-600-normal.woff2") format("woff2"); }
+/* Type: Space Grotesk for headings and figures, DM Sans for body. Loaded from Google Fonts in index.html (OFL). */
 
 @tailwind base;
 @tailwind components;
@@ -29,10 +26,10 @@
     --input: 0 0% 89.8%;
     --ring: 174 98% 22%;
     --radius: 0.75rem;
-    --font-heading: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-heading: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
     --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
-    --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
-    --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   }
 
@@ -239,23 +236,29 @@
   --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
   --step-head: clamp(2.25rem, 1.4rem + 3vw, 4rem);
   --step-display: clamp(2.5rem, 1.2rem + 5vw, 6rem);
-  font-family: Figtree, ui-sans-serif, system-ui, sans-serif;
+  font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   font-size: var(--step-body);
-  line-height: 1.5;
+  line-height: 1.55;
+  font-optical-sizing: auto;
 }
+/* Headings: Space Grotesk's squared, geometric forms read as modern and technical,
+   while its open apertures stay legible at every size. It needs a little more line
+   height than League Spartan did. */
 .g1 h1, .g1 h2, .g1 .display {
-  font-family: "League Spartan", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 0.95;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
   text-wrap: balance;
 }
 .g1 h3, .g1 h4 {
-  font-family: Figtree, ui-sans-serif, system-ui, sans-serif;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.012em;
   line-height: 1.2;
 }
+/* Figures (stats, counts, prices) line up in columns. */
+.g1 .font-spartan { font-variant-numeric: tabular-nums; }
 .g1 .t-small { font-size: var(--step-small); }
 .g1 .t-body { font-size: var(--step-body); }
 .g1 .t-lead { font-size: var(--step-lead); line-height: 1.4; }
@@ -331,5 +334,5 @@ html:has(.g1) { scrollbar-color: #B5CBDD #F2F7FA; }
   .g1-flow, .g1-ripple, .g1-dotfield[data-drift="on"] .g1-dotfield-lit { animation: none; }
 }
 /* Product UI fragments keep their own small type and panels */
-.g1 [data-ui] { font-family: Figtree, ui-sans-serif, system-ui, sans-serif; line-height: 1.35; }
+.g1 [data-ui] { font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif; line-height: 1.35; }
 .ui-card { background: #fff; border-radius: 14px; box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 12px 32px -8px rgba(16,24,40,.18); }

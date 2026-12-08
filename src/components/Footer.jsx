@@ -50,7 +50,7 @@ export default function Footer() {
         <div className="absolute inset-0 bg-night/45 lg:bg-transparent lg:bg-gradient-to-r lg:from-night lg:via-night/40 lg:to-transparent pointer-events-none" aria-hidden="true" />
         <div className="relative max-w-7xl mx-auto px-6 py-24 md:py-32 lg:min-h-[620px] flex flex-col justify-center gap-10">
           <div>
-            <p className="font-spartan font-bold tracking-[-0.03em] leading-[0.95] text-[clamp(2.5rem,1.4rem+3.6vw,4.5rem)] max-w-[14ch]">
+            <p className="font-spartan font-bold tracking-[-0.025em] leading-[1.02] text-[clamp(2.5rem,1.4rem+3.6vw,4.5rem)] max-w-[14ch]">
               Join the loop.
             </p>
             <p className="mt-5 text-haze max-w-[42ch]">

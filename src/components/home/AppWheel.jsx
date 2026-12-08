@@ -25,13 +25,46 @@ const SILHOUETTES = new Set(["gumaprint", "rekta", "seafoodsgo", "farmmer", "abi
 const WAITLIST = APPS.filter((a) => !CORE_KEYS.has(a.key) && SILHOUETTES.has(a.key));
 
 const SPOKE_R = 37; // % of the wheel, from the centre to each core app
-const RIM_R = 45; // % of the wheel, where the waitlist apps ride
+const RIM_R = 51.5; // % of the wheel, the outer ring where the waitlist apps ride
+
+/*
+  Waitlist angles: each sits in a gap between two core apps, never on a spoke, so
+  no core app (or its label) covers it. Seven gaps for nine logos: the two side gaps
+  (where logos stack vertically, not side by side) take two each, 7 degrees either
+  side of the gap's centre. The rest sit at a gap's centre.
+*/
+const GAP = 360 / 7;
+const WAITLIST_DEG = [
+  GAP * 0.5,
+  GAP * 1.5 - 7, GAP * 1.5 + 7,
+  GAP * 2.5,
+  GAP * 3.5,
+  GAP * 4.5,
+  GAP * 5.5 - 7, GAP * 5.5 + 7,
+  GAP * 6.5,
+];
 const TURN = "120s";
 
 const at = (r, deg) => {
   const t = (deg * Math.PI) / 180;
   return { left: `${50 + r * Math.sin(t)}%`, top: `${50 - r * Math.cos(t)}%` };
 };
+
+/* Phones: the second logo of each side pair is hidden and the rest sit at gap centres. */
+const NARROW_HIDE = new Set([2, 7]);
+const NARROW_DEG = [GAP * 0.5, GAP * 1.5, null, GAP * 2.5, GAP * 3.5, GAP * 4.5, GAP * 5.5, null, GAP * 6.5];
+
+function useNarrow() {
+  const q = "(max-width: 639px)";
+  const [narrow, setNarrow] = React.useState(() => typeof window !== "undefined" && window.matchMedia(q).matches);
+  React.useEffect(() => {
+    const m = window.matchMedia(q);
+    const on = () => setNarrow(m.matches);
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  return narrow;
+}
 
 const hrefFor = (key) => APPS.find((a) => a.key === key)?.url || `/apps/${key}`;
 
@@ -76,6 +109,7 @@ export default function AppWheel() {
   const spin = reduce ? undefined : { animation: `g1-spin ${TURN} linear infinite` };
   const upright = reduce ? undefined : { animation: `g1-spin-rev ${TURN} linear infinite` };
   const tilt = useTilt(reduce);
+  const narrow = useNarrow();
   const plane = useMotionTemplate`rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`;
   const p3d = { transformStyle: "preserve-3d" };
 
@@ -88,7 +122,7 @@ export default function AppWheel() {
 
       {/* the turning wheel */}
       <div className="absolute inset-0" style={{ ...spin, ...p3d }}>
-        <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full" aria-hidden="true">
+        <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full overflow-visible" aria-hidden="true">
           <circle cx="50" cy="50" r={RIM_R} fill="none" stroke="#D6E4EE" strokeWidth="0.25" strokeDasharray="0.8 1.6" />
           <circle cx="50" cy="50" r={SPOKE_R} fill="none" stroke="#B5CBDD" strokeWidth="0.45" />
           {CORE.map((c, i) => {
@@ -112,16 +146,18 @@ export default function AppWheel() {
 
         {/* waitlist apps: small silhouettes on the rim */}
         {WAITLIST.map((a, i) => {
-          const deg = (360 / WAITLIST.length) * i + 360 / CORE.length / 2;
+          // On phones the core icons are relatively larger, so only one logo per gap is shown, at its centre.
+          if (narrow && NARROW_HIDE.has(i)) return null;
+          const deg = narrow ? NARROW_DEG.at(i) : WAITLIST_DEG.at(i) ?? (360 / WAITLIST.length) * i;
           return (
-            <div key={a.key} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ ...at(RIM_R, deg), ...p3d }}>
+            <div key={a.key} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ ...at(narrow ? 49 : RIM_R, deg), ...p3d }}>
               <div style={{ ...upright, ...p3d }}>
                <Billboard lift={6}>
                 <img
                   src={`/logos/silhouette-${a.key}.webp`}
                   alt={`${a.name}, on the waitlist`}
                   title={`${a.name} · waitlist`}
-                  className="h-4 sm:h-5 w-auto max-w-[52px] sm:max-w-[92px] object-contain opacity-[0.22] hover:opacity-50 transition-opacity"
+                  className="h-3.5 sm:h-5 w-auto max-w-[40px] sm:max-w-[60px] object-contain opacity-[0.3] hover:opacity-60 transition-opacity"
                   draggable={false}
                 />
                </Billboard>

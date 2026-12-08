@@ -1,6 +1,6 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { PhoneSale } from "./Fragments";
+import { PhoneScreen } from "./Fragments";
 import { APPS } from "@/lib/apps";
 
 /*
@@ -34,6 +34,27 @@ const at = (r, deg) => {
 
 const hrefFor = (key) => APPS.find((a) => a.key === key)?.url || `/apps/${key}`;
 
+/* The chat is laid out at a fixed phone size (276 x 596) and scaled to fit the photo's screen. */
+const SCREEN_W = 276, SCREEN_H = 596;
+function ScaledScreen() {
+  const ref = React.useRef(null);
+  const [k, setK] = React.useState(1);
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setK(e.contentRect.width / SCREEN_W));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className="absolute overflow-hidden rounded-[10%/4.9%] bg-[#F6F7FB]" style={{ left: "3.96%", top: "1.85%", right: "5.04%", bottom: "2.02%" }}>
+      <div style={{ width: SCREEN_W, height: SCREEN_H, transform: `scale(${k})`, transformOrigin: "top left" }}>
+        <PhoneScreen />
+      </div>
+    </div>
+  );
+}
+
 export default function AppWheel() {
   const reduce = useReducedMotion();
   const spin = reduce ? undefined : { animation: `g1-spin ${TURN} linear infinite` };
@@ -49,8 +70,10 @@ export default function AppWheel() {
         className="absolute inset-0 flex items-center justify-center pointer-events-none"
         aria-hidden="true"
       >
-        <div className="scale-[0.62] sm:scale-[0.8] lg:scale-[0.82] xl:scale-[0.9] opacity-[0.28] blur-[0.5px]">
-          <PhoneSale />
+        {/* A real iPhone photo (Pexels, Katrin Bolovtsova; screen cut out) with the chat on its screen. */}
+        <div className="relative w-[46%] aspect-[556/1137] opacity-[0.34]">
+          <ScaledScreen />
+          <img src="/photos/iphone-frame.webp" alt="" width={556} height={1137} decoding="async" className="absolute inset-0 w-full h-full select-none" draggable={false} />
         </div>
       </motion.div>
 

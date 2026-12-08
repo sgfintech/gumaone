@@ -3,7 +3,7 @@ import { motion, useReducedMotion, useMotionValue, useSpring, useTransform, useM
 import { APPS } from "@/lib/apps";
 
 /*
-  The hero wheel. GUMA OS is the hub, the seven core apps sit at the ends of
+  The hero wheel. GUMA OS is the hub, the core apps sit at the ends of
   the spokes, and the apps still on the waitlist ride the outer rim as faint
   silhouettes. The wheel is a disc in 3D space: it tilts back in perspective,
   slowly rocks and spins, and leans toward the pointer. Every logo is a
@@ -11,14 +11,16 @@ import { APPS } from "@/lib/apps";
   face the viewer, while the far side of the wheel recedes in depth.
 */
 
+/* Clockwise from the top, in the order a sale moves: sell, get paid, produce, deliver, serve, then the intelligence. */
 const CORE = [
   { key: "gumakart", label: "Guma Kart", icon: "/logos/icon-gumakart.webp" },
-  { key: "gumaweb", label: "GumaWeb", icon: "/logos/icon-gumaweb.webp" },
+  { key: "gumapay", label: "GumaPay", icon: "/logos/icon-gumapay.webp" },
   { key: "printair", label: "PrintAir", icon: "/logos/icon-printair.webp" },
+  { key: "bayango", label: "BayanGo", icon: "/logos/icon-bayango.webp" },
   { key: "kuyaeddie", label: "Kuya Eddie", icon: "/logos/icon-kuyaeddie.webp" },
   { key: "aistudio", label: "Guma AI Studio", icon: "/logos/icon-aistudio.webp" },
-  { key: "veyron", label: "Veyron POS", icon: "/logos/icon-veyron.webp" },
-  { key: "bayango", label: "BayanGo", icon: "/logos/icon-bayango.webp" },
+  { key: "gumapulse", label: "GumaPulse", icon: "/logos/icon-gumapulse.svg", note: "In development" },
+  { key: "gumaweb", label: "GumaWeb", icon: "/logos/icon-gumaweb.webp" },
 ];
 const CORE_KEYS = new Set(CORE.map((c) => c.key));
 const SILHOUETTES = new Set(["gumaprint", "rekta", "seafoodsgo", "farmmer", "abios", "gumadial", "gumalo", "rektafuel", "solarekta"]);
@@ -29,19 +31,20 @@ const RIM_R = 51.5; // % of the wheel, the outer ring where the waitlist apps ri
 
 /*
   Waitlist angles: each sits in a gap between two core apps, never on a spoke, so
-  no core app (or its label) covers it. Seven gaps for nine logos: the two side gaps
-  (where logos stack vertically, not side by side) take two each, 7 degrees either
-  side of the gap's centre. The rest sit at a gap's centre.
+  no core app (or its label) covers it. Eight gaps for nine logos: one side gap
+  (where logos stack vertically, not side by side) takes two, 8 degrees either side
+  of the gap's centre. The rest sit at a gap's centre.
 */
-const GAP = 360 / 7;
+const GAP = 360 / CORE.length;
 const WAITLIST_DEG = [
   GAP * 0.5,
-  GAP * 1.5 - 7, GAP * 1.5 + 7,
+  GAP * 1.5 - 8, GAP * 1.5 + 8,
   GAP * 2.5,
   GAP * 3.5,
   GAP * 4.5,
-  GAP * 5.5 - 7, GAP * 5.5 + 7,
+  GAP * 5.5,
   GAP * 6.5,
+  GAP * 7.5,
 ];
 const TURN = "120s";
 
@@ -50,9 +53,9 @@ const at = (r, deg) => {
   return { left: `${50 + r * Math.sin(t)}%`, top: `${50 - r * Math.cos(t)}%` };
 };
 
-/* Phones: the second logo of each side pair is hidden and the rest sit at gap centres. */
-const NARROW_HIDE = new Set([2, 7]);
-const NARROW_DEG = [GAP * 0.5, GAP * 1.5, null, GAP * 2.5, GAP * 3.5, GAP * 4.5, GAP * 5.5, null, GAP * 6.5];
+/* Phones: the second logo of the side pair is hidden and the rest sit at gap centres. */
+const NARROW_HIDE = new Set([2]);
+const NARROW_DEG = [GAP * 0.5, GAP * 1.5, null, GAP * 2.5, GAP * 3.5, GAP * 4.5, GAP * 5.5, GAP * 6.5, GAP * 7.5];
 
 function useNarrow() {
   const q = "(max-width: 639px)";
@@ -66,7 +69,11 @@ function useNarrow() {
   return narrow;
 }
 
-const hrefFor = (key) => APPS.find((a) => a.key === key)?.url || `/apps/${key}`;
+/* A core app links to its live site or its page here; apps with no page yet (GumaPay, GumaPulse) are not links. */
+const hrefFor = (key) => {
+  const app = APPS.find((a) => a.key === key);
+  return app ? app.url || `/apps/${key}` : null;
+};
 
 /* The disc's tilt: a slow rock, plus a lean toward the pointer on mouse devices. */
 function useTilt(reduce) {
@@ -150,14 +157,14 @@ export default function AppWheel() {
           if (narrow && NARROW_HIDE.has(i)) return null;
           const deg = narrow ? NARROW_DEG.at(i) : WAITLIST_DEG.at(i) ?? (360 / WAITLIST.length) * i;
           return (
-            <div key={a.key} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ ...at(narrow ? 49 : RIM_R, deg), ...p3d }}>
+            <div key={a.key} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ ...at(narrow ? 50 : RIM_R, deg), ...p3d }}>
               <div style={{ ...upright, ...p3d }}>
                <Billboard lift={6}>
                 <img
                   src={`/logos/silhouette-${a.key}.webp`}
                   alt={`${a.name}, on the waitlist`}
                   title={`${a.name} · waitlist`}
-                  className="h-3.5 sm:h-5 w-auto max-w-[40px] sm:max-w-[60px] object-contain opacity-[0.3] hover:opacity-60 transition-opacity"
+                  className="h-3.5 sm:h-5 w-auto max-w-[32px] sm:max-w-[60px] object-contain opacity-[0.3] hover:opacity-60 transition-opacity"
                   draggable={false}
                 />
                </Billboard>
@@ -169,13 +176,14 @@ export default function AppWheel() {
         {/* core apps at the spoke ends */}
         {CORE.map((c, i) => {
           const href = hrefFor(c.key);
-          const ext = href.startsWith("http");
+          const ext = !!href && href.startsWith("http");
+          const Tag = href ? motion.a : motion.div;
           return (
             <div key={c.key} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ ...at(SPOKE_R, (360 / CORE.length) * i), ...p3d }}>
               <div style={{ ...upright, ...p3d }}>
                <Billboard lift={34}>
-                <motion.a
-                  href={href}
+                <Tag
+                  {...(href ? { href } : {})}
                   {...(ext ? { target: "_blank", rel: "noopener" } : {})}
                   initial={reduce ? false : { opacity: 0, scale: 0.6 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -186,8 +194,9 @@ export default function AppWheel() {
                     <img src={c.icon} alt="" className="w-8 h-8 sm:w-11 sm:h-11 object-contain" draggable={false} />
                   </span>
                   <span className="hidden sm:block whitespace-nowrap rounded-full bg-white/90 px-2.5 py-0.5 text-[12px] font-semibold text-night shadow-sm">{c.label}</span>
-                  <span className="sr-only sm:hidden">{c.label}</span>
-                </motion.a>
+                  {c.note && <span className="hidden sm:block -mt-0.5 whitespace-nowrap rounded-full bg-night px-2 py-px text-[10px] font-semibold tracking-[0.02em] text-[#D9F0B8]">{c.note}</span>}
+                  <span className="sr-only sm:hidden">{c.label}{c.note ? ` (${c.note})` : ""}</span>
+                </Tag>
                </Billboard>
               </div>
             </div>
@@ -214,7 +223,7 @@ export default function AppWheel() {
      </motion.div>
 
       <p className="sr-only">
-        GUMA OS at the centre, connecting seven core apps: {CORE.map((c) => c.label).join(", ")}. On the waitlist: {WAITLIST.map((a) => a.name).join(", ")}.
+        GUMA OS at the centre, connecting {CORE.length} core apps: {CORE.map((c) => (c.note ? `${c.label} (${c.note})` : c.label)).join(", ")}. On the waitlist: {WAITLIST.map((a) => a.name).join(", ")}.
       </p>
     </div>
     </TiltContext.Provider>

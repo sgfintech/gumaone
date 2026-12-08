@@ -1,12 +1,14 @@
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useMotionValue, useSpring, useTransform, useMotionTemplate, animate } from "framer-motion";
 import { APPS } from "@/lib/apps";
 
 /*
   The hero wheel. GUMA OS is the hub, the seven core apps sit at the ends of
   the spokes, and the apps still on the waitlist ride the outer rim as faint
-  silhouettes. A phone sits behind it all: the place a merchant actually runs it.
-  The wheel turns slowly; every logo counter-turns so it stays upright.
+  silhouettes. The wheel is a disc in 3D space: it tilts back in perspective,
+  slowly rocks and spins, and leans toward the pointer. Every logo is a
+  billboard: it counter-spins and undoes the tilt, so the real logos always
+  face the viewer, while the far side of the wheel recedes in depth.
 */
 
 const CORE = [
@@ -33,18 +35,59 @@ const at = (r, deg) => {
 
 const hrefFor = (key) => APPS.find((a) => a.key === key)?.url || `/apps/${key}`;
 
+/* The disc's tilt: a slow rock, plus a lean toward the pointer on mouse devices. */
+function useTilt(reduce) {
+  const baseX = useMotionValue(reduce ? 0 : 8);
+  const baseY = useMotionValue(0);
+  const ptrX = useSpring(0, { stiffness: 60, damping: 14 });
+  const ptrY = useSpring(0, { stiffness: 60, damping: 14 });
+  React.useEffect(() => {
+    if (reduce) return;
+    // ease in from nearly flat, then rock gently forever
+    const a = animate(baseX, [8, 46, 34, 46], { duration: 14, times: [0, 0.18, 0.6, 1], ease: "easeInOut", repeat: Infinity, repeatType: "mirror" });
+    const b = animate(baseY, [0, -14, 12, 0], { duration: 18, ease: "easeInOut", repeat: Infinity, repeatType: "loop" });
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const move = (e) => {
+      const nx = e.clientX / window.innerWidth - 0.5, ny = e.clientY / window.innerHeight - 0.5;
+      ptrY.set(nx * 16);
+      ptrX.set(-ny * 10);
+    };
+    if (fine) window.addEventListener("pointermove", move, { passive: true });
+    return () => { a.stop(); b.stop(); window.removeEventListener("pointermove", move); };
+  }, [reduce, baseX, baseY, ptrX, ptrY]);
+  const rx = useTransform([baseX, ptrX], ([b, p]) => b + p);
+  const ry = useTransform([baseY, ptrY], ([b, p]) => b + p);
+  return { rx, ry };
+}
+
+const TiltContext = React.createContext(null);
+
+/* Undo the disc's tilt so its children face the viewer, lifted off the disc by `lift` px. */
+function Billboard({ lift = 0, className = "", children }) {
+  const { rx, ry } = React.useContext(TiltContext);
+  const nx = useTransform(rx, (v) => -v);
+  const ny = useTransform(ry, (v) => -v);
+  const transform = useMotionTemplate`rotateY(${ny}deg) rotateX(${nx}deg) translateZ(${lift}px)`;
+  return <motion.div className={className} style={{ transform, transformStyle: "preserve-3d" }}>{children}</motion.div>;
+}
+
 export default function AppWheel() {
   const reduce = useReducedMotion();
   const spin = reduce ? undefined : { animation: `g1-spin ${TURN} linear infinite` };
   const upright = reduce ? undefined : { animation: `g1-spin-rev ${TURN} linear infinite` };
+  const tilt = useTilt(reduce);
+  const plane = useMotionTemplate`rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`;
+  const p3d = { transformStyle: "preserve-3d" };
 
   return (
-    <div className="relative mx-auto w-full max-w-[600px] aspect-square">
+    <TiltContext.Provider value={tilt}>
+    <div className="relative mx-auto w-full max-w-[600px] aspect-square" style={{ perspective: "1400px" }}>
+     <motion.div className="absolute inset-0" style={{ ...p3d, transform: plane }}>
       {/* rim glow */}
       <div className="absolute inset-[3%] rounded-full bg-[radial-gradient(circle,rgba(141,198,63,0.10)_0%,rgba(43,168,224,0.08)_45%,transparent_70%)]" aria-hidden="true" />
 
       {/* the turning wheel */}
-      <div className="absolute inset-0" style={spin}>
+      <div className="absolute inset-0" style={{ ...spin, ...p3d }}>
         <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full" aria-hidden="true">
           <circle cx="50" cy="50" r={RIM_R} fill="none" stroke="#D6E4EE" strokeWidth="0.25" strokeDasharray="0.8 1.6" />
           <circle cx="50" cy="50" r={SPOKE_R} fill="none" stroke="#B5CBDD" strokeWidth="0.45" />
@@ -71,8 +114,9 @@ export default function AppWheel() {
         {WAITLIST.map((a, i) => {
           const deg = (360 / WAITLIST.length) * i + 360 / CORE.length / 2;
           return (
-            <div key={a.key} className="absolute -translate-x-1/2 -translate-y-1/2" style={at(RIM_R, deg)}>
-              <div style={upright}>
+            <div key={a.key} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ ...at(RIM_R, deg), ...p3d }}>
+              <div style={{ ...upright, ...p3d }}>
+               <Billboard lift={6}>
                 <img
                   src={`/logos/silhouette-${a.key}.webp`}
                   alt={`${a.name}, on the waitlist`}
@@ -80,6 +124,7 @@ export default function AppWheel() {
                   className="h-4 sm:h-5 w-auto max-w-[52px] sm:max-w-[92px] object-contain opacity-[0.22] hover:opacity-50 transition-opacity"
                   draggable={false}
                 />
+               </Billboard>
               </div>
             </div>
           );
@@ -90,8 +135,9 @@ export default function AppWheel() {
           const href = hrefFor(c.key);
           const ext = href.startsWith("http");
           return (
-            <div key={c.key} className="absolute -translate-x-1/2 -translate-y-1/2 z-10" style={at(SPOKE_R, (360 / CORE.length) * i)}>
-              <div style={upright}>
+            <div key={c.key} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ ...at(SPOKE_R, (360 / CORE.length) * i), ...p3d }}>
+              <div style={{ ...upright, ...p3d }}>
+               <Billboard lift={34}>
                 <motion.a
                   href={href}
                   {...(ext ? { target: "_blank", rel: "noopener" } : {})}
@@ -106,14 +152,16 @@ export default function AppWheel() {
                   <span className="hidden sm:block whitespace-nowrap rounded-full bg-white/90 px-2.5 py-0.5 text-[12px] font-semibold text-night shadow-sm">{c.label}</span>
                   <span className="sr-only sm:hidden">{c.label}</span>
                 </motion.a>
+               </Billboard>
               </div>
             </div>
           );
         })}
       </div>
 
-      {/* the hub */}
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+      {/* the hub: lifted highest off the disc, always facing the viewer */}
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" style={p3d}>
+       <Billboard lift={70}>
         <motion.div
           initial={reduce ? false : { opacity: 0, scale: 0.7 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -125,11 +173,14 @@ export default function AppWheel() {
           <span className="mt-1.5 font-spartan font-bold tracking-[0.02em] text-[15px] sm:text-[19px] leading-none">GUMA OS</span>
           <span className="mt-1 text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-[#D9F0B8]">by Guma One</span>
         </motion.div>
+       </Billboard>
       </div>
+     </motion.div>
 
       <p className="sr-only">
         GUMA OS at the centre, connecting seven core apps: {CORE.map((c) => c.label).join(", ")}. On the waitlist: {WAITLIST.map((a) => a.name).join(", ")}.
       </p>
     </div>
+    </TiltContext.Provider>
   );
 }

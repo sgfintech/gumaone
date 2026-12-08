@@ -12,9 +12,7 @@ const fade = (d) => ({ initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y:
 
 function HomeHero() {
   return (
-    <section className="relative bg-white overflow-hidden">
-      {/* Background: a hand holding a phone (Pexels, Jakub Zerdzicki; screen recoloured), faded behind the copy. */}
-      <img src="/photos/hero-hand-phone.webp" alt="" width={2400} height={1500} decoding="async" fetchPriority="high" className="absolute inset-0 w-full h-full object-cover object-[78%_40%] opacity-60 select-none pointer-events-none" draggable={false} />
+    <section className="relative isolate bg-white overflow-hidden">
       <div aria-hidden="true" className="absolute inset-0 bg-white/80 lg:bg-transparent lg:bg-gradient-to-r lg:from-white lg:via-white/85 lg:to-white/25" />
       <div className="relative max-w-7xl mx-auto px-6 pt-10 lg:pt-16 pb-20 lg:pb-28 grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
         <div className="lg:col-span-6">
@@ -37,7 +35,15 @@ function HomeHero() {
             Starting with micro and small businesses in {COMPANY.beachhead}, from Porac, Pampanga.
           </motion.p>
         </div>
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-6 relative">
+          {/*
+            Background: a hand holding a phone (Pexels, Jakub Zerdzicki; screen recoloured).
+            Anchored to the wheel so the hub always sits on the centre of the phone screen,
+            which is at 69.16% across and 51.19% down the image.
+          */}
+          <div aria-hidden="true" className="absolute left-1/2 top-1/2 -z-10 w-[260%] aspect-[2400/1500] pointer-events-none" style={{ transform: "translate(-69.16%, -51.19%)" }}>
+            <img src="/photos/hero-hand-phone.webp" alt="" width={2400} height={1500} decoding="async" fetchPriority="high" className="w-full h-full opacity-60 select-none" draggable={false} />
+          </div>
           <AppWheel />
         </div>
       </div>

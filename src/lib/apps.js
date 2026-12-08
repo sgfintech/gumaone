@@ -64,7 +64,7 @@ export const APPS = [
     categoryLabel: "On-demand services",
     tagline: "Trusted services, directly connected to families.",
     description: "Connect households and OFWs with local service providers for everyday needs, with planned purpose-specific vouchers that make family support more accountable.",
-    status: "live",
+    status: "beta",
     url: "https://kuyaeddie.guma.one",
     image: pexels(7347538),
     alt: "Technician servicing a split-type air conditioner",

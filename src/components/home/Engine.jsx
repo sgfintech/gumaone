@@ -78,7 +78,7 @@ function Compounding({ reduce }) {
       <div className="lg:col-span-5">
         <h3 className="t-head max-w-[12ch]">Why it compounds.</h3>
         <p className="mt-5 max-w-[42ch]">
-          A typical new app has to build all of this before it sells anything. On Guma One, the engine already has five of the six. The next app only builds what makes it different.
+          A typical new app has to build all of this before it sells anything. The Guma One engine is designed to supply five of the six, so the next app only builds what makes it different. The shared parts are still being built.
         </p>
         <div role="radiogroup" aria-label="Compare building a new app" className="mt-8 inline-flex rounded-full bg-tone p-1">
           {[["Without Guma One", false], ["With Guma One", true]].map(([label, v]) => (

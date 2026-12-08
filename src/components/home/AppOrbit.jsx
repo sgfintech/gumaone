@@ -196,7 +196,7 @@ const scrollTo = (href) => document.querySelector(href)?.scrollIntoView({ behavi
 
 export default function AppOrbit() {
   const points = [
-    "One login and one wallet across every app",
+    "One login and one wallet across every app, on the roadmap",
     "AI agents that do the work, with a person always on call",
     "Riders that reach the provincial towns others skip",
   ];
@@ -210,7 +210,7 @@ export default function AppOrbit() {
         <Stagger className="lg:col-span-5">
           <Item as="h2" className="t-head max-w-[13ch]">Every app runs on one engine.</Item>
           <Item as="p" className="mt-8 text-night max-w-[44ch]">
-            Guma One sits at the centre. Guma Kart, Kuya Eddie, PrintAir, BayanGo and every app after them plug into the same account, wallet, AI and rider network, so each new app starts with all of it on day one.
+            Guma One sits at the centre. Guma Kart, Kuya Eddie, PrintAir, BayanGo and every app after them are being connected to one shared account, payments, AI and rider network. Once that is in place, each new app starts with all of it on day one.
           </Item>
           <Item as="ul" className="mt-10 space-y-5">
             {points.map((p) => (

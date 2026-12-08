@@ -58,9 +58,9 @@ export default function AppsEditorial() {
       <div className="max-w-7xl mx-auto px-6 py-24 md:py-40">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-6 items-end">
           <Stagger className="lg:col-span-6">
-            <Item as="h2" className="t-head">{APPS.length} apps. One account.</Item>
+            <Item as="h2" className="t-head">{APPS.length} apps. One ecosystem.</Item>
             <Item as="p" className="mt-6 max-w-[40ch]">
-              All built by one team in Porac, Pampanga, and all running on the same Guma One engine.
+              All built by one team in Porac, Pampanga, and all being built around the same Guma One engine.
             </Item>
           </Stagger>
           <div className="lg:col-span-6">

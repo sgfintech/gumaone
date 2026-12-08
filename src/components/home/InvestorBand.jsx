@@ -20,7 +20,7 @@ export default function InvestorBand() {
             <Item as="p" className="font-semibold text-sun">For investors</Item>
             <Item as="h2" className="mt-4 t-head max-w-[15ch]">Starting in the Philippines. Built for the region.</Item>
             <Item as="p" className="mt-6 text-haze max-w-[44ch]">
-              Every app shares one account, payments, AI and delivery engine. We start with Filipino merchants, then take it to Indonesia, Thailand, Taiwan, Malaysia and Singapore. Angel, institutional and individual investors can all start a conversation.
+              Every app is being built to share one account, payments, AI and delivery engine. We start with Filipino merchants, then take it to Indonesia, Thailand, Taiwan, Malaysia and Singapore. Angel, institutional and individual investors can all start a conversation.
             </Item>
             <Item className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
               <Link to="/investors" className="group inline-flex items-center gap-2 rounded-full bg-sun text-night px-7 py-4 font-semibold transition-[transform,background-color] duration-200 hover:bg-white hover:-translate-y-0.5 active:scale-[0.98]">

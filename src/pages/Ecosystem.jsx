@@ -8,18 +8,19 @@ import { productByKey } from "@/lib/company";
 
 const LAYERS = [
   ["One business identity", "The business signs up once. Its name, location, products and customers are shared by every GUMA product it uses."],
-  ["Shared intelligence", "Guma AI Studio provides AI to every product: writing, replies, insights. A person approves anything important."],
-  ["The products", "Seven focused products, each useful alone: Guma Kart, GumaWeb, Guma AI Studio, Kuya Eddie, PrintAir, Veyron POS and BayanGo."],
+  ["Shared intelligence", "Guma AI Studio writes and replies for every product; GumaPulse turns their data into what the owner should do next. A person approves anything important."],
+  ["The products", "Eight focused products, each useful alone: GumaWeb, Guma Kart, GumaPay, PrintAir, BayanGo, Kuya Eddie, Guma AI Studio and GumaPulse."],
   ["Shared transactions", "Orders, payments through licensed partners, print jobs and deliveries move between products without retyping."],
 ];
 
 const CONNECTIONS = [
   ["GumaWeb → Guma Kart", "A claimed website gets a store, so the business can take orders the day it is found."],
-  ["Guma Kart ↔ Veyron POS", "One product list and one stock count for online and counter sales."],
+  ["Guma Kart → GumaPay", "Each order's payment is checked, matched and recorded once, whichever way the buyer paid."],
   ["Guma Kart → BayanGo", "A paid order books a local delivery with tracking for the buyer."],
   ["Any product → PrintAir", "Packaging, labels and flyers ordered from the merchant's own dashboard."],
   ["Guma AI Studio → all products", "Posts, customer replies and reorder suggestions, using the merchant's own data."],
   ["Kuya Eddie → local merchants", "Household errands and purchases routed to merchants in the ecosystem."],
+  ["All products → GumaPulse", "Sales, stock, payments and deliveries in one view for the owner."],
 ];
 
 const FREE = ["A ready-made website for the business", "Basic business profile and contact details", "A link to start selling with Guma Kart"];
@@ -40,7 +41,7 @@ export default function Ecosystem() {
             <Item as="p" className="t-small font-bold uppercase tracking-[0.08em] text-sunink">The GUMA OS ecosystem</Item>
             <Item as="h1" className="mt-4 t-display lg:!text-[clamp(2.5rem,1.4rem+2.6vw,3.75rem)]">How GUMA OS is designed to work.</Item>
             <Item as="p" className="mt-6 t-lead text-slate2">
-              A small business has seven jobs: get found, sell, run the counter, print, deliver, serve customers and keep up with marketing. GUMA OS gives each job a focused product and connects them, so the business runs as one system. The products are being built first; the connections are what comes next.
+              A small business has the same jobs every day: get found, sell, get paid, print, deliver, serve customers, keep up with marketing and know how it is doing. GUMA OS gives each job a focused product and connects them, so the business runs as one system. The products are being built first; the connections are what comes next.
             </Item>
           </Stagger>
         </div>
@@ -111,7 +112,7 @@ export default function Ecosystem() {
       </Section>
 
       <Section eyebrow="Next" title="See each product in detail.">
-        <p className="mt-6"><SecondaryLink to="/apps">The seven core products</SecondaryLink></p>
+        <p className="mt-6"><SecondaryLink to="/apps">The eight core products</SecondaryLink></p>
       </Section>
 
       <InvestorCta />

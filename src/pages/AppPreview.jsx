@@ -16,7 +16,7 @@ export default function AppPreview() {
       <PageShell>
         <div className="max-w-3xl mx-auto px-6 py-32 text-center">
           <h1 className="t-head">Product not found</h1>
-          <p className="mt-6"><Link to="/apps" className="font-semibold underline decoration-sun underline-offset-4">See the seven core products</Link></p>
+          <p className="mt-6"><Link to="/apps" className="font-semibold underline decoration-sun underline-offset-4">See the eight core products</Link></p>
         </div>
       </PageShell>
     );
@@ -33,7 +33,7 @@ export default function AppPreview() {
             {core ? (
               <StageBadge stage={core.stage} />
             ) : (
-              <span className="inline-flex rounded-full bg-white ring-1 ring-tone-3 px-3 py-1 text-[13px] font-semibold text-slate2">Upcoming concept · not part of the core seven</span>
+              <span className="inline-flex rounded-full bg-white ring-1 ring-tone-3 px-3 py-1 text-[13px] font-semibold text-slate2">Upcoming concept · not part of the core eight</span>
             )}
             <h1 className="mt-6 t-display lg:!text-[clamp(2.5rem,1.6rem+2vw,3.5rem)]">{core?.name || app.name}</h1>
             <p className="mt-4 t-lead font-semibold">{core?.purpose || app.tagline}</p>

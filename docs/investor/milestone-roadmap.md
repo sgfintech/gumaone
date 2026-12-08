@@ -14,6 +14,6 @@ Draft. Dates are left open until the founders confirm the team and budget; each 
 
 ## What is deliberately out of scope for the seed round
 
-- New products beyond the seven.
+- New products beyond the eight.
 - Markets outside the Philippines.
 - Any payment, stored-value or remittance feature run by GUMA itself rather than a licensed partner.

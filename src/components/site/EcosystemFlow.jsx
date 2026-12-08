@@ -5,12 +5,13 @@ import { StageBadge } from "./Kit";
 
 /*
   How a merchant moves through GUMA OS: get found, sell, produce, deliver, sell again.
-  Guma AI Studio runs under every step; Kuya Eddie brings household demand in.
+  Guma AI Studio and GumaPulse run under every step; Kuya Eddie brings household demand in.
   Every connection between products is PLANNED: drawn dashed, and labelled so.
 */
 const STEPS = [
   { step: "Get found", keys: ["gumaweb"], note: "A free business website brings the owner in." },
-  { step: "Sell", keys: ["gumakart", "veyron"], note: "Online orders and counter sales." },
+  { step: "Sell", keys: ["gumakart"], note: "Chats become orders." },
+  { step: "Get paid", keys: ["gumapay"], note: "Every payment checked and recorded." },
   { step: "Produce", keys: ["printair"], note: "Packaging, labels and print on demand." },
   { step: "Deliver", keys: ["bayango"], note: "The order reaches the buyer." },
 ];
@@ -38,7 +39,7 @@ export default function EcosystemFlow({ showStage = true }) {
         </div>
         <div className="flex justify-center py-2 text-slate2" aria-hidden="true"><ArrowDown size={18} /></div>
 
-        <ol className="grid gap-3 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] items-stretch">
+        <ol className="grid gap-3 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr] items-stretch">
           {STEPS.map((s, i) => (
             <React.Fragment key={s.step}>
               <li className="rounded-2xl bg-white p-4 ring-1 ring-tone-3">
@@ -62,9 +63,15 @@ export default function EcosystemFlow({ showStage = true }) {
           <RotateCcw size={16} className="text-sunink" /> The customer buys again, and the merchant adds the next tool when ready.
         </div>
 
-        <div className="mt-4 rounded-2xl border-2 border-dashed border-sunink/40 bg-white px-4 py-4 flex flex-col sm:flex-row sm:items-center gap-3">
-          <ProductChip k="aistudio" showStage={showStage} />
-          <p className="t-small text-slate2 sm:ml-2">Runs under every step: writes posts, answers customers, flags what to reorder. A person approves anything important.</p>
+        <div className="mt-4 rounded-2xl border-2 border-dashed border-sunink/40 bg-white px-4 py-4 grid sm:grid-cols-2 gap-4">
+          <div className="flex flex-col gap-2">
+            <ProductChip k="aistudio" showStage={showStage} />
+            <p className="t-small text-slate2">Writes posts, answers customers and drafts reorders. A person approves anything important.</p>
+          </div>
+          <div className="flex flex-col gap-2">
+            <ProductChip k="gumapulse" showStage={showStage} />
+            <p className="t-small text-slate2">Reads every step and shows the owner what needs attention today.</p>
+          </div>
         </div>
       </div>
       <p className="mt-4 t-small text-slate2 max-w-[70ch]">

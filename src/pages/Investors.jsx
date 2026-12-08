@@ -51,8 +51,8 @@ const EDGES = [
 
 const REVENUE = [
   ["Free entry", "Business website, basic store, quotes.", "Acquisition. Brings merchants in at no cost.", "Planned"],
-  ["Software subscriptions", "Point of sale, premium store and website tools, AI Studio plans.", "Recurring revenue that grows with each product adopted.", "Proposed"],
-  ["Transaction fees", "A small share of orders, print jobs and deliveries.", "Revenue that grows with merchant sales volume.", "Proposed"],
+  ["Software subscriptions", "Premium store and website tools, AI Studio and GumaPulse plans.", "Recurring revenue that grows with each product adopted.", "Proposed"],
+  ["Transaction fees", "A small share of orders, print jobs, deliveries and payments processed through GumaPay's licensed partners.", "Revenue that grows with merchant sales volume.", "Proposed"],
   ["Usage-based AI", "Credits for AI content and automation above a plan's allowance.", "High-margin usage revenue.", "Proposed"],
   ["Services and partners", "Setup and onboarding; payment and remittance revenue only through licensed partners.", "Higher-touch and partner revenue.", "Proposed"],
 ];
@@ -73,7 +73,7 @@ const MILESTONES = [
 const USE_OF_FUNDS = ["Product and engineering", "Merchant acquisition and onboarding", "Compliance, legal and partnerships", "Operations and support"];
 
 const RISKS = [
-  ["Focus", "Seven products is a lot for an early team.", "Prove one loop with two or three products first; the rest follow evidence."],
+  ["Focus", "Eight products is a lot for an early team.", "Prove one loop with two or three products first; the rest follow evidence."],
   ["Regulation", "Payments, stored value and remittance are regulated.", "GUMA will offer these only through licensed partners and claims no regulatory approval it does not hold."],
   ["Data and consent", "Pre-built business websites use public business data.", "Verification, consent, correction, suppression and takedown before launch."],
   ["Competition", "Large platforms could copy single features.", "Compete on the connected ecosystem and provincial reach, not on one feature."],
@@ -90,7 +90,7 @@ function Proposition() {
             The operating ecosystem for Philippine small businesses.
           </Item>
           <Item as="p" className="mt-6 t-lead text-haze max-w-[50ch]">
-            Guma One is building GUMA OS: seven products, designed to work together, that let a micro or small business get found, sell, print, deliver and use AI from one place. Merchants enter free with one product and adopt more as they grow. Each product adopted is another revenue line from the same customer.
+            Guma One is building GUMA OS: eight products, designed to work together, that let a micro or small business get found, sell, get paid, print, deliver and use AI from one place. Merchants enter free with one product and adopt more as they grow. Each product adopted is another revenue line from the same customer.
           </Item>
           <Item className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
             <PrimaryLink href="#contact" onDark>Request the investor brief</PrimaryLink>
@@ -101,7 +101,7 @@ function Proposition() {
           {[
             ["Category", COMPANY.category],
             ["First market", `Philippine MSMEs, ${COMPANY.beachhead} first`],
-            ["Core products", "7, three with public previews"],
+            ["Core products", "8, three with public previews"],
             ["Stage", "Preparing a seed round"],
           ].map(([k, v]) => (
             <div key={k} className="bg-night-2 p-5">
@@ -169,7 +169,7 @@ export default function Investors() {
       <Section id="building" eyebrow="What GUMA is building" title="GUMA OS, an SMB Digital Operating Ecosystem."
         lead="GUMA OS is the coordinating layer for a set of business products. Its job is SMB Ecosystem Orchestration: one business identity, one customer record and orders that move between products, so the business runs as one system instead of six apps. It is not one giant app; each product stays focused and can be adopted on its own." />
 
-      <Section id="products" tone="tone" eyebrow="The seven-product ecosystem" title="Seven core products, each with a clear job.">
+      <Section id="products" tone="tone" eyebrow="The eight-product ecosystem" title="Eight core products, each with a clear job.">
         <ul className="mt-12 grid md:grid-cols-2 gap-4">
           {PRODUCTS.map((p) => (
             <li key={p.key} className="rounded-[24px] bg-white p-6">

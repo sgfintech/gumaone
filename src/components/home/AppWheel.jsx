@@ -69,7 +69,7 @@ function useNarrow() {
   return narrow;
 }
 
-/* A core app links to its live site or its page here; apps with no page yet (GumaPay, GumaPulse) are not links. */
+/* A core app links to its live site or its page here; an app missing from the registry is not a link. */
 const hrefFor = (key) => {
   const app = APPS.find((a) => a.key === key);
   return app ? app.url || `/apps/${key}` : null;

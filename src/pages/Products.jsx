@@ -6,7 +6,7 @@ import { PageShell, Section, StageBadge, InvestorCta } from "@/components/site/K
 import { PRODUCTS, STAGES } from "@/lib/company";
 import { UPCOMING_APPS } from "@/lib/apps";
 
-/* The seven core products, then upcoming concepts kept clearly apart. */
+/* The eight core products, then upcoming concepts kept clearly apart. */
 
 function ProductCard({ p }) {
   return (
@@ -52,7 +52,7 @@ export default function Products() {
         <div className="max-w-7xl mx-auto px-6 pt-16 md:pt-24 pb-4">
           <Stagger className="max-w-3xl">
             <Item as="p" className="t-small font-bold uppercase tracking-[0.08em] text-sunink">Products</Item>
-            <Item as="h1" className="mt-4 t-display lg:!text-[clamp(2.5rem,1.4rem+2.6vw,3.75rem)]">The seven core products of GUMA OS.</Item>
+            <Item as="h1" className="mt-4 t-display lg:!text-[clamp(2.5rem,1.4rem+2.6vw,3.75rem)]">The eight core products of GUMA OS.</Item>
             <Item as="p" className="mt-6 t-lead text-slate2">Each one solves one business job and is being built to work with the others. A business adopts only the products it needs.</Item>
           </Stagger>
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 t-small text-slate2">
@@ -67,7 +67,7 @@ export default function Products() {
       </Section>
 
       <Section id="upcoming" tone="tone" eyebrow="Upcoming concepts" title="Ideas for later, not part of the core."
-        lead="The team has explored other products. They are not part of the seven-product plan and are not what the seed round funds.">
+        lead="The team has explored other products. They are not part of the eight-product plan and are not what the seed round funds.">
         <ul className="mt-8 flex flex-wrap gap-2">
           {UPCOMING_APPS.map((a) => (
             <li key={a.key}><Link to={`/apps/${a.key}`} className="inline-flex rounded-full bg-white px-4 py-2 t-small font-semibold text-slate2 hover:text-night">{a.name}</Link></li>

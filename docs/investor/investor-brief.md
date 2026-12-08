@@ -8,7 +8,7 @@ Draft · December 2026 · Placeholders in **[TO CONFIRM]** must be filled before
 
 ## 1. Summary
 
-Guma One is building GUMA OS, an SMB Digital Operating Ecosystem. It gives a micro or small business seven focused products (for getting found, selling, running the counter, printing, delivery, household services and AI) designed to work as one system. A merchant starts free with one product and adopts more as it grows, and each product adopted is another revenue line from the same customer.
+Guma One is building GUMA OS, an SMB Digital Operating Ecosystem. It gives a micro or small business eight focused products (for getting found, selling, getting paid, printing, delivery, household services, AI and business insight) designed to work as one system. A merchant starts free with one product and adopts more as it grows, and each product adopted is another revenue line from the same customer.
 
 We start with Philippine MSMEs in Central Luzon, from our base in Porac, Pampanga. Three products have public previews today. The shared account, customer record and order flow that connect the products are not built yet; they are what the seed round funds.
 
@@ -59,12 +59,13 @@ GUMA OS coordinates a set of focused products. Its role, SMB Ecosystem Orchestra
 | Guma AI Studio | Work smarter: AI content and automation; also the shared AI layer | Planned |
 | Kuya Eddie | Serve households: Pasuyo and Pabili errands and purchases | In development, public preview |
 | PrintAir | Produce: on-demand printing commerce | In development, public preview |
-| Veyron POS | Run the counter: point of sale and stock | In development |
+| GumaPay | Get paid: payments, verification and payouts through licensed payment partners | Planned |
+| GumaPulse | Read the business: insights across every GUMA app | In development |
 | BayanGo | Deliver: fulfillment and delivery coordination | In development |
 
 Stages: In market (used by people outside the team), In pilot (a named pilot group), In development, Planned. **[TO CONFIRM: any product with users outside the team, and how many]**
 
-**The planned connections** (none exist yet): a claimed GumaWeb site opens a Guma Kart store; Guma Kart and Veyron POS share one product list and stock count; a paid order books a BayanGo delivery; any product can order print from PrintAir; Guma AI Studio works across all of them; Kuya Eddie routes household demand to local merchants.
+**The planned connections** (none exist yet): a claimed GumaWeb site opens a Guma Kart store; Guma Kart passes each order's payment to GumaPay to check and record; a paid order books a BayanGo delivery; any product can order print from PrintAir; Guma AI Studio works across all of them; GumaPulse shows the owner the whole picture; Kuya Eddie routes household demand to local merchants.
 
 ## 6. Differentiation
 
@@ -82,7 +83,7 @@ GUMA's edge, if executed: one ecosystem a merchant can grow into; a free way in 
 | Layer | What is sold | Status |
 | --- | --- | --- |
 | Free entry | Business website, basic store, print quotes | Planned |
-| Subscriptions | POS, premium store and website tools, AI Studio plans | Proposed |
+| Subscriptions | Premium store and website tools, AI Studio and GumaPulse plans | Proposed |
 | Transaction fees | A small share of orders, print jobs and deliveries | Proposed |
 | Usage-based AI | Credits above a plan's allowance | Proposed |
 | Services and partners | Onboarding; payment and remittance revenue only through licensed partners | Proposed |
@@ -99,7 +100,7 @@ The logic: acquisition cost falls because entry is free; revenue per merchant ri
 
 ## 9. Status today
 
-Built: public previews of Guma Kart, PrintAir and Kuya Eddie; working product code for Veyron POS and BayanGo, not yet public; a founding team with twelve years of print and online-selling operations.
+Built: public previews of Guma Kart, PrintAir and Kuya Eddie; working product code for BayanGo, not yet public; GumaPulse in development; a founding team with twelve years of print and online-selling operations.
 
 Not built: one shared account; a shared wallet or payment system; the GumaWeb programme; Guma AI Studio as a product; verified revenue, merchant counts or pilot results.
 

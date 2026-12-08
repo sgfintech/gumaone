@@ -25,7 +25,7 @@ function HomeHero() {
             <span className="block text-sunink">Every business operation working together.</span>
           </motion.h1>
           <motion.p {...fade(0.16)} className="mt-7 t-lead text-night max-w-[44ch]">
-            Guma One is building GUMA OS: seven apps for getting found, selling, printing, delivery and AI, designed to work as one system for Philippine small businesses. A business starts with the app it needs and adds the rest as it grows.
+            Guma One is building GUMA OS: eight apps for getting found, selling, getting paid, printing, delivery and business insight, designed to work as one system for Philippine small businesses. A business starts with the app it needs and adds the rest as it grows.
           </motion.p>
           <motion.div {...fade(0.24)} className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
             <PrimaryLink to="/investors">See the investor case</PrimaryLink>
@@ -54,10 +54,11 @@ function HomeHero() {
 const TOOLS = [
   ["Orders", "Taken in Messenger and Viber chats", "Guma Kart"],
   ["Website", "None, or a page nobody can find", "GumaWeb"],
-  ["Counter sales and stock", "A notebook", "Veyron POS"],
+  ["Payments", "GCash screenshots checked one by one", "GumaPay"],
   ["Printing", "Phone calls to print shops", "PrintAir"],
   ["Delivery", "A rider found by text", "BayanGo"],
   ["Marketing and replies", "Done late at night, if at all", "Guma AI Studio"],
+  ["Knowing how the business is doing", "Guesswork at the end of the month", "GumaPulse"],
 ];
 
 function Problem() {
@@ -92,12 +93,12 @@ function Ecosystem() {
     <Section
       id="ecosystem"
       eyebrow="What GUMA is building"
-      title="Seven products, one operating ecosystem."
+      title="Eight products, one operating ecosystem."
       lead="Each product is useful on its own. GUMA OS is the layer designed to connect them, so a business never has to enter the same customer, product or order twice."
     >
       <EcosystemFlow />
       <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-        <PrimaryLink to="/apps">See all seven products</PrimaryLink>
+        <PrimaryLink to="/apps">See all eight products</PrimaryLink>
         <SecondaryLink to="/ecosystem">How the ecosystem works</SecondaryLink>
       </div>
     </Section>
@@ -106,7 +107,7 @@ function Ecosystem() {
 
 const MODEL = [
   { n: "01", title: "Enter free", body: "A free business website through GumaWeb, or a free Guma Kart store. No upfront cost for the merchant." },
-  { n: "02", title: "Adopt more", body: "As the business grows it adds point of sale, printing, delivery and AI tools, each easier to start because the business is already set up." },
+  { n: "02", title: "Adopt more", body: "As the business grows it adds payments, printing, delivery, AI and insights, each easier to start because the business is already set up." },
   { n: "03", title: "Earn across the ecosystem", body: "Subscriptions for software, small fees on orders, print jobs and deliveries, and usage-based AI. One merchant, several revenue lines." },
 ];
 

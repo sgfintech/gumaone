@@ -37,7 +37,7 @@ Guma One data room
 │   ├── MSME data sources (DTI/PSA and regional sources)
 │   └── Beachhead sizing: Central Luzon
 ├── 4 Product
-│   ├── Product stage register (the seven products)
+│   ├── Product stage register (the eight products)
 │   ├── Demo access and screenshots
 │   └── Product roadmap
 ├── 5 Commercial

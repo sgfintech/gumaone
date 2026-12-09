@@ -18,7 +18,7 @@ const MARKETS = [
   { country: "Philippines", count: "1.1M", role: "First market. Beachhead in Central Luzon.", source: "DTI / PSA, 2022", url: DTI_URL },
   { country: "Indonesia", count: "64M", role: "Largest base of micro sellers in the region.", source: "Ministry of Cooperatives & SMEs, 2023", url: "https://databoks.katadata.co.id/en/energy/statistics/96a92a1d36ee7fe/data-check-gibran-claims-indonesia-has-64-million-msmes-is-it-true" },
   { country: "Thailand", count: "3.2M", role: "Dense SME base, social selling and motorbike delivery.", source: "OSMEP, 2022", url: "https://statista.com/statistics/1337417/thailand-number-of-msmes" },
-  { country: "Taiwan", count: "1.67M", role: "Mature SME economy with a large Filipino community.", source: "MOEA SME White Paper, 2023", url: "https://fwnews.com.tw/there-are-1-67-million-small-and-medium-sized-enterprises-and-nearly-58-of-them-employ-migrant-workers/" },
+  { country: "Vietnam", count: "1M+", role: "Fast-growing base of new businesses; formal firms only, household businesses not counted.", source: "National Statistics Office via VietNamNet", url: "https://vietnamnet.vn/en/more-than-1-million-businesses-nationwide-in-operation-2482615.html" },
   { country: "Malaysia", count: "1.1M", role: "Similar retail and delivery patterns.", source: "DOSM, 2023", url: "https://dosm.gov.my/portal-main/release-content/micro-small--medium-enterprises-msmes-performance-2023" },
   { country: "Singapore", count: "340K", role: "Regional hub for partners and capital.", source: "SingStat, 2023", url: "https://www.singstat.gov.sg/modules/infographics/singapore-enterprise-landscape" },
 ];
@@ -60,7 +60,7 @@ const REVENUE = [
 const EXPANSION = [
   ["Now", "Central Luzon", "Prove one complete business loop with pilot merchants near our base in Porac, Pampanga."],
   ["Next", "The Philippines", "Repeat the loop in other provinces once unit economics are healthy."],
-  ["Later", "Southeast Asia and Taiwan", "Software that needs no local supply travels first. Expansion follows evidence, not ambition."],
+  ["Later", "The rest of Southeast Asia", "Software that needs no local supply travels first. Expansion follows evidence, not ambition."],
 ];
 
 const MILESTONES = [
@@ -154,7 +154,7 @@ export default function Investors() {
           </table>
         </div>
         <p className="mt-4 t-small text-slate2 max-w-[80ch]">
-          Counts of businesses from each government's latest published figures; years and definitions differ, and Indonesia's total is mostly micro businesses. These are counts, not revenue projections. The share of Philippine MSMEs GUMA can serve first (digitally active businesses in Central Luzon) is being sized and will be stated in the investor brief.
+          Counts of businesses from each government's latest published figures; years and definitions differ, and Indonesia's total is mostly micro businesses. Across all ten ASEAN countries the ASEAN Secretariat counts about 70 million MSMEs. These are counts, not revenue projections. The share of Philippine MSMEs GUMA can serve first (digitally active businesses in Central Luzon) is being sized and will be stated in the investor brief.
         </p>
       </Section>
 

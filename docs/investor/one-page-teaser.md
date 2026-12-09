@@ -12,7 +12,7 @@ Draft · December 2026 · Confidential once placeholders are filled
 
 **The model.** Land and expand. A merchant enters free (a GumaWeb website or a Guma Kart store) and adopts more products as the business grows. Proposed revenue: software subscriptions, small transaction fees on orders, print jobs and deliveries, usage-based AI, and partner revenue through licensed providers. *No revenue is reported yet.*
 
-**The market.** 1.1 million MSMEs in the Philippines (DTI, 2022). Beachhead: Central Luzon, from our base in Porac, Pampanga. Across our six target markets in Southeast Asia and Taiwan, about 71 million MSMEs by government counts.
+**The market.** 1.1 million MSMEs in the Philippines (DTI, 2022). Beachhead: Central Luzon, from our base in Porac, Pampanga. Across Southeast Asia, about 70 million MSMEs (ASEAN Secretariat).
 
 **The eight products.**
 

@@ -2,10 +2,10 @@ import React, { useEffect, useRef } from "react";
 import seaLand from "@/lib/seaLand.json";
 
 /*
-  Southeast Asia and Taiwan as a faint silhouette, filled with tiny stars.
+  Southeast Asia as a faint silhouette, filled with tiny stars.
   Each star is a small business: it drops in, settles on the land, twinkles,
   and after a while fades and drops in again somewhere else. The six target
-  markets pulse at their capitals, Manila strongest (home).
+  markets (Philippines, Vietnam, Thailand, Malaysia, Singapore, Indonesia) pulse at their capitals, Manila strongest (home).
 
   Coastlines: Natural Earth 1:50m land (public domain, naturalearthdata.com),
   via the world-atlas package, simplified to ~2,500 points. Equirectangular projection.
@@ -18,7 +18,7 @@ const LAND = seaLand.polygons;
 
 const HUBS = [
   { name: "Manila", lon: 121.0, lat: 14.6, home: true },
-  { name: "Taipei", lon: 121.56, lat: 25.03 },
+  { name: "Hanoi", lon: 105.85, lat: 21.03 },
   { name: "Bangkok", lon: 100.5, lat: 13.75 },
   { name: "Kuala Lumpur", lon: 101.7, lat: 3.14 },
   { name: "Singapore", lon: 103.82, lat: 1.35 },

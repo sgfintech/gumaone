@@ -34,11 +34,11 @@ The result: orders are retyped, payments are chased, stock runs out unnoticed an
 | Philippines (first market) | 1.1M | DTI / PSA, 2022 |
 | Indonesia | 64M | Ministry of Cooperatives & SMEs, 2023 |
 | Thailand | 3.2M | OSMEP, 2022 |
-| Taiwan | 1.67M | MOEA SME White Paper, 2023 |
+| Vietnam | 1M+ (formal firms only) | National Statistics Office, via VietNamNet |
 | Malaysia | 1.1M | DOSM, 2023 |
 | Singapore | 340K | SingStat, 2023 |
 
-These are counts of businesses from government sources; years and definitions differ, and Indonesia's total is mostly micro businesses. They are not revenue projections. The secondary sources used on the website for Indonesia, Thailand and Taiwan should be replaced with the primary government reports before diligence.
+These are counts of businesses from government sources; years and definitions differ, and Indonesia's total is mostly micro businesses. They are not revenue projections. Across all ten ASEAN countries the ASEAN Secretariat counts about 70 million MSMEs. The secondary sources used on the website for Indonesia, Thailand and Vietnam should be replaced with the primary government reports before diligence.
 
 **Beachhead.** Central Luzon. **[TO CONFIRM: number of MSMEs in Central Luzon and the share that are digitally active, with source]**
 
@@ -96,7 +96,7 @@ The logic: acquisition cost falls because entry is free; revenue per merchant ri
 
 1. **Now, Central Luzon.** Pilot merchants near Porac, Pampanga, recruited through the founders' local network and the GumaWeb free-website offer.
 2. **Next, the Philippines.** Other provinces once the loop shows healthy unit economics.
-3. **Later, Southeast Asia and Taiwan.** Software products first; expansion follows evidence.
+3. **Later, the rest of Southeast Asia.** Software products first; expansion follows evidence.
 
 ## 9. Status today
 

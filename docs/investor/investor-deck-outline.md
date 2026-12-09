@@ -6,7 +6,7 @@ Each slide: the headline (the point, as a sentence), what goes on it, and the vi
 | --- | --- | --- | --- |
 | 1 | GUMA OS: one connected ecosystem for Philippine small businesses. | Company, category (SMB Digital Operating Ecosystem), promise, contact. | GUMA OS wheel with the eight product icons. |
 | 2 | Small businesses run on tools that do not talk to each other. | Six business jobs and how each is done today: chat, personal e-wallet, notebook, phone calls, texting riders. | Six-row "job / today" table. |
-| 3 | 1.1 million Philippine MSMEs, and about 71 million across our target region. | Government MSME counts with sources; Central Luzon beachhead. **[TO CONFIRM: beachhead sizing]** | Map of the six markets, Philippines highlighted. |
+| 3 | 1.1 million Philippine MSMEs, and about 70 million across Southeast Asia. | Government MSME counts with sources; Central Luzon beachhead. **[TO CONFIRM: beachhead sizing]** | TAM/SAM/SOM funnel (tam-sam-som.png), or a map of Southeast Asia with the Philippines highlighted. |
 | 4 | The habits are here; the connected tools are not. | Why now: chat selling, e-wallets, affordable AI, provincial gap. | Three short columns. |
 | 5 | GUMA OS gives each business job a focused product and connects them. | What GUMA OS is; SMB Ecosystem Orchestration in plain words; not one giant app. | Four-layer diagram: identity, intelligence, products, shared transactions. |
 | 6 | Eight products, each with a clear job. | Product, job, stage for all eight. | Grid of eight product cards with stage badges. |

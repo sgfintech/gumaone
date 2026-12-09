@@ -58,7 +58,7 @@ export default function Footer() {
             </p>
             <p className="mt-6 t-small text-haze/90 max-w-[40ch] flex items-center gap-2">
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-sun-2 shrink-0" aria-hidden="true" />
-              Every dot is a small business. About 71 million of them across our six target markets.
+              Every dot is a small business. About 70 million of them across Southeast Asia.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

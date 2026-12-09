@@ -19,7 +19,7 @@ const CORE = [
   { key: "bayango", label: "BayanGo", icon: "/logos/icon-bayango.webp" },
   { key: "kuyaeddie", label: "Kuya Eddie", icon: "/logos/icon-kuyaeddie.webp" },
   { key: "aistudio", label: "Guma AI Studio", icon: "/logos/icon-aistudio.webp" },
-  { key: "gumapulse", label: "GumaPulse", icon: "/logos/icon-gumapulse.svg", note: "In development" },
+  { key: "gumapulse", label: "GumaPulse", icon: "/logos/icon-gumapulse.svg" },
   { key: "gumaweb", label: "GumaWeb", icon: "/logos/icon-gumaweb.webp" },
 ];
 const CORE_KEYS = new Set(CORE.map((c) => c.key));

@@ -46,12 +46,14 @@ function HomeHero() {
   );
 }
 
+// In the order a sale happens, then the layers around it (same order as the products).
 const TOOLS = [
-  ["Orders", "Taken in Messenger and Viber chats", "Guma Kart"],
-  ["Website", "None, or a page nobody can find", "GumaWeb"],
-  ["Payments", "GCash screenshots checked one by one", "GumaPay"],
+  ["Getting found online", "None, or a page nobody can find", "GumaWeb"],
+  ["Taking orders", "Typed out from Messenger and Viber chats", "Guma Kart"],
+  ["Getting paid", "GCash screenshots checked one by one", "GumaPay"],
   ["Printing", "Phone calls to print shops", "PrintAir"],
   ["Delivery", "A rider found by text", "BayanGo"],
+  ["Customers from nearby households", "Word of mouth and neighbourhood group chats", "Kuya Eddie"],
   ["Marketing and replies", "Done late at night, if at all", "Guma AI Studio"],
   ["Knowing how the business is doing", "Guesswork at the end of the month", "GumaPulse"],
 ];

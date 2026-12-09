@@ -1,9 +1,16 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
     darkMode: ["class"],
+    // Hover styles apply only on devices that can hover, so taps never stick in a hover state.
+    future: { hoverOnlyWhenSupported: true },
     content: ["./index.html", "./src/**/*.{ts,tsx,js,jsx}"],
   theme: {
   	extend: {
+  		transitionTimingFunction: {
+  			DEFAULT: 'cubic-bezier(0.23, 1, 0.32, 1)',
+  			out: 'cubic-bezier(0.23, 1, 0.32, 1)',
+  			'in-out': 'cubic-bezier(0.77, 0, 0.175, 1)'
+  		},
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',

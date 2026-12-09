@@ -68,20 +68,20 @@ export default function Navbar() {
             Investor inquiry
           </Link>
         </div>
-        <button onClick={() => setOpen((v) => !v)} className="lg:hidden inline-flex items-center rounded-full bg-tone px-3 py-2 text-night" aria-label="Menu">
+        <button onClick={() => setOpen((v) => !v)} className="lg:hidden inline-flex items-center rounded-full bg-tone px-3 py-2 text-night transition-transform duration-150 active:scale-[0.94]" aria-label="Menu" aria-expanded={open}>
           {open ? <X size={18} /> : <Menu size={18} />}
         </button>
       </div>
       <AnimatePresence>
         {open && (
-          <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="lg:hidden overflow-hidden bg-white">
+          <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto", transition: { duration: 0.26, ease: [0.23, 1, 0.32, 1] } }} exit={{ opacity: 0, height: 0, transition: { duration: 0.18, ease: [0.23, 1, 0.32, 1] } }} className="lg:hidden overflow-hidden bg-white">
             <div className="px-6 py-4 flex flex-col">
               {NAV.map((item) => (
                 <button key={item.label} onClick={() => go(item)} className="py-3 text-left text-lg font-semibold text-night">
                   {item.label}
                 </button>
               ))}
-              <Link to="/investors#contact" className="mt-4 text-center px-5 py-3 rounded-full bg-sunink text-white font-semibold">
+              <Link to="/investors#contact" className="mt-4 text-center px-5 py-3 rounded-full bg-sunink text-white font-semibold transition-transform duration-150 active:scale-[0.97]">
                 Investor inquiry
               </Link>
             </div>

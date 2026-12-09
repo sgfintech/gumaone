@@ -69,7 +69,7 @@ export default function Hero() {
             <LoopSteps reduce={reduce} />
           </motion.ol>
           <motion.div {...fade(0.3)} className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <button onClick={() => scrollTo("#apps")} className="group inline-flex items-center gap-2 rounded-full bg-sunink text-white px-7 py-4 font-semibold transition-[transform,background-color] duration-200 hover:bg-night hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]">
+            <button onClick={() => scrollTo("#apps")} className="group inline-flex items-center gap-2 rounded-full bg-sunink text-white px-7 py-4 font-semibold transition-[transform,background-color] duration-200 hover:bg-night hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]">
               Start free <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
             </button>
             <button onClick={() => scrollTo("#engine")} className="font-semibold text-night underline decoration-sun decoration-2 underline-offset-[6px] hover:decoration-night transition-colors">

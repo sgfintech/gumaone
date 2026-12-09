@@ -66,7 +66,7 @@ export function Placeholder({ children }) {
 }
 
 export function PrimaryLink({ to, href, children, onDark = false }) {
-  const cls = `group inline-flex items-center gap-2 rounded-full px-7 py-4 font-semibold transition-[transform,background-color] duration-200 hover:-translate-y-0.5 active:scale-[0.98] ${
+  const cls = `group inline-flex items-center gap-2 rounded-full px-7 py-4 font-semibold transition-[transform,background-color] duration-200 hover:-translate-y-0.5 active:scale-[0.97] ${
     onDark ? "bg-sun text-night hover:bg-white" : "bg-sunink text-white hover:bg-night"
   }`;
   const inner = <>{children} <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" /></>;

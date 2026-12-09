@@ -7,8 +7,8 @@ import { PageShell, Section, StageBadge, PrimaryLink, SecondaryLink, InvestorCta
 import EcosystemFlow from "@/components/site/EcosystemFlow";
 import { COMPANY, PRODUCTS, STATUS_TODAY, DTI_URL } from "@/lib/company";
 
-const EASE = [0.22, 1, 0.36, 1];
-const fade = (d) => ({ initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { delay: d, duration: 0.7, ease: EASE } });
+const EASE = [0.23, 1, 0.32, 1];
+const fade = (d) => ({ initial: { opacity: 0, transform: "translateY(12px)" }, animate: { opacity: 1, transform: "translateY(0px)" }, transition: { delay: d * 0.75, duration: 0.6, ease: EASE } });
 
 function HomeHero() {
   return (
@@ -225,11 +225,11 @@ function Merchants() {
         <p className="t-lead font-semibold max-w-[34ch]">Merchant or partner? Try a public preview or write to us.</p>
         <div className="flex flex-wrap items-center gap-2">
           {previews.map((p) => (
-            <a key={p.key} href={p.preview} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-full bg-tone px-4 py-2 font-semibold transition-colors hover:bg-night hover:text-white">
+            <a key={p.key} href={p.preview} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-full bg-tone px-4 py-2 font-semibold transition-[transform,background-color,color] duration-200 hover:bg-night hover:text-white active:scale-[0.97]">
               {p.name} <ArrowUpRight size={15} />
             </a>
           ))}
-          <a href={`mailto:${COMPANY.generalEmail}`} className="inline-flex items-center rounded-full ring-1 ring-tone-3 px-4 py-2 font-semibold hover:bg-tone">{COMPANY.generalEmail}</a>
+          <a href={`mailto:${COMPANY.generalEmail}`} className="inline-flex items-center rounded-full ring-1 ring-tone-3 px-4 py-2 font-semibold transition-[transform,background-color] duration-200 hover:bg-tone active:scale-[0.97]">{COMPANY.generalEmail}</a>
         </div>
       </div>
     </section>

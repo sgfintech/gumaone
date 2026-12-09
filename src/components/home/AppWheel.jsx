@@ -185,12 +185,12 @@ export default function AppWheel() {
                 <Tag
                   {...(href ? { href } : {})}
                   {...(ext ? { target: "_blank", rel: "noopener" } : {})}
-                  initial={reduce ? false : { opacity: 0, scale: 0.6 }}
+                  initial={reduce ? false : { opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.5 + i * 0.08 }}
+                  transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1], delay: 0.4 + i * 0.05 }}
                   className="group flex flex-col items-center gap-1.5"
                 >
-                  <span className="ui-card flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white ring-1 ring-tone-2 transition-transform duration-300 group-hover:scale-110">
+                  <span className="ui-card flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white ring-1 ring-tone-2 transition-transform duration-200 group-hover:scale-[1.06] group-active:scale-[0.97]">
                     <img src={c.icon} alt="" className="w-8 h-8 sm:w-11 sm:h-11 object-contain" draggable={false} />
                   </span>
                   <span className="hidden sm:block whitespace-nowrap rounded-full bg-white/90 px-2.5 py-0.5 text-[12px] font-semibold text-night shadow-sm">{c.label}</span>
@@ -208,9 +208,9 @@ export default function AppWheel() {
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" style={p3d}>
        <Billboard lift={70}>
         <motion.div
-          initial={reduce ? false : { opacity: 0, scale: 0.7 }}
+          initial={reduce ? false : { opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
+          transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1], delay: 0.2 }}
           className="relative flex flex-col items-center justify-center w-[104px] h-[104px] sm:w-[136px] sm:h-[136px] rounded-full bg-night text-white shadow-[0_18px_50px_-12px_rgba(15,47,81,0.55)] ring-4 ring-white"
         >
           {!reduce && <span className="absolute inset-0 rounded-full ring-2 ring-sun-2/60 g1-ripple" aria-hidden="true" />}

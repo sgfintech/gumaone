@@ -23,7 +23,7 @@ export default function InvestorBand() {
               Every app is being built to share one account, payments, AI and delivery engine. We start with Filipino merchants, then take it across Southeast Asia: Indonesia, Vietnam, Thailand, Malaysia and Singapore. Angel, institutional and individual investors can all start a conversation.
             </Item>
             <Item className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <Link to="/investors" className="group inline-flex items-center gap-2 rounded-full bg-sun text-night px-7 py-4 font-semibold transition-[transform,background-color] duration-200 hover:bg-white hover:-translate-y-0.5 active:scale-[0.98]">
+              <Link to="/investors" className="group inline-flex items-center gap-2 rounded-full bg-sun text-night px-7 py-4 font-semibold transition-[transform,background-color] duration-200 hover:bg-white hover:-translate-y-0.5 active:scale-[0.97]">
                 See the investor case <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
               <a href="mailto:ceo@sggwebs.com?subject=Guma%20One%20investor%20brief%20request" className="font-semibold underline decoration-sun decoration-2 underline-offset-[6px] hover:decoration-white">

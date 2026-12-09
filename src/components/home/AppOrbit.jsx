@@ -221,7 +221,7 @@ export default function AppOrbit() {
             ))}
           </Item>
           <Item>
-            <button onClick={() => scrollTo("#apps")} className="group mt-12 inline-flex items-center gap-2 rounded-full bg-night text-white px-7 py-4 font-semibold transition-[transform,background-color] duration-200 hover:bg-sunink hover:-translate-y-0.5 active:scale-[0.98]">
+            <button onClick={() => scrollTo("#apps")} className="group mt-12 inline-flex items-center gap-2 rounded-full bg-night text-white px-7 py-4 font-semibold transition-[transform,background-color] duration-200 hover:bg-sunink hover:-translate-y-0.5 active:scale-[0.97]">
               See the seven core apps <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
             </button>
           </Item>

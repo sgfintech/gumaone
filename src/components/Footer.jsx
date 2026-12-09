@@ -20,7 +20,7 @@ function Wordmark() {
       initial={reduce ? false : { y: 24 }}
       whileInView={{ y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
     />
   );
 }
@@ -65,7 +65,7 @@ export default function Footer() {
             <Link to="/investors#contact" className="group inline-flex items-center gap-2 rounded-full bg-sun text-night px-6 py-3.5 font-semibold transition-[transform,background-color] duration-200 hover:bg-white hover:-translate-y-0.5">
               Investor inquiry <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
-            <Link to="/ecosystem" className="inline-flex items-center gap-2 rounded-full ring-1 ring-white/30 px-6 py-3.5 font-semibold transition-[transform,background-color] duration-200 hover:bg-white/10 hover:-translate-y-0.5">
+            <Link to="/ecosystem" className="inline-flex items-center gap-2 rounded-full ring-1 ring-white/30 px-6 py-3.5 font-semibold transition-[transform,background-color] duration-200 hover:bg-white/10 hover:-translate-y-0.5 active:scale-[0.97]">
               How GUMA OS works
             </Link>
           </div>
@@ -126,7 +126,7 @@ export default function Footer() {
                   autoComplete="email"
                   className="min-w-0 flex-1 bg-transparent px-5 py-3.5 text-white placeholder:text-white/60 focus:outline-none"
                 />
-                <button type="submit" className="shrink-0 bg-white text-sunink px-5 font-semibold transition-colors hover:bg-[#D9F0B8]">
+                <button type="submit" className="shrink-0 bg-white text-sunink px-5 font-semibold transition-colors hover:bg-[#D9F0B8] active:bg-[#C6E59A]">
                   Subscribe
                 </button>
               </form>
@@ -140,7 +140,7 @@ export default function Footer() {
               <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy</Link>
               <Link to="/terms-of-service" className="hover:text-white transition-colors">Terms</Link>
               <Link to="/refund-policy" className="hover:text-white transition-colors">Refunds</Link>
-              <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="inline-flex items-center gap-2 rounded-full bg-white text-sunink px-5 py-2.5 font-semibold transition-transform duration-200 hover:-translate-y-0.5">
+              <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="inline-flex items-center gap-2 rounded-full bg-white text-sunink px-5 py-2.5 font-semibold transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.97]">
                 Back to top <ArrowUp size={16} />
               </button>
             </div>

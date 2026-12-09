@@ -57,11 +57,11 @@ export default function AppPreview() {
 
         <div className="mt-10 flex flex-wrap items-center gap-4">
           {core?.preview && (
-            <a href={core.preview} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-full bg-sunink px-6 py-3 font-semibold text-white hover:bg-night transition-colors">
+            <a href={core.preview} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-full bg-sunink px-6 py-3 font-semibold text-white transition-[transform,background-color] duration-200 hover:bg-night active:scale-[0.97]">
               {core.stage === "live" ? `Open ${core.name}` : "Open the public preview"} <ArrowUpRight size={16} />
             </a>
           )}
-          <a href={`mailto:${COMPANY.generalEmail}?subject=${encodeURIComponent(`${app.name}: updates`)}`} className="inline-flex items-center rounded-full ring-1 ring-tone-3 px-6 py-3 font-semibold hover:bg-tone">
+          <a href={`mailto:${COMPANY.generalEmail}?subject=${encodeURIComponent(`${app.name}: updates`)}`} className="inline-flex items-center rounded-full ring-1 ring-tone-3 px-6 py-3 font-semibold transition-[transform,background-color] duration-200 hover:bg-tone active:scale-[0.97]">
             Ask for updates by email
           </a>
         </div>

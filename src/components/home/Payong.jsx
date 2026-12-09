@@ -79,10 +79,10 @@ export function PayongClipDefs() {
   );
 }
 
-const EASE = [0.22, 1, 0.36, 1];
+const EASE = [0.23, 1, 0.32, 1];
 
 /* For grids: <Stagger> is the container, each <Item> keeps its own layout classes. */
-export function Stagger({ as = "div", className = "", children, stagger = 0.09 }) {
+export function Stagger({ as = "div", className = "", children, stagger = 0.06 }) {
   const Tag = motion[as] || motion.div;
   return (
     <Tag
@@ -99,10 +99,10 @@ export function Stagger({ as = "div", className = "", children, stagger = 0.09 }
 
 /* Text rises into place; media ("reveal") opens from a soft blur with a slight scale. */
 const VARIANTS = {
-  rise: { hidden: { opacity: 0, y: 28 }, show: { opacity: 1, y: 0, transition: { duration: 0.75, ease: EASE } } },
+  rise: { hidden: { opacity: 0, transform: "translateY(14px)" }, show: { opacity: 1, transform: "translateY(0px)", transition: { duration: 0.55, ease: EASE } } },
   reveal: {
-    hidden: { opacity: 0, scale: 0.94, filter: "blur(10px)" },
-    show: { opacity: 1, scale: 1, filter: "blur(0px)", transition: { duration: 0.9, ease: EASE } },
+    hidden: { opacity: 0, transform: "scale(0.97)", filter: "blur(4px)" },
+    show: { opacity: 1, transform: "scale(1)", filter: "blur(0px)", transition: { duration: 0.6, ease: EASE } },
   },
 };
 

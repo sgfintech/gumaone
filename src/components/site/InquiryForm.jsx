@@ -155,7 +155,7 @@ export default function InquiryForm({ defaultType = "", defaultInterest = "", so
         </div>
       </div>
       <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <button type="submit" disabled={state === "saving"} className="inline-flex items-center gap-2 rounded-full bg-sunink text-white px-7 py-4 font-semibold transition-[transform,background-color] duration-200 hover:bg-night hover:-translate-y-0.5 active:scale-[0.98] disabled:opacity-60">
+        <button type="submit" disabled={state === "saving"} className="inline-flex items-center gap-2 rounded-full bg-sunink text-white px-7 py-4 font-semibold transition-[transform,background-color] duration-200 hover:bg-night hover:-translate-y-0.5 active:scale-[0.97] disabled:opacity-60">
           {state === "saving" ? "Sending…" : "Send inquiry"}
         </button>
         <p className="t-small text-slate2">Please do not include confidential or financial details in this form.</p>

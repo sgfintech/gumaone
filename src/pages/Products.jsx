@@ -23,11 +23,11 @@ function ProductCard({ p }) {
         <div className="mt-4"><StageBadge stage={p.stage} /></div>
         <div className="mt-6">
           {p.preview ? (
-            <a href={p.preview} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-full bg-sunink px-5 py-2.5 font-semibold text-white hover:bg-night transition-colors">
+            <a href={p.preview} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-full bg-sunink px-5 py-2.5 font-semibold text-white transition-[transform,background-color] duration-200 hover:bg-night active:scale-[0.97]">
               {p.stage === "live" ? `Open ${p.name}` : "Open the public preview"} <ArrowUpRight size={16} />
             </a>
           ) : (
-            <Link to="/investors#contact" className="inline-flex items-center rounded-full bg-tone px-5 py-2.5 font-semibold hover:bg-tone-2 transition-colors">
+            <Link to="/investors#contact" className="inline-flex items-center rounded-full bg-tone px-5 py-2.5 font-semibold transition-[transform,background-color] duration-200 hover:bg-tone-2 active:scale-[0.97]">
               Ask about {p.name}
             </Link>
           )}

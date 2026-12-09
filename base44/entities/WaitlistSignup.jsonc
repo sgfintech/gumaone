@@ -1,0 +1,24 @@
+{
+  "name": "WaitlistSignup",
+  "type": "object",
+  "properties": {
+    "app": { "type": "string", "title": "Product", "enum": ["gumaweb", "gumapay", "aistudio", "gumapulse"] },
+    "name": { "type": "string", "title": "Name", "maxLength": 120 },
+    "email": { "type": "string", "format": "email", "title": "Email", "maxLength": 254 },
+    "role": { "type": "string", "title": "Joining because", "enum": ["I run a business", "I want to invest", "I want to partner"] },
+    "business": { "type": "string", "title": "Business or organisation", "maxLength": 160 },
+    "town": { "type": "string", "title": "Town or city", "maxLength": 120 },
+    "business_type": { "type": "string", "title": "Type of business", "maxLength": 80 },
+    "consent": { "type": "boolean", "title": "Consented to emails about this product" },
+    "source_page": { "type": "string", "title": "Page the form was sent from", "maxLength": 120 }
+  },
+  "required": ["app", "name", "email", "role", "consent"],
+  // Waitlist sign-ups hold names and emails. Anyone may join; only admins may read,
+  // change or delete them.
+  "rls": {
+    "create": true,
+    "read": { "user_condition": { "role": "admin" } },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}

@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Check, Minus } from "lucide-react";
 import AppWheel from "@/components/home/AppWheel";
@@ -85,7 +86,9 @@ function Problem() {
                       {p.name} <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   ) : (
-                    <span className="font-semibold text-sunink">{p.name}</span>
+                    <Link to={`/waitlist/${p.key}`} className="font-semibold text-sunink underline decoration-tone-3 decoration-2 underline-offset-4 transition-colors hover:decoration-sun">
+                      {p.name} <span className="font-normal text-slate2">· join the waitlist</span>
+                    </Link>
                   )}
                   <span className="block text-slate2">{line}</span>
                 </span>

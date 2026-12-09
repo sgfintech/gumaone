@@ -16,6 +16,7 @@ const AppPreview = lazy(() => import('./pages/AppPreview'));
 const About = lazy(() => import('./pages/About'));
 const Ecosystem = lazy(() => import('./pages/Ecosystem'));
 const Products = lazy(() => import('./pages/Products'));
+const Waitlist = lazy(() => import('./pages/Waitlist'));
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -51,6 +52,7 @@ const AuthenticatedApp = () => {
       <Route path="/ecosystem" element={<Ecosystem />} />
       <Route path="/apps" element={<Products />} />
       <Route path="/apps/:key" element={<AppPreview />} />
+      <Route path="/waitlist/:key" element={<Waitlist />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
       <Route path="/terms-of-service" element={<TermsOfService />} />
       <Route path="/refund-policy" element={<RefundPolicy />} />

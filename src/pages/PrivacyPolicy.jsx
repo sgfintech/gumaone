@@ -46,6 +46,13 @@ export default function PrivacyPolicy() {
                 and usage patterns through cookies and analytics tools.
               </p>
               <p className="mt-3">
+                <strong>Product waitlists.</strong> A waitlist form asks for your name, email
+                address, what brings you (business, investing or partnering), and optionally
+                your business or organisation, town and type of business. We use these only to
+                invite you to that product and to email you about it. We do not sell or share
+                them with third parties, and you can ask us to delete them at any time.
+              </p>
+              <p className="mt-3">
                 <strong>Investor and partner inquiries.</strong> The inquiry form on our
                 investor page asks for your name, email address, organisation (optional),
                 the type of investor or partner you are, what you would like from us and

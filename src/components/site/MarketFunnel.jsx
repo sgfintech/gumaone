@@ -60,7 +60,7 @@ export default function MarketFunnel() {
                 <t.Icon className="size-7 sm:size-9 text-white" strokeWidth={1.7} aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <p className={`t-small font-spartan font-bold uppercase tracking-[0.08em] ${t.tagInk}`}>{t.tag}</p>
+                <p className={`font-spartan font-bold ${t.tagInk}`}>{t.tag}</p>
                 <p className="mt-0.5 font-spartan font-bold text-[clamp(1.8rem,1.3rem+1.6vw,2.4rem)] leading-tight text-night">
                   {t.amount} <span className="text-[1rem] font-medium text-slate2">a year</span>
                 </p>
@@ -74,7 +74,7 @@ export default function MarketFunnel() {
         </div>
       </div>
 
-      <p className="mt-8 t-small text-slate2 max-w-[90ch]">
+      <p className="mt-8 t-small text-slate2 max-w-[70ch]">
         Illustrative, not a forecast. The revenue per merchant, the 65% gross margin and the 1,000-merchant target are planning assumptions, not results.
         Every market is priced at the Philippine rate; real prices will differ by country, and many of Indonesia's businesses are ultra-micro.
         Sources: <a href="https://asean.org/our-communities/economic-community/resilient-and-inclusive-asean/development-of-micro-small-and-medium-enterprises-in-asean-msme/" target="_blank" rel="noopener" className="underline underline-offset-4">ASEAN Secretariat</a> (about 70 million);{" "}

@@ -37,7 +37,7 @@ export default function Footer() {
     window.location.href = `mailto:info@sggwebs.com?subject=${encodeURIComponent("Guma One updates: subscribe")}&body=${encodeURIComponent(body)}`;
   };
 
-  const head = "text-[13px] font-bold uppercase tracking-[0.08em] text-[#D9F0B8]";
+  const head = "font-spartan font-bold text-[#D9F0B8]";
   const link = "text-white hover:text-[#D9F0B8] transition-colors";
 
   return (
@@ -134,8 +134,8 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="mt-20 pt-8 border-t border-white/20 flex flex-col md:flex-row md:items-center justify-between gap-6 t-small text-white/80">
-            <p>© {new Date().getFullYear()} SGG IT Services · Guma One · DTI Business Name Reg. No. 4217383</p>
+          <div className="mt-20 pt-8 flex flex-col md:flex-row md:items-center justify-between gap-6 t-small text-white/80">
+            <p className="flex flex-wrap gap-x-2"><span>© {new Date().getFullYear()} SGG IT Services · Guma One</span><span>DTI Business Name Reg. No. 4217383</span></p>
             <div className="flex flex-wrap items-center gap-6">
               <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy</Link>
               <Link to="/terms-of-service" className="hover:text-white transition-colors">Terms</Link>

@@ -23,8 +23,7 @@ export default function About() {
       <section className="bg-white">
         <div className="max-w-7xl mx-auto px-6 pt-16 md:pt-24 pb-16 grid lg:grid-cols-12 gap-12 items-center">
           <Stagger className="lg:col-span-7">
-            <Item as="p" className="t-small font-bold uppercase tracking-[0.08em] text-sunink">About Guma One</Item>
-            <Item as="h1" className="mt-4 t-display lg:!text-[clamp(2.5rem,1.4rem+2.6vw,3.75rem)] max-w-[18ch]">Built in Pampanga, by people who ran the business first.</Item>
+            <Item as="h1" className="t-display lg:!text-[clamp(2.5rem,1.4rem+2.6vw,3.75rem)] max-w-[18ch]">Built in Pampanga, by people who ran the business first.</Item>
             <Item as="p" className="mt-6 t-lead text-slate2 max-w-[48ch]">
               Guma One is the company behind GUMA OS, an SMB Digital Operating Ecosystem for Philippine small businesses. It operates from {COMPANY.base}.
             </Item>
@@ -46,7 +45,7 @@ export default function About() {
 
       <Section eyebrow="Founder" title="Meet the founder.">
         <div className="mt-10 grid md:grid-cols-[220px_1fr] gap-8 items-start rounded-[24px] ring-1 ring-tone-3 p-6 sm:p-8">
-          <div className="aspect-square w-full max-w-[220px] rounded-2xl border-2 border-dashed border-mango bg-mango/10 flex flex-col items-center justify-center text-center p-4">
+          <div className="aspect-square w-full max-w-[220px] rounded-2xl bg-mango/15 flex flex-col items-center justify-center text-center p-4">
             <UserRound size={40} className="text-mango" />
             <p className="mt-2 t-small font-semibold">Founder photo to be supplied</p>
           </div>

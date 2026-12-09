@@ -48,7 +48,7 @@ export default function AppPreview() {
           <dl className="mt-14 grid sm:grid-cols-3 gap-4">
             {[["Who it is for", core.customer], ["The problem", core.problem], ["Role in GUMA OS", core.osRole]].map(([k, v]) => (
               <div key={k} className="rounded-2xl bg-tone p-5">
-                <dt className="t-small font-bold uppercase tracking-[0.06em] text-slate2">{k}</dt>
+                <dt className="t-small font-bold text-slate2">{k}</dt>
                 <dd className="mt-2">{v}</dd>
               </div>
             ))}

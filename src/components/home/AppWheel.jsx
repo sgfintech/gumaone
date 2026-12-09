@@ -125,7 +125,6 @@ export default function AppWheel() {
     <div className="relative mx-auto w-full max-w-[600px] aspect-square" style={{ perspective: "1400px" }}>
      <motion.div className="absolute inset-0" style={{ ...p3d, transform: plane }}>
       {/* rim glow */}
-      <div className="absolute inset-[3%] rounded-full bg-[radial-gradient(circle,rgba(141,198,63,0.10)_0%,rgba(43,168,224,0.08)_45%,transparent_70%)]" aria-hidden="true" />
 
       {/* the turning wheel */}
       <div className="absolute inset-0" style={{ ...spin, ...p3d }}>
@@ -193,7 +192,7 @@ export default function AppWheel() {
                   <span className="ui-card flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white ring-1 ring-tone-2 transition-transform duration-200 group-hover:scale-[1.06] group-active:scale-[0.97]">
                     <img src={c.icon} alt="" className="w-8 h-8 sm:w-11 sm:h-11 object-contain" draggable={false} />
                   </span>
-                  <span className="hidden sm:block whitespace-nowrap rounded-full bg-white/90 px-2.5 py-0.5 text-[12px] font-semibold text-night shadow-sm">{c.label}</span>
+                  <span className="hidden sm:block whitespace-nowrap rounded-full bg-white/90 px-2.5 py-0.5 text-[13px] font-semibold text-night">{c.label}</span>
                   {c.note && <span className="hidden sm:block -mt-0.5 whitespace-nowrap rounded-full bg-night px-2 py-px text-[10px] font-semibold tracking-[0.02em] text-[#D9F0B8]">{c.note}</span>}
                   <span className="sr-only sm:hidden">{c.label}{c.note ? ` (${c.note})` : ""}</span>
                 </Tag>
@@ -211,12 +210,12 @@ export default function AppWheel() {
           initial={reduce ? false : { opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1], delay: 0.2 }}
-          className="relative flex flex-col items-center justify-center w-[104px] h-[104px] sm:w-[136px] sm:h-[136px] rounded-full bg-night text-white shadow-[0_18px_50px_-12px_rgba(15,47,81,0.55)] ring-4 ring-white"
+          className="relative flex flex-col items-center justify-center w-[104px] h-[104px] sm:w-[136px] sm:h-[136px] rounded-full bg-night text-white ring-4 ring-white"
         >
           {!reduce && <span className="absolute inset-0 rounded-full ring-2 ring-sun-2/60 g1-ripple" aria-hidden="true" />}
           <span className="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white"><img src="/icon-192.png" alt="" className="w-6 h-6 sm:w-8 sm:h-8" /></span>
           <span className="mt-1.5 font-spartan font-bold tracking-[0.02em] text-[15px] sm:text-[19px] leading-none">GUMA OS</span>
-          <span className="mt-1 text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-[#D9F0B8]">by Guma One</span>
+          <span className="mt-1 text-[11px] sm:text-[13px] text-[#D9F0B8]">by Guma One</span>
         </motion.div>
        </Billboard>
       </div>

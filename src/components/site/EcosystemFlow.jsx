@@ -23,7 +23,7 @@ function ProductChip({ k, showStage }) {
       <img src={p.icon} alt="" className="w-10 h-10 rounded-xl shrink-0" loading="lazy" decoding="async" />
       <div className="min-w-0">
         <p className="font-semibold text-night leading-tight">{p.name}</p>
-        {showStage && <StageBadge stage={p.stage} className="mt-1 !text-[12px] !px-2 !py-0.5" />}
+        {showStage && <StageBadge stage={p.stage} className="mt-1 !text-[13px] !px-2 !py-0.5" />}
       </div>
     </div>
   );
@@ -43,7 +43,7 @@ export default function EcosystemFlow({ showStage = true }) {
           {STEPS.map((s, i) => (
             <React.Fragment key={s.step}>
               <li className="rounded-2xl bg-white p-4 ring-1 ring-tone-3">
-                <p className="t-small font-bold uppercase tracking-[0.08em] text-sunink">{String(i + 1).padStart(2, "0")} · {s.step}</p>
+                <p className="font-spartan font-bold text-sunink">{s.step}</p>
                 <div className="mt-3 space-y-3">
                   {s.keys.map((k) => <ProductChip key={k} k={k} showStage={showStage} />)}
                 </div>
@@ -63,7 +63,7 @@ export default function EcosystemFlow({ showStage = true }) {
           <RotateCcw size={16} className="text-sunink" /> The customer buys again, and the merchant adds the next tool when ready.
         </div>
 
-        <div className="mt-4 rounded-2xl border-2 border-dashed border-sunink/40 bg-white px-4 py-4 grid sm:grid-cols-2 gap-4">
+        <div className="mt-4 rounded-2xl bg-tone-2 px-4 py-4 grid sm:grid-cols-2 gap-4">
           <div className="flex flex-col gap-2">
             <ProductChip k="aistudio" showStage={showStage} />
             <p className="t-small text-slate2">Writes posts, answers customers and drafts reorders. A person approves anything important.</p>

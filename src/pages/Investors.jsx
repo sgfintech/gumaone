@@ -87,9 +87,8 @@ function Proposition() {
     <section id="proposition" className="bg-night text-white scroll-mt-40">
       <div className="max-w-7xl mx-auto px-6 pt-16 md:pt-24 pb-16 md:pb-20 grid lg:grid-cols-12 gap-12 items-end">
         <Stagger className="lg:col-span-7">
-          <Item as="p" className="t-small font-bold uppercase tracking-[0.08em] text-sun-2">For investors</Item>
-          <Item as="h1" className="mt-4 t-display lg:!text-[clamp(2.5rem,1.4rem+2.6vw,3.75rem)] max-w-[20ch]">
-            The operating ecosystem for Philippine small businesses.
+          <Item as="h1" className="t-display lg:!text-[clamp(2.5rem,1.4rem+2.6vw,3.75rem)] max-w-[20ch]">
+            The investor case for GUMA OS.
           </Item>
           <Item as="p" className="mt-6 t-lead text-haze max-w-[50ch]">
             Guma One is building GUMA OS: eight products, designed to work together, that let a micro or small business get found, sell, get paid, print, deliver and use AI from one place. Merchants enter free with one product and adopt more as they grow. Each product adopted is another revenue line from the same customer.
@@ -119,7 +118,7 @@ function Proposition() {
 
 function PageNav() {
   return (
-    <nav aria-label="On this page" className="sticky top-[120px] z-30 bg-white/95 backdrop-blur border-b border-tone-2">
+    <nav aria-label="On this page" className="sticky top-[120px] z-30 bg-white shadow-[0_10px_24px_-18px_rgba(15,47,81,0.35)]">
       <div className="max-w-7xl mx-auto px-6 flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
         {NAV.map(([id, label]) => (
           <a key={id} href={`#${id}`} className="shrink-0 rounded-full px-3 py-1.5 t-small font-semibold text-slate2 hover:bg-tone hover:text-night">{label}</a>
@@ -135,12 +134,12 @@ export default function Investors() {
       <Proposition />
       <PageNav />
 
-      <Section id="market" eyebrow="The problem and the market" title="Millions of small businesses run on disconnected tools."
+      <Section id="market" eyebrow="The problem and the market" title="Every tool works alone."
         lead="A typical micro business takes orders in chat, gets paid into a personal e-wallet, tracks stock in a notebook and finds a rider by text. Every step is manual and nothing connects. GUMA starts with the Philippines and is designed for markets across the region that work the same way.">
         <div className="mt-12 overflow-x-auto rounded-[24px] ring-1 ring-tone-3">
           <table className="w-full min-w-[640px] text-left">
             <caption className="sr-only">Micro, small and medium businesses by market</caption>
-            <thead className="bg-tone t-small uppercase tracking-[0.06em] text-slate2">
+            <thead className="bg-tone t-small text-slate2">
               <tr><th className="px-5 py-3 font-bold">Market</th><th className="px-5 py-3 font-bold">MSMEs</th><th className="px-5 py-3 font-bold">Relevance</th><th className="px-5 py-3 font-bold">Source</th></tr>
             </thead>
             <tbody>
@@ -155,13 +154,13 @@ export default function Investors() {
             </tbody>
           </table>
         </div>
-        <p className="mt-4 t-small text-slate2 max-w-[80ch]">
+        <p className="mt-4 t-small text-slate2 max-w-[70ch]">
           Counts of businesses from each government's latest published figures; years and definitions differ, and Indonesia's total is mostly micro businesses. Across all ten ASEAN countries the ASEAN Secretariat counts about 70 million MSMEs. These are counts, not revenue projections.
         </p>
         <MarketFunnel />
       </Section>
 
-      <Section id="why-now" tone="tone" eyebrow="Why now" title="The habits are here. The connected tools are not.">
+      <Section id="why-now" tone="tone" eyebrow="Why now" title="The habits exist. The system does not.">
         <div className="mt-12 grid md:grid-cols-3 gap-4">
           {WHY_NOW.map(([t, b]) => (
             <div key={t} className="rounded-[24px] bg-white p-6"><h3 className="t-lead font-semibold">{t}</h3><p className="mt-3 text-slate2">{b}</p></div>
@@ -190,14 +189,14 @@ export default function Investors() {
         <p className="mt-6"><SecondaryLink to="/apps">Customer, problem and role for each product</SecondaryLink></p>
       </Section>
 
-      <Section id="connect" eyebrow="How the products connect" title="A merchant can enter anywhere and grow into the rest.">
+      <Section id="connect" eyebrow="How the products connect" title="Enter anywhere, grow into the rest.">
         <EcosystemFlow />
       </Section>
 
       <Section id="different" tone="tone" eyebrow="Competitive differentiation" title="Others sell one tool. GUMA connects the business.">
         <div className="mt-12 overflow-x-auto rounded-[24px] bg-white ring-1 ring-tone-3">
           <table className="w-full min-w-[640px] text-left">
-            <thead className="t-small uppercase tracking-[0.06em] text-slate2 bg-tone-2">
+            <thead className="t-small text-slate2 bg-tone-2">
               <tr><th className="px-5 py-3 font-bold">Alternative</th><th className="px-5 py-3 font-bold">What it offers</th><th className="px-5 py-3 font-bold">What it leaves open</th></tr>
             </thead>
             <tbody>
@@ -214,14 +213,14 @@ export default function Investors() {
             <div key={t} className="rounded-[24px] bg-white p-6"><h3 className="font-semibold">{t}</h3><p className="mt-2 text-slate2">{b}</p></div>
           ))}
         </div>
-        <p className="mt-4 t-small text-slate2 max-w-[80ch]">Defensibility has to be earned: shared merchant data, switching costs across products and local rider and supplier networks grow only as merchants adopt more than one product.</p>
+        <p className="mt-4 t-small text-slate2 max-w-[70ch]">Defensibility has to be earned: shared merchant data, switching costs across products and local rider and supplier networks grow only as merchants adopt more than one product.</p>
       </Section>
 
       <Section id="model" eyebrow="Business and revenue model" title="One merchant, several revenue lines."
         lead="The model is land and expand: free entry, then subscriptions and fees as the merchant adopts more products. Revenue lines reinforce each other because they serve the same customer. All of it is proposed and still to be validated in pilots; no revenue is reported yet.">
         <div className="mt-12 overflow-x-auto rounded-[24px] ring-1 ring-tone-3">
           <table className="w-full min-w-[720px] text-left">
-            <thead className="t-small uppercase tracking-[0.06em] text-slate2 bg-tone">
+            <thead className="t-small text-slate2 bg-tone">
               <tr><th className="px-5 py-3 font-bold">Layer</th><th className="px-5 py-3 font-bold">What is sold</th><th className="px-5 py-3 font-bold">Why it matters</th><th className="px-5 py-3 font-bold">Status</th></tr>
             </thead>
             <tbody>
@@ -239,7 +238,7 @@ export default function Investors() {
         <ol className="mt-12 grid md:grid-cols-3 gap-4">
           {EXPANSION.map(([when, where, body]) => (
             <li key={where} className="rounded-[24px] bg-white p-6">
-              <p className="t-small font-bold uppercase tracking-[0.08em] text-sunink">{when}</p>
+              <p className="font-spartan font-bold text-sunink">{when}</p>
               <h3 className="mt-2 t-lead font-semibold">{where}</h3>
               <p className="mt-2 text-slate2">{body}</p>
             </li>
@@ -281,10 +280,9 @@ export default function Investors() {
       <Section id="milestones" eyebrow="Development priorities and funding milestones" title="What the seed round is for."
         lead="The raise amount and terms will be set from this milestone plan and shared in the investor brief. They are not published here.">
         <ol className="mt-12 grid md:grid-cols-2 gap-4">
-          {MILESTONES.map(([t, b], i) => (
-            <li key={t} className="rounded-[24px] ring-1 ring-tone-3 p-6">
-              <p className="font-spartan font-bold text-sunink">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="mt-2 t-lead font-semibold">{t}</h3>
+          {MILESTONES.map(([t, b]) => (
+            <li key={t} className="rounded-[24px] bg-tone p-6">
+              <h3 className="t-lead font-semibold">{t}</h3>
               <p className="mt-2 text-slate2">{b}</p>
             </li>
           ))}
@@ -299,7 +297,7 @@ export default function Investors() {
       <Section id="risks" tone="tone" eyebrow="Risks and execution" title="The risks, and how we plan to manage them.">
         <div className="mt-12 overflow-x-auto rounded-[24px] bg-white ring-1 ring-tone-3">
           <table className="w-full min-w-[640px] text-left">
-            <thead className="t-small uppercase tracking-[0.06em] text-slate2 bg-tone-2">
+            <thead className="t-small text-slate2 bg-tone-2">
               <tr><th className="px-5 py-3 font-bold">Risk</th><th className="px-5 py-3 font-bold">What could go wrong</th><th className="px-5 py-3 font-bold">How we manage it</th></tr>
             </thead>
             <tbody>
@@ -314,8 +312,7 @@ export default function Investors() {
       <section id="contact" className="bg-night text-white scroll-mt-40">
         <div className="max-w-7xl mx-auto px-6 py-20 md:py-28 grid lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5">
-            <p className="t-small font-bold uppercase tracking-[0.08em] text-sun-2">Investor engagement</p>
-            <h2 className="mt-3 t-head">Start a conversation.</h2>
+            <h2 className="t-head">Start a conversation.</h2>
             <p className="mt-5 text-haze">Angel investors, pre-seed and seed funds, strategic investors, corporate partners and potential advisors: tell us who you are and what you would like. The founder replies personally.</p>
             <ul className="mt-8 space-y-3 text-haze">
               <li><span className="font-semibold text-white">Investor brief.</span> A short written case: market, model, milestones and use of funds.</li>
@@ -327,7 +324,7 @@ export default function Investors() {
           <div className="lg:col-span-7"><InquiryForm source="investors" /></div>
         </div>
         <div className="max-w-7xl mx-auto px-6 pb-16">
-          <p className="t-small text-haze/80 max-w-[90ch]">
+          <p className="t-small text-haze/80 max-w-[70ch]">
             This page describes strategy and planned products. It is not verified revenue, traction or a financial forecast, and it is not an offer to sell or a solicitation to buy securities. Guma One is not offering shares to the public. Any financing is subject to due diligence, definitive agreements and applicable Philippine law. <Link to="/privacy-policy" className="underline underline-offset-4">Privacy policy</Link>
           </p>
         </div>

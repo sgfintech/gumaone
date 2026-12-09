@@ -17,7 +17,7 @@ export function PageShell({ children }) {
     return () => clearTimeout(t);
   }, []);
   return (
-    <div className="g1 min-h-screen bg-white text-night overflow-x-clip">
+    <div className="g1 min-h-svh bg-white text-night overflow-x-clip">
       <PayongClipDefs />
       <Navbar />
       <main className="pt-[120px]">{children}</main>
@@ -35,9 +35,9 @@ export function Section({ id, eyebrow, title, lead, tone = "white", children, cl
       <div className="max-w-7xl mx-auto px-6 py-20 md:py-28">
         {(eyebrow || title || lead) && (
           <Stagger className="max-w-3xl">
-            {eyebrow && <Item as="p" className={`t-small font-bold uppercase tracking-[0.08em] ${tone === "night" ? "text-sun-2" : "text-sunink"}`}>{eyebrow}</Item>}
-            {title && <Item as="h2" className="mt-3 t-head">{title}</Item>}
-            {lead && <Item as="p" className={`mt-5 t-lead ${tone === "night" ? "text-haze" : "text-slate2"}`}>{lead}</Item>}
+            {/* `eyebrow` is kept as a prop for the in-page labels but no longer shown: the heading names the section. */}
+            {title && <Item as="h2" className="t-head">{title}</Item>}
+            {lead && <Item as="p" className={`mt-5 t-lead max-w-[60ch] ${tone === "night" ? "text-haze" : "text-slate2"}`}>{lead}</Item>}
           </Stagger>
         )}
         {children}
@@ -58,8 +58,8 @@ export function StageBadge({ stage, className = "" }) {
 /* Visible marker for facts the founders still have to supply. */
 export function Placeholder({ children }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-md border border-dashed border-mango bg-mango/10 px-2 py-0.5 text-[0.9em] font-semibold text-night">
-      <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-mango">To be confirmed</span>
+    <span className="inline-flex items-center gap-1.5 rounded-md bg-mango/15 px-2 py-0.5 text-[0.9em] font-semibold text-night">
+      <span className="text-[13px] font-bold text-[#0B6E9C]">To be confirmed:</span>
       {children}
     </span>
   );

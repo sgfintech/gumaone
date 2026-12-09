@@ -38,8 +38,7 @@ export default function Ecosystem() {
       <section className="bg-white">
         <div className="max-w-7xl mx-auto px-6 pt-16 md:pt-24 pb-6">
           <Stagger className="max-w-3xl">
-            <Item as="p" className="t-small font-bold uppercase tracking-[0.08em] text-sunink">The GUMA OS ecosystem</Item>
-            <Item as="h1" className="mt-4 t-display lg:!text-[clamp(2.5rem,1.4rem+2.6vw,3.75rem)]">How GUMA OS is designed to work.</Item>
+            <Item as="h1" className="t-display lg:!text-[clamp(2.5rem,1.4rem+2.6vw,3.75rem)]">How GUMA OS is designed to work.</Item>
             <Item as="p" className="mt-6 t-lead text-slate2">
               A small business has the same jobs every day: get found, sell, get paid, print, deliver, serve customers, keep up with marketing and know how it is doing. GUMA OS gives each job a focused product and connects them, so the business runs as one system. The products are being built first; the connections are what comes next.
             </Item>
@@ -67,7 +66,7 @@ export default function Ecosystem() {
       <Section id="connections" eyebrow="The connections" title="What each connection will do for a merchant.">
         <div className="mt-12 overflow-x-auto rounded-[24px] ring-1 ring-tone-3">
           <table className="w-full min-w-[600px] text-left">
-            <thead className="t-small uppercase tracking-[0.06em] text-slate2 bg-tone">
+            <thead className="t-small text-slate2 bg-tone">
               <tr><th className="px-5 py-3 font-bold">Connection</th><th className="px-5 py-3 font-bold">What the merchant gets</th><th className="px-5 py-3 font-bold">Status</th></tr>
             </thead>
             <tbody>

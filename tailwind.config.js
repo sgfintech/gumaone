@@ -59,7 +59,7 @@ module.exports = {
   			},
   			obsidian: '#020617',
   			ink: '#0F2F51',
-  			muted2: '#50637A',
+  			muted2: '#43556B',
   			line: '#D6E4EE',
   			mist: '#E6EFF5',
   			cream: '#F5F9FB',
@@ -73,7 +73,7 @@ module.exports = {
   			paper: '#F2F7FA',
   			haze: '#B5CBDD',
   			tone: { DEFAULT: '#F2F7FA', 2: '#E6EFF5', 3: '#D6E4EE' },
-  			slate2: '#50637A',
+  			slate2: '#43556B',
   			sunink: '#016F65',
   			sun: { DEFAULT: '#6EAE1E', 2: '#8DC63F' },
   			leaf: {

@@ -36,7 +36,7 @@ function ProductCard({ p }) {
       <dl className="lg:col-span-8 grid sm:grid-cols-3 gap-4">
         {[["Who it is for", p.customer], ["The problem", p.problem], ["Role in GUMA OS", p.osRole]].map(([k, v]) => (
           <div key={k} className="rounded-2xl bg-tone p-5">
-            <dt className="t-small font-bold uppercase tracking-[0.06em] text-slate2">{k}</dt>
+            <dt className="t-small font-bold text-slate2">{k}</dt>
             <dd className="mt-2">{v}</dd>
           </div>
         ))}
@@ -51,8 +51,7 @@ export default function Products() {
       <section className="bg-white">
         <div className="max-w-7xl mx-auto px-6 pt-16 md:pt-24 pb-4">
           <Stagger className="max-w-3xl">
-            <Item as="p" className="t-small font-bold uppercase tracking-[0.08em] text-sunink">Products</Item>
-            <Item as="h1" className="mt-4 t-display lg:!text-[clamp(2.5rem,1.4rem+2.6vw,3.75rem)]">The eight core products of GUMA OS.</Item>
+            <Item as="h1" className="t-display lg:!text-[clamp(2.5rem,1.4rem+2.6vw,3.75rem)]">The eight core products of GUMA OS.</Item>
             <Item as="p" className="mt-6 t-lead text-slate2">Each one solves one business job and is being built to work with the others. A business adopts only the products it needs.</Item>
           </Stagger>
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 t-small text-slate2">
@@ -63,7 +62,7 @@ export default function Products() {
 
       <Section>
         <ul className="space-y-4 -mt-8">{PRODUCTS.map((p) => <ProductCard key={p.key} p={p} />)}</ul>
-        <p className="mt-6 t-small text-slate2 max-w-[80ch]">A public preview is a site anyone can open. It does not mean the product is generally available or used by paying customers.</p>
+        <p className="mt-6 t-small text-slate2 max-w-[70ch]">A public preview is a site anyone can open. It does not mean the product is generally available or used by paying customers.</p>
       </Section>
 
       <Section id="upcoming" tone="tone" eyebrow="Upcoming concepts" title="Ideas for later, not part of the core."

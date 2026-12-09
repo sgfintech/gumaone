@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
 import { Stagger, Item } from "@/components/home/Payong";
@@ -14,6 +14,30 @@ import { WAITLIST } from "@/lib/waitlist";
 */
 const LIVE = PRODUCTS.filter((p) => p.stage === "live" && p.preview);
 const COUNT = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"];
+
+/* On phones the form scrolls out of view; a slim bar keeps the one action in reach. */
+function StickyJoin({ name }) {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const form = document.getElementById("signup");
+      if (form) setShow(form.getBoundingClientRect().bottom < 0);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    check();
+    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
+  }, []);
+  return (
+    <div className={`lg:hidden fixed inset-x-0 bottom-0 z-30 bg-white px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] pr-20 shadow-[0_-8px_24px_-12px_rgba(15,47,81,0.35)] transition-[transform,opacity] duration-300 ${show ? "translate-y-0 opacity-100" : "translate-y-full opacity-0 pointer-events-none"}`}>
+      <a href="#signup" tabIndex={show ? 0 : -1} aria-hidden={!show} className="flex w-full items-center justify-center gap-2 rounded-full bg-sunink px-6 py-3.5 font-semibold text-white transition-transform duration-150 active:scale-[0.97]">
+        Save my place <ArrowRight size={18} aria-hidden="true" /><span className="sr-only"> on the {name} waitlist</span>
+      </a>
+    </div>
+  );
+}
 
 function JoinButton({ children = "Join the waitlist" }) {
   return (
@@ -54,6 +78,9 @@ export default function Waitlist() {
               {["Invitations go out in the order people join.", "Central Luzon businesses are invited first.", "It takes a minute. No payment details."].map((t) => (
                 <li key={t} className="flex gap-3"><Check size={22} className="shrink-0 text-leaf" aria-hidden="true" />{t}</li>
               ))}
+            </Item>
+            <Item as="p" className="mt-8 text-slate2 max-w-[46ch]">
+              Built in Porac, Pampanga, by a team that ran a print shop and sold on Facebook for twelve years.
             </Item>
             <Item className="mt-8 lg:hidden"><JoinButton /></Item>
           </Stagger>
@@ -192,6 +219,7 @@ export default function Waitlist() {
           </div>
         </div>
       </section>
+      <StickyJoin name={p.name} />
     </PageShell>
   );
 }

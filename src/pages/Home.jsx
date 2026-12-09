@@ -6,6 +6,7 @@ import AppWheel from "@/components/home/AppWheel";
 import { Stagger, Item } from "@/components/home/Payong";
 import { PageShell, Section, StageBadge, PrimaryLink, SecondaryLink, InvestorCta } from "@/components/site/Kit";
 import EcosystemFlow from "@/components/site/EcosystemFlow";
+import OrderStory from "@/components/home/OrderStory";
 import { COMPANY, PRODUCTS, STATUS_TODAY, DTI_URL } from "@/lib/company";
 
 const EASE = [0.23, 1, 0.32, 1];
@@ -66,10 +67,16 @@ function Problem() {
       id="problem"
       tone="tone"
       eyebrow="The problem"
-      title="Every tool works alone."
-      lead="The owner retypes the same order in three places, loses track of who paid and cannot see which customers come back. Software that fixes this exists, but it is built for bigger firms and sold one tool at a time."
+      title="Meet Ana's milk tea order."
+      lead="Today it lives in four chats, a notebook and the owner's memory. Follow it through GUMA OS instead."
     >
-      <div className="mt-12 overflow-hidden rounded-[24px] bg-white ring-1 ring-tone-3">
+      <OrderStory />
+      <details className="mt-10 group/all">
+        <summary className="cursor-pointer list-none inline-flex items-center gap-2 font-semibold text-night underline decoration-sun decoration-2 underline-offset-[6px]">
+          See all eight business jobs and the app for each
+          <span aria-hidden="true" className="text-sunink transition-transform duration-200 group-open/all:rotate-45">+</span>
+        </summary>
+      <div className="mt-6 overflow-hidden rounded-[24px] bg-white ring-1 ring-tone-3">
         <div className="hidden sm:grid grid-cols-[1fr_1.1fr_1.4fr] gap-4 px-6 py-3 bg-tone-2 t-small font-bold text-night">
           <span>Business job</span><span>How it is done today</span><span>In GUMA OS</span>
         </div>
@@ -97,6 +104,7 @@ function Problem() {
           })}
         </ul>
       </div>
+      </details>
     </Section>
   );
 }

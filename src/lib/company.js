@@ -40,6 +40,8 @@ export const FOUNDER = {
 
 export const STAGES = {
   market: { label: "In market", tone: "bg-leaf-soft text-leaf", note: "Publicly available and used by people outside the team." },
+  live: { label: "Live · payments pending", tone: "bg-leaf-soft text-leaf", note: "Publicly usable today. Payments through a licensed gateway and business registration are being completed, so it is not yet earning revenue." },
+  beta: { label: "Beta", tone: "bg-brand-soft text-brand-dark", note: "Built and working; public access is still being finished." },
   pilot: { label: "In pilot", tone: "bg-leaf-soft text-leaf", note: "Running with a limited, named pilot group." },
   development: { label: "In development", tone: "bg-tone-2 text-night", note: "Being built. Not yet generally usable." },
   planned: { label: "Planned", tone: "bg-white text-slate2 ring-1 ring-tone-3", note: "Designed, not yet built." },
@@ -107,19 +109,19 @@ export const PRODUCTS = [
     customer: "Merchants, riders and buyers outside the big-city delivery networks.",
     problem: "Provincial deliveries are arranged by text with no tracking, quote or proof of delivery.",
     osRole: "Fulfillment: takes an order from any GUMA app to the buyer's door.",
-    stage: "development",
+    stage: "beta",
     preview: null,
   },
   {
     key: "kuyaeddie",
     name: "Kuya Eddie",
     icon: "/logos/icon-kuyaeddie.webp",
-    function: "Serve households",
+    function: "Bring in demand",
     purpose: "Pasuyo and Pabili: errands and purchases done for households.",
     customer: "Households who need errands, purchases and local services handled.",
     problem: "Finding someone reliable for an errand or a purchase is informal and hard to track.",
-    osRole: "The consumer side: brings household demand to local merchants and service providers.",
-    stage: "development",
+    osRole: "The demand engine: a household's Pabili or Pasuyo request becomes a sale for a local GUMA merchant and a job for a BayanGo rider. Kuya Eddie is where the household asks; BayanGo is how the order gets there.",
+    stage: "live",
     preview: "https://kuyaeddie.guma.one",
   },
   {
@@ -153,8 +155,9 @@ export const productByKey = Object.fromEntries(PRODUCTS.map((p) => [p.key, p]));
 /* What exists today versus what the seed round is for. Used on /investors and the homepage. */
 export const STATUS_TODAY = {
   built: [
-    "Public preview sites for Guma Kart, PrintAir and Kuya Eddie.",
-    "Working product code for BayanGo, not yet publicly available; GumaPulse in development.",
+    "Kuya Eddie is live and publicly usable. Payments through a licensed gateway and business registration are being completed.",
+    "BayanGo in beta: the product works and its public site is being reconnected.",
+    "Public preview sites for Guma Kart and PrintAir; GumaPulse in development.",
     "A founder team with twelve years of print and online-selling operations in Pampanga.",
   ],
   notYet: [

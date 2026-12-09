@@ -64,7 +64,7 @@ export const APPS = [
     categoryLabel: "On-demand services",
     tagline: "Trusted services, directly connected to families.",
     description: "Connect households and OFWs with local service providers for everyday needs, with planned purpose-specific vouchers that make family support more accountable.",
-    status: "beta",
+    status: "live",
     url: "https://kuyaeddie.guma.one",
     image: pexels(7347538),
     alt: "Technician servicing a split-type air conditioner",
@@ -132,7 +132,7 @@ export const APPS = [
     tagline: "Local delivery infrastructure beyond big cities.",
     description: "Affordable local delivery for merchants, riders and households outside the big cities, so a seller in Porac can reach a buyer in the next town.",
 
-    status: "building",
+    status: "beta",
     url: null, // bayango.guma.one does not resolve (checked 9 Dec 2026)
     image: "/logos/bayango-logo-lockup.png",
     alt: "Delivery rider passing a flower shop in Manila",

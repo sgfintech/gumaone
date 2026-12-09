@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guma One · TAM SAM SOM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --night:#0F2F51; --brand:#016F65; --sun:#8DC63F; --sun-ink:#3D7A12; --slate:#50637A; --line:#D6E4EE; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 900px; background: #fff; }
+  body { font-family: "DM Sans", system-ui, sans-serif; color: var(--night); position: relative; overflow: hidden; }
+  header { text-align: center; padding-top: 52px; }
+  .eyebrow { display: inline-flex; gap: 8px; align-items: center; background: var(--night); color: #fff; border-radius: 999px; padding: 7px 16px; font-size: 15px; }
+  .eyebrow b { font-family: "Space Grotesk", sans-serif; }
+  .eyebrow span { color: #B5CBDD; }
+  h1 { margin-top: 18px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 60px; letter-spacing: -0.02em; line-height: 1; }
+  h1 em { font-style: normal; color: var(--brand); }
+  .sub { margin-top: 14px; font-size: 21px; color: var(--slate); }
+
+  .cards { position: absolute; left: 90px; top: 268px; width: 820px; }
+  .card { display: flex; align-items: center; gap: 26px; width: 690px; height: 158px; border: 2px solid; border-radius: 80px; padding: 0 40px 0 22px; background: #fff; margin-bottom: 26px; }
+  .card:nth-child(2) { margin-left: 65px; }
+  .card:nth-child(3) { margin-left: 130px; }
+  .icon { flex: none; width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; }
+  .icon svg { width: 54px; height: 54px; stroke: #fff; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .tag { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+  .amount { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 40px; line-height: 1.05; margin-top: 2px; }
+  .amount small { font-size: 20px; font-weight: 500; color: var(--slate); }
+  .desc { margin-top: 6px; font-size: 17px; line-height: 1.4; color: var(--slate); }
+  .desc b { color: var(--night); font-weight: 700; }
+
+  .tam { border-color: var(--night); } .tam .icon { background: var(--night); } .tam .tag { color: var(--night); }
+  .sam { border-color: var(--brand); } .sam .icon { background: var(--brand); } .sam .tag { color: var(--brand); }
+  .som { border-color: var(--sun); } .som .icon { background: var(--sun); } .som .tag { color: var(--sun-ink); }
+
+  .funnel { position: absolute; right: 70px; top: 232px; width: 600px; height: 560px; }
+  .funnel text { font-family: "Space Grotesk", sans-serif; font-weight: 700; }
+
+  footer { position: absolute; left: 90px; right: 90px; bottom: 30px; display: flex; justify-content: space-between; gap: 40px; font-size: 13.5px; line-height: 1.45; color: var(--slate); border-top: 1px solid var(--line); padding-top: 14px; }
+  footer .note { max-width: 1060px; }
+  footer .brand { font-family: "Space Grotesk", sans-serif; font-weight: 700; color: var(--night); font-size: 18px; white-space: nowrap; align-self: center; }
+  footer .brand span { color: var(--brand); }
+</style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow"><b>GUMA OS</b><span>Market opportunity</span></p>
+    <h1>TAM · SAM · <em>SOM</em></h1>
+    <p class="sub">Yearly revenue potential at an illustrative ₱1,500 per merchant per month (₱18,000 a year)</p>
+  </header>
+
+  <section class="cards">
+    <article class="card tam">
+      <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg></div>
+      <div>
+        <p class="tag">TAM · Philippines</p>
+        <p class="amount">₱19.8B <small>a year</small></p>
+        <p class="desc"><b>1.1 million MSMEs</b> × ₱18,000.<br>≈ ₱12.9B gross profit at a 65% margin.</p>
+      </div>
+    </article>
+    <article class="card sam">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg></div>
+      <div>
+        <p class="tag">SAM · Central Luzon beachhead</p>
+        <p class="amount">₱2.5B <small>a year</small></p>
+        <p class="desc"><b>139,912 MSMEs</b> in Region III × ₱18,000.<br>≈ ₱1.6B gross profit.</p>
+      </div>
+    </article>
+    <article class="card som">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M3.5 9.5 5 4h14l1.5 5.5"/><path d="M3.5 9.5a2.8 2.8 0 0 0 5.6 0 2.9 2.9 0 0 0 5.8 0 2.8 2.8 0 0 0 5.6 0"/><path d="M5 12.5V20h14v-7.5M10 20v-4.5h4V20"/></svg></div>
+      <div>
+        <p class="tag">SOM · 36-month target</p>
+        <p class="amount">₱18M <small>a year</small></p>
+        <p class="desc"><b>1,000+ active merchants</b> × ₱18,000.<br>≈ ₱11.7M gross profit.</p>
+      </div>
+    </article>
+  </section>
+
+  <svg class="funnel" viewBox="0 0 600 560" aria-hidden="true">
+    <!-- ribbons behind the tiers -->
+    <path d="M300 205 L470 205 L405 300 L255 300 Z" fill="#E6EFF5"/>
+    <path d="M300 395 L410 395 L360 470 L262 470 Z" fill="#E6EFF5"/>
+    <!-- TAM: wide curved bowl -->
+    <path d="M10 10 Q300 120 590 10 L500 210 Q300 250 100 210 Z" fill="#0F2F51"/>
+    <text x="300" y="170" text-anchor="middle" font-size="34" fill="#fff">TAM</text>
+    <!-- SAM -->
+    <path d="M115 268 Q300 300 485 268 L410 402 Q300 420 190 402 Z" fill="#016F65"/>
+    <text x="300" y="365" text-anchor="middle" font-size="32" fill="#fff">SAM</text>
+    <!-- SOM -->
+    <path d="M205 452 Q300 468 395 452 L300 552 Z" fill="#8DC63F"/>
+    <text x="300" y="497" text-anchor="middle" font-size="26" fill="#0F2F51">SOM</text>
+  </svg>
+
+  <footer>
+    <p class="note">Illustrative, not a forecast. Revenue per merchant, 65% gross margin and the 1,000-merchant target are planning assumptions from the GUMA OS strategy, not results. MSME counts: DTI 2022 MSME Statistics (PSA List of Establishments). Upside not counted: about 71 million MSMEs across our six target markets.</p>
+    <p class="brand">Guma <span>One</span></p>
+  </footer>
+</body>
+</html>

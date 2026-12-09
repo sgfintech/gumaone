@@ -57,13 +57,13 @@ GUMA OS coordinates a set of focused products. Its role, SMB Ecosystem Orchestra
 | Guma Kart | Sell: social commerce and storefronts | In development, public preview |
 | GumaWeb | Get found: free business website, the acquisition wedge | Planned |
 | Guma AI Studio | Work smarter: AI content and automation; also the shared AI layer | Planned |
-| Kuya Eddie | Serve households: Pasuyo and Pabili errands and purchases | In development, public preview |
+| Kuya Eddie | Bring in demand: Pasuyo and Pabili errands and purchases for households | Live, payments pending |
 | PrintAir | Produce: on-demand printing commerce | In development, public preview |
 | GumaPay | Get paid: payments, verification and payouts through licensed payment partners | Planned |
 | GumaPulse | Read the business: insights across every GUMA app | In development |
-| BayanGo | Deliver: fulfillment and delivery coordination | In development |
+| BayanGo | Deliver: fulfillment and delivery coordination | Beta |
 
-Stages: In market (used by people outside the team), In pilot (a named pilot group), In development, Planned. **[TO CONFIRM: any product with users outside the team, and how many]**
+Stages: In market (used and earning), Live, payments pending (publicly usable; payments through a licensed gateway and business registration being completed), Beta (built and working; public access being finished), In pilot (a named pilot group), In development, Planned. **[TO CONFIRM: any product with users outside the team, and how many]**
 
 **The planned connections** (none exist yet): a claimed GumaWeb site opens a Guma Kart store; Guma Kart passes each order's payment to GumaPay to check and record; a paid order books a BayanGo delivery; any product can order print from PrintAir; Guma AI Studio works across all of them; GumaPulse shows the owner the whole picture; Kuya Eddie routes household demand to local merchants.
 
@@ -100,7 +100,7 @@ The logic: acquisition cost falls because entry is free; revenue per merchant ri
 
 ## 9. Status today
 
-Built: public previews of Guma Kart, PrintAir and Kuya Eddie; working product code for BayanGo, not yet public; GumaPulse in development; a founding team with twelve years of print and online-selling operations.
+Built: Kuya Eddie live and publicly usable (payments and registration being completed); BayanGo in beta; public previews of Guma Kart and PrintAir; GumaPulse in development; a founding team with twelve years of print and online-selling operations.
 
 Not built: one shared account; a shared wallet or payment system; the GumaWeb programme; Guma AI Studio as a product; verified revenue, merchant counts or pilot results.
 

@@ -24,7 +24,7 @@ function ProductCard({ p }) {
         <div className="mt-6">
           {p.preview ? (
             <a href={p.preview} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-full bg-sunink px-5 py-2.5 font-semibold text-white hover:bg-night transition-colors">
-              Open the public preview <ArrowUpRight size={16} />
+              {p.stage === "live" ? `Open ${p.name}` : "Open the public preview"} <ArrowUpRight size={16} />
             </a>
           ) : (
             <Link to="/investors#contact" className="inline-flex items-center rounded-full bg-tone px-5 py-2.5 font-semibold hover:bg-tone-2 transition-colors">

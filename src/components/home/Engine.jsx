@@ -31,7 +31,7 @@ const PILLARS = [
   },
   {
     key: "legs", title: "BayanGo", tl: "the legs", Icon: Bike, Panel: RoutePanel,
-    status: "In development",
+    status: "Beta",
     body: "Local delivery for merchants and marketplaces. Where it runs will depend on coverage and how many rider partners we have.",
     merchant: "Orders reach provincial towns that national couriers often skip.",
     business: "Delivery becomes a shared revenue line that every commerce app can sell.",

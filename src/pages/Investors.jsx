@@ -5,11 +5,13 @@ import { Stagger, Item } from "@/components/home/Payong";
 import { PageShell, Section, StageBadge, Placeholder, PrimaryLink, SecondaryLink } from "@/components/site/Kit";
 import EcosystemFlow from "@/components/site/EcosystemFlow";
 import InquiryForm from "@/components/site/InquiryForm";
+import MarketFunnel from "@/components/site/MarketFunnel";
 import { COMPANY, FOUNDER, PRODUCTS, STATUS_TODAY, DTI_URL } from "@/lib/company";
 
 /*
   The investor landing page, in the order an investor asks the questions.
-  Every number is cited public data. No traction, revenue, valuation, raise amount
+  Every number is cited public data, except the TAM/SAM/SOM revenue potential, which is
+  labelled illustrative. No traction, revenue, valuation, raise amount
   or terms are published: those go in the investor brief once the founders confirm them.
 */
 
@@ -154,8 +156,9 @@ export default function Investors() {
           </table>
         </div>
         <p className="mt-4 t-small text-slate2 max-w-[80ch]">
-          Counts of businesses from each government's latest published figures; years and definitions differ, and Indonesia's total is mostly micro businesses. Across all ten ASEAN countries the ASEAN Secretariat counts about 70 million MSMEs. These are counts, not revenue projections. The share of Philippine MSMEs GUMA can serve first (digitally active businesses in Central Luzon) is being sized and will be stated in the investor brief.
+          Counts of businesses from each government's latest published figures; years and definitions differ, and Indonesia's total is mostly micro businesses. Across all ten ASEAN countries the ASEAN Secretariat counts about 70 million MSMEs. These are counts, not revenue projections.
         </p>
+        <MarketFunnel />
       </Section>
 
       <Section id="why-now" tone="tone" eyebrow="Why now" title="The habits are here. The connected tools are not.">

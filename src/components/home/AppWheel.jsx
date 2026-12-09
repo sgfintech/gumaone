@@ -1,6 +1,7 @@
 import React from "react";
 import { motion, useReducedMotion, useMotionValue, useSpring, useTransform, useMotionTemplate, animate } from "framer-motion";
 import { APPS } from "@/lib/apps";
+import { WAITLIST as WAITLIST_PAGES } from "@/lib/waitlist";
 
 /*
   The hero wheel. GUMA OS is the hub, the core apps sit at the ends of
@@ -72,7 +73,8 @@ function useNarrow() {
 /* A core app links to its live site or its page here; an app missing from the registry is not a link. */
 const hrefFor = (key) => {
   const app = APPS.find((a) => a.key === key);
-  return app ? app.url || `/apps/${key}` : null;
+  if (!app) return null;
+  return app.url || (WAITLIST_PAGES[key] ? `/waitlist/${key}` : `/apps/${key}`);
 };
 
 /* The disc's tilt: a slow rock, plus a lean toward the pointer on mouse devices. */

@@ -27,8 +27,8 @@ function ProductCard({ p }) {
               {p.stage === "live" ? `Open ${p.name}` : "Open the public preview"} <ArrowUpRight size={16} />
             </a>
           ) : (
-            <Link to="/investors#contact" className="inline-flex items-center rounded-full bg-tone px-5 py-2.5 font-semibold transition-[transform,background-color] duration-200 hover:bg-tone-2 active:scale-[0.97]">
-              Ask about {p.name}
+            <Link to={`/waitlist/${p.key}`} className="inline-flex items-center rounded-full bg-night px-5 py-2.5 font-semibold text-white transition-[transform,background-color] duration-200 hover:bg-sunink active:scale-[0.97]">
+              Join the {p.name} waitlist
             </Link>
           )}
         </div>

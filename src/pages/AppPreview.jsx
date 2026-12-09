@@ -61,6 +61,11 @@ export default function AppPreview() {
               {core.stage === "live" ? `Open ${core.name}` : "Open the public preview"} <ArrowUpRight size={16} />
             </a>
           )}
+          {core && !core.preview && (
+            <Link to={`/waitlist/${core.key}`} className="inline-flex items-center rounded-full bg-sunink px-6 py-3 font-semibold text-white transition-[transform,background-color] duration-200 hover:bg-night active:scale-[0.97]">
+              Join the {core.name} waitlist
+            </Link>
+          )}
           <a href={`mailto:${COMPANY.generalEmail}?subject=${encodeURIComponent(`${app.name}: updates`)}`} className="inline-flex items-center rounded-full ring-1 ring-tone-3 px-6 py-3 font-semibold transition-[transform,background-color] duration-200 hover:bg-tone active:scale-[0.97]">
             Ask for updates by email
           </a>

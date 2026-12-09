@@ -47,15 +47,16 @@ function HomeHero() {
 }
 
 // In the order a sale happens, then the layers around it (same order as the products).
+// [business job, how it is done today, product key, what the product does in a line]
 const TOOLS = [
-  ["Getting found online", "None, or a page nobody can find", "GumaWeb"],
-  ["Taking orders", "Typed out from Messenger and Viber chats", "Guma Kart"],
-  ["Getting paid", "GCash screenshots checked one by one", "GumaPay"],
-  ["Printing", "Phone calls to print shops", "PrintAir"],
-  ["Delivery", "A rider found by text", "BayanGo"],
-  ["Customers from nearby households", "Word of mouth and neighbourhood group chats", "Kuya Eddie"],
-  ["Marketing and replies", "Done late at night, if at all", "Guma AI Studio"],
-  ["Knowing how the business is doing", "Guesswork at the end of the month", "GumaPulse"],
+  ["Getting found online", "None, or a page nobody can find", "gumaweb", "A free website for the business, ready to claim."],
+  ["Taking orders", "Typed out from Messenger and Viber chats", "gumakart", "Chat orders land in one list, ready to pay and ship."],
+  ["Getting paid", "GCash screenshots checked one by one", "gumapay", "Every payment matched to its order, through licensed partners."],
+  ["Printing", "Phone calls to print shops", "printair", "Order labels, packaging and prints online and follow the job."],
+  ["Delivery", "A rider found by text", "bayango", "Book a local rider and track the drop to the door."],
+  ["Customers from nearby households", "Word of mouth and neighbourhood group chats", "kuyaeddie", "Households send errands and purchases to local merchants."],
+  ["Marketing and replies", "Done late at night, if at all", "aistudio", "Drafts posts and replies; the owner approves before anything goes out."],
+  ["Knowing how the business is doing", "Guesswork at the end of the month", "gumapulse", "Sales, stock and payments in one view, with what needs attention."],
 ];
 
 function Problem() {
@@ -68,17 +69,29 @@ function Problem() {
       lead="The owner retypes the same order in three places, loses track of who paid and cannot see which customers come back. Software that fixes this exists, but it is built for bigger firms and sold one tool at a time."
     >
       <div className="mt-12 overflow-hidden rounded-[24px] bg-white ring-1 ring-tone-3">
-        <div className="hidden sm:grid grid-cols-[1fr_1.3fr_1fr] gap-4 px-6 py-3 bg-tone-2 t-small font-bold text-night">
+        <div className="hidden sm:grid grid-cols-[1fr_1.1fr_1.4fr] gap-4 px-6 py-3 bg-tone-2 t-small font-bold text-night">
           <span>Business job</span><span>How it is done today</span><span>In GUMA OS</span>
         </div>
         <ul>
-          {TOOLS.map(([job, today, app]) => (
-            <li key={job} className="grid sm:grid-cols-[1fr_1.3fr_1fr] gap-1 sm:gap-4 px-6 py-4 even:bg-tone">
-              <span className="font-semibold">{job}</span>
-              <span className="text-slate2">{today}</span>
-              <span className="font-semibold text-sunink">{app}</span>
-            </li>
-          ))}
+          {TOOLS.map(([job, today, key, line]) => {
+            const p = PRODUCTS.find((x) => x.key === key);
+            return (
+              <li key={job} className="grid sm:grid-cols-[1fr_1.1fr_1.4fr] gap-1 sm:gap-4 px-6 py-4 even:bg-tone">
+                <span className="font-semibold">{job}</span>
+                <span className="text-slate2">{today}</span>
+                <span>
+                  {p.preview ? (
+                    <a href={p.preview} target="_blank" rel="noopener" className="inline-flex items-center gap-1 font-semibold text-sunink underline decoration-sun decoration-2 underline-offset-4 transition-colors hover:text-night">
+                      {p.name} <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ) : (
+                    <span className="font-semibold text-sunink">{p.name}</span>
+                  )}
+                  <span className="block text-slate2">{line}</span>
+                </span>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </Section>

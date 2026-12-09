@@ -109,7 +109,7 @@ export const PRODUCTS = [
     problem: "Provincial deliveries are arranged by text with no tracking, quote or proof of delivery.",
     osRole: "Fulfillment: takes an order from any GUMA app to the buyer's door.",
     stage: "development",
-    preview: null,
+    preview: "https://bayango.vercel.app",
   },
   {
     key: "kuyaeddie",

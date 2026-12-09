@@ -1,392 +1,334 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import BackToTop from "@/components/BackToTop";
-import Photo from "@/components/home/Photo";
-import { PayongClipDefs, PayongMark, Stagger, Item } from "@/components/home/Payong";
-import { APPS, MARQUEE_LOGOS } from "@/lib/apps";
-import { PHOTOS } from "@/lib/photos";
+import { Check, Minus } from "lucide-react";
+import { Stagger, Item } from "@/components/home/Payong";
+import { PageShell, Section, StageBadge, Placeholder, PrimaryLink, SecondaryLink } from "@/components/site/Kit";
+import EcosystemFlow from "@/components/site/EcosystemFlow";
+import InquiryForm from "@/components/site/InquiryForm";
+import MarketFunnel from "@/components/site/MarketFunnel";
+import { COMPANY, FOUNDER, PRODUCTS, STATUS_TODAY, DTI_URL } from "@/lib/company";
 
 /*
-  Investor page. Every number here is either from our own app registry or
-  cited public data (DTI / PSA). No traction, revenue or forecasts are claimed.
+  The investor landing page, in the order an investor asks the questions.
+  Every number is cited public data, except the TAM/SAM/SOM revenue potential, which is
+  labelled illustrative. No traction, revenue, valuation, raise amount
+  or terms are published: those go in the investor brief once the founders confirm them.
 */
-const IR = "ceo@sggwebs.com";
-const mail = (subject) => `mailto:${IR}?subject=${encodeURIComponent(subject)}`;
-const DTI_URL = "https://dti.gov.ph/resources/msme-statistics";
 
-/* Latest published MSME counts per market (millions). Definitions and years differ by country. */
+/* Latest published MSME counts per market. Definitions and years differ by country. */
 const MARKETS = [
-  { country: "Philippines", n: 1.1, count: "1.1M", home: true, why: "Home market. Our apps are live here today.", source: "DTI / PSA, 2022", url: DTI_URL },
-  { country: "Indonesia", n: 64, count: "64M", why: "The region’s largest base of micro sellers, already selling through chat and e-wallets.", source: "Ministry of Cooperatives & SMEs, 2023", url: "https://databoks.katadata.co.id/en/energy/statistics/96a92a1d36ee7fe/data-check-gibran-claims-indonesia-has-64-million-msmes-is-it-true" },
-  { country: "Thailand", n: 3.2, count: "3.2M", why: "Dense SME base with heavy motorbike delivery and social selling.", source: "OSMEP, 2022", url: "https://statista.com/statistics/1337417/thailand-number-of-msmes" },
-  { country: "Taiwan", n: 1.67, count: "1.67M", why: "Mature SME economy and one of the largest Filipino worker communities abroad.", source: "MOEA SME White Paper, 2023", url: "https://fwnews.com.tw/there-are-1-67-million-small-and-medium-sized-enterprises-and-nearly-58-of-them-employ-migrant-workers/" },
-  { country: "Malaysia", n: 1.1, count: "1.1M", why: "Similar retail and delivery patterns, plus a large Filipino community.", source: "DOSM, 2023", url: "https://dosm.gov.my/portal-main/release-content/micro-small--medium-enterprises-msmes-performance-2023" },
-  { country: "Singapore", n: 0.34, count: "340K", why: "Regional hub for partners and capital, with a large Filipino workforce.", source: "SingStat, 2023", url: "https://www.singstat.gov.sg/modules/infographics/singapore-enterprise-landscape" },
-];
-const TAM_M = Math.round(MARKETS.reduce((t, m) => t + m.n, 0));
-
-const ROADMAP = [
-  {
-    when: "Now",
-    title: "Philippines",
-    body: "Prove the full loop with Filipino merchants, riders and families: sell, get paid, deliver, sell again.",
-    apps: "Guma Kart, Kuya Eddie, PrintAir live or in beta",
-  },
-  {
-    when: "Next",
-    title: "Southeast Asia and Taiwan",
-    body: "Software that needs no local supply travels first. Kuya Eddie follows the Filipino communities already living in Singapore, Malaysia and Taiwan.",
-    apps: "Veyron POS, GumaPrint, GUMAweb, AI Studio, GumaDial, Kuya Eddie",
-  },
-  {
-    when: "Later, if it earns it",
-    title: "Europe",
-    body: "Europe has about 33 million SMEs (Eurostat). Our software-only apps could serve them without building local logistics, alongside Filipino communities in Europe.",
-    apps: "AI Studio, GUMAweb, GumaDial, Veyron POS",
-  },
+  { country: "Philippines", count: "1.1M", role: "First market. Beachhead in Central Luzon.", source: "DTI / PSA, 2022", url: DTI_URL },
+  { country: "Indonesia", count: "64M", role: "Largest base of micro sellers in the region.", source: "Ministry of Cooperatives & SMEs, 2023", url: "https://databoks.katadata.co.id/en/energy/statistics/96a92a1d36ee7fe/data-check-gibran-claims-indonesia-has-64-million-msmes-is-it-true" },
+  { country: "Thailand", count: "3.2M", role: "Dense SME base, social selling and motorbike delivery.", source: "OSMEP, 2022", url: "https://statista.com/statistics/1337417/thailand-number-of-msmes" },
+  { country: "Vietnam", count: "1M+", role: "Fast-growing base of new businesses; formal firms only, household businesses not counted.", source: "National Statistics Office via VietNamNet", url: "https://vietnamnet.vn/en/more-than-1-million-businesses-nationwide-in-operation-2482615.html" },
+  { country: "Malaysia", count: "1.1M", role: "Similar retail and delivery patterns.", source: "DOSM, 2023", url: "https://dosm.gov.my/portal-main/release-content/micro-small--medium-enterprises-msmes-performance-2023" },
+  { country: "Singapore", count: "340K", role: "Regional hub for partners and capital.", source: "SingStat, 2023", url: "https://www.singstat.gov.sg/modules/infographics/singapore-enterprise-landscape" },
 ];
 
-const live = APPS.filter((a) => a.status === "live" || a.status === "beta");
+const NAV = [
+  ["proposition", "Proposition"], ["market", "Market"], ["why-now", "Why now"], ["building", "What we build"],
+  ["products", "Products"], ["connect", "How they connect"], ["different", "Differentiation"], ["model", "Revenue model"],
+  ["expansion", "Expansion"], ["status", "Status"], ["team", "Team"], ["milestones", "Milestones"], ["risks", "Risks"], ["contact", "Contact"],
+];
 
-const REASONS = [
-  {
-    title: "One engine, many apps",
-    body: "Account, payments, AI and delivery are built once and shared. Each new app starts with all of it, so launching the next one should cost less than the last, and customers of one app are already signed in to the rest.",
-  },
-  {
-    title: "Built by people who did the work",
-    body: "The team ran a print shop and sold on Facebook for twelve years before writing these apps. The products come from problems we had ourselves, not from a market report.",
-  },
-  {
-    title: "Provincial first",
-    body: "We are based in Porac, Pampanga, and start where national platforms are thinnest: provincial merchants, riders and the OFW families who support them.",
-  },
+const WHY_NOW = [
+  ["Selling has already moved into chat", "Philippine small businesses already take orders in Messenger and accept e-wallet payments. The habit exists; the connected tools do not."],
+  ["AI has become affordable at micro-business prices", "Writing posts, answering customers and suggesting reorders used to need staff. AI makes it possible for a sari-sari store or a print shop."],
+  ["Provincial markets are underserved", "National platforms concentrate on big cities. Provincial merchants, riders and suppliers are the gap GUMA starts from."],
+];
+
+const COMPARE = [
+  { alt: "Marketplaces (for example Shopee, Lazada)", gives: "Traffic and payments", gap: "The platform owns the customer relationship and sets the fees. No tools for the counter, print or local delivery." },
+  { alt: "Global SaaS (for example Shopify, Square)", gives: "Strong single tools", gap: "Priced and built for larger businesses, one function at a time, with little provincial or Filipino-language fit." },
+  { alt: "Single-purpose local apps (POS, delivery, print)", gives: "One job done well", gap: "Each needs its own sign-up and data entry. Nothing connects them." },
+  { alt: "Do it yourself (chat, personal e-wallet, notebook)", gives: "Free and familiar", gap: "Everything is retyped, nothing is tracked and growth stalls at what the owner can remember." },
+];
+
+const EDGES = [
+  ["One ecosystem, not one tool", "A merchant can start anywhere and grow into the rest without starting over. Competitors sell one function."],
+  ["A free way in", "GumaWeb's free business website and a free Guma Kart store lower the cost of acquiring a merchant to near zero."],
+  ["Built for provincial Philippine businesses", "Filipino and Taglish workflows, local payment habits and delivery outside the big cities."],
+  ["Founders from the customer's world", "Twelve years running a print shop and selling online. The products come from lived problems."],
 ];
 
 const REVENUE = [
-  ["Transaction fees", "A small share of completed orders, bookings and deliveries."],
-  ["Subscriptions", "Monthly plans for merchant tools such as POS, print management and AI assistants."],
-  ["Value-added services", "Delivery, payments and promoted placement, priced per use."],
+  ["Free entry", "Business website, basic store, quotes.", "Acquisition. Brings merchants in at no cost.", "Planned"],
+  ["Software subscriptions", "Premium store and website tools, AI Studio and GumaPulse plans.", "Recurring revenue that grows with each product adopted.", "Proposed"],
+  ["Transaction fees", "A small share of orders, print jobs, deliveries and payments processed through GumaPay's licensed partners.", "Revenue that grows with merchant sales volume.", "Proposed"],
+  ["Usage-based AI", "Credits for AI content and automation above a plan's allowance.", "High-margin usage revenue.", "Proposed"],
+  ["Services and partners", "Setup and onboarding; payment and remittance revenue only through licensed partners.", "Higher-touch and partner revenue.", "Proposed"],
+];
+
+const EXPANSION = [
+  ["Now", "Central Luzon", "Prove one complete business loop with pilot merchants near our base in Porac, Pampanga."],
+  ["Next", "The Philippines", "Repeat the loop in other provinces once unit economics are healthy."],
+  ["Later", "The rest of Southeast Asia", "Software that needs no local supply travels first. Expansion follows evidence, not ambition."],
 ];
 
 const MILESTONES = [
-  "Prove demand in priority marketplace and service pilots",
-  "Bring producers, merchants and service providers on board with direct customer access",
-  "Raise conversion, fulfilment and merchant productivity with practical AI tools",
-  "Report completed transactions, repeat usage, seller earnings and contribution margin",
+  ["Prove the first business loop", "Pilot merchants in Central Luzon sell, get paid and deliver through GUMA products, with real transactions."],
+  ["Launch the GumaWeb free-website programme", "With business verification, consent, correction and takedown built in before any site is published."],
+  ["Connect the first two products", "One GUMA account and one customer record shared by two products, starting with Guma Kart."],
+  ["Report the numbers that matter", "Active merchants, products per merchant, order volume, repeat purchases and contribution margin."],
 ];
 
-const PATHS = [
-  {
-    who: "Angel investors",
-    body: "We are exploring a ₱5 million seed round. Talk directly with the founder about the roadmap, proposed allocation and milestones.",
-    cta: "Discuss the seed round",
-    subject: "Guma One seed round: angel investor",
-  },
-  {
-    who: "Institutional investors",
-    body: "Funds, corporates and development partners can request the investor brief and a diligence pack covering the company, products and plan.",
-    cta: "Request the diligence pack",
-    subject: "Guma One: institutional investor brief request",
-  },
-  {
-    who: "Individual investors",
-    body: "We are not offering shares to the public today. Register your interest and we will contact you only if a compliant opportunity opens, such as a registered crowdfunding round.",
-    cta: "Register your interest",
-    subject: "Guma One: individual investor interest",
-  },
+const USE_OF_FUNDS = ["Product and engineering", "Merchant acquisition and onboarding", "Compliance, legal and partnerships", "Operations and support"];
+
+const RISKS = [
+  ["Focus", "Eight products is a lot for an early team.", "Prove one loop with two or three products first; the rest follow evidence."],
+  ["Regulation", "Payments, stored value and remittance are regulated.", "GUMA will offer these only through licensed partners and claims no regulatory approval it does not hold."],
+  ["Data and consent", "Pre-built business websites use public business data.", "Verification, consent, correction, suppression and takedown before launch."],
+  ["Competition", "Large platforms could copy single features.", "Compete on the connected ecosystem and provincial reach, not on one feature."],
+  ["Key person", "Execution depends heavily on the founder today.", "Seed funding builds the core team and documented processes."],
 ];
 
-const PIPELINE = [
-  { label: "Live or in beta", keys: ["live", "beta"] },
-  { label: "In development", keys: ["building"] },
-  { label: "Coming soon", keys: ["soon"] },
-];
-
-function AppChip({ app }) {
-  const logo = MARQUEE_LOGOS[app.key];
+function Proposition() {
   return (
-    <li className="flex items-center justify-between gap-3 rounded-xl bg-white px-4 py-3 ring-1 ring-night/5">
-      <span className="flex items-center h-9 min-w-0">
-        {logo ? <img src={logo} alt={app.name} loading="lazy" className="max-h-9 max-w-[140px] w-auto object-contain" /> : <span className="font-semibold text-night">{app.name}</span>}
-      </span>
-      <span className="t-small text-slate2 text-right truncate">{app.categoryLabel}</span>
-    </li>
+    <section id="proposition" className="bg-night text-white scroll-mt-40">
+      <div className="max-w-7xl mx-auto px-6 pt-16 md:pt-24 pb-16 md:pb-20 grid lg:grid-cols-12 gap-12 items-end">
+        <Stagger className="lg:col-span-7">
+          <Item as="h1" className="t-display lg:!text-[clamp(2.5rem,1.4rem+2.6vw,3.75rem)] max-w-[20ch]">
+            The investor case for GUMA OS.
+          </Item>
+          <Item as="p" className="mt-6 t-lead text-haze max-w-[50ch]">
+            Guma One is building GUMA OS: eight products, designed to work together, that let a micro or small business get found, sell, get paid, print, deliver and use AI from one place. Merchants enter free with one product and adopt more as they grow. Each product adopted is another revenue line from the same customer.
+          </Item>
+          <Item className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <PrimaryLink href="#contact" onDark>Request the investor brief</PrimaryLink>
+            <SecondaryLink href="#contact" onDark>Book an introductory call</SecondaryLink>
+          </Item>
+        </Stagger>
+        <dl className="lg:col-span-5 grid grid-cols-2 gap-px overflow-hidden rounded-[24px] bg-white/10">
+          {[
+            ["Category", COMPANY.category],
+            ["First market", `Philippine MSMEs, ${COMPANY.beachhead} first`],
+            ["Core products", "8: three live, five in development"],
+            ["Stage", "Preparing a seed round"],
+          ].map(([k, v]) => (
+            <div key={k} className="bg-night-2 p-5">
+              <dt className="t-small text-haze">{k}</dt>
+              <dd className="mt-1 font-semibold">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+function PageNav() {
+  return (
+    <nav aria-label="On this page" className="sticky top-[120px] z-30 bg-white shadow-[0_10px_24px_-18px_rgba(15,47,81,0.35)]">
+      <div className="max-w-7xl mx-auto px-6 flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
+        {NAV.map(([id, label]) => (
+          <a key={id} href={`#${id}`} className="shrink-0 rounded-full px-3 py-1.5 t-small font-semibold text-slate2 hover:bg-tone hover:text-night">{label}</a>
+        ))}
+      </div>
+    </nav>
   );
 }
 
 export default function Investors() {
   return (
-    <div className="g1 min-h-screen bg-white text-night overflow-x-hidden">
-      <PayongClipDefs />
-      <Navbar />
-      <main>
-        {/* 1. The pitch, and the facts beside it */}
-        <section className="pt-20">
-          <div className="max-w-7xl mx-auto px-6 pt-14 lg:pt-20 pb-20 lg:pb-28 grid lg:grid-cols-12 gap-14 lg:gap-10 items-center">
-            <Stagger className="lg:col-span-7">
-              <Item as="p" className="font-semibold text-sunink">For investors</Item>
-              <Item as="h1" className="mt-4 t-display lg:!text-[clamp(3rem,1.4rem+3.4vw,5rem)] max-w-[18ch]">
-                The engine for Southeast Asia’s small businesses, starting at home.
-              </Item>
-              <Item as="p" className="mt-8 t-lead max-w-[38ch]">
-                Guma One is a family of {APPS.length} apps on one shared engine: account, payments, AI and local delivery. We are proving it with Filipino merchants first, then taking it to the region’s ~{TAM_M} million small businesses.
-              </Item>
-              <Item className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-                <a href={mail("Guma One investor brief request")} className="group inline-flex items-center gap-2 rounded-full bg-sunink text-white px-7 py-4 font-semibold transition-[transform,background-color] duration-200 hover:bg-night hover:-translate-y-0.5 active:scale-[0.98]">
-                  Request the investor brief <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
-                </a>
-                <a href="#ways-to-invest" className="font-semibold text-night underline decoration-sun decoration-2 underline-offset-[6px] hover:decoration-night transition-colors">
-                  Ways to invest
-                </a>
-              </Item>
-            </Stagger>
+    <PageShell>
+      <Proposition />
+      <PageNav />
 
-            <Stagger className="lg:col-span-5">
-              <Item as="dl" className="rounded-[24px] bg-tone p-7 sm:p-9 divide-y divide-tone-3">
-                {[
-                  ["Stage", "Seed. Exploring a ₱5 million round"],
-                  ["Portfolio", `${APPS.length} apps, ${live.length} live or in beta today`],
-                  ["Live now", live.map((a) => a.name).join(", ")],
-                  ["Market", `~${TAM_M}M MSMEs across six Asian markets; 1.1M serviceable today`],
-                  ["Business model", "Transaction fees, subscriptions and value-added services"],
-                  ["Company", "SGG IT Services, Porac, Pampanga"],
-                ].map(([k, v]) => (
-                  <div key={k} className="py-4 first:pt-0 last:pb-0 grid grid-cols-[7.5rem_1fr] gap-4">
-                    <dt className="t-small text-slate2 pt-0.5">{k}</dt>
-                    <dd className="font-semibold">{v}</dd>
-                  </div>
-                ))}
-              </Item>
-            </Stagger>
-          </div>
-        </section>
-
-        {/* 2. The market: TAM / SAM / SOM, counted in businesses, every figure sourced */}
-        <section id="market" className="bg-night text-white scroll-mt-24">
-          <div className="max-w-7xl mx-auto px-6 py-24 md:py-32">
-            <Stagger className="lg:grid lg:grid-cols-12 lg:gap-10 items-end">
-              <Item as="h2" className="lg:col-span-7 t-head max-w-[15ch]">Built in the Philippines. Sized for the region.</Item>
-              <Item as="p" className="lg:col-span-5 mt-6 lg:mt-0 text-haze max-w-[44ch]">
-                Small businesses across Southeast Asia and Taiwan share the same habits: orders taken in chat, payment by e-wallet, delivery by motorbike. An engine that works for a seller in Pampanga can be adapted for a seller in Surabaya or Kaohsiung.
-              </Item>
-            </Stagger>
-
-            <div className="mt-16 grid lg:grid-cols-12 gap-14 lg:gap-10 items-center">
-              {/* nested circles: TAM holds SAM holds SOM */}
-              <div className="lg:col-span-5">
-                <div className="relative mx-auto w-full max-w-[420px] aspect-square" aria-hidden="true">
-                  <div className="absolute inset-0 rounded-full bg-night-2 ring-1 ring-white/10" />
-                  <div className="absolute rounded-full bg-sunink" style={{ inset: "30%" }} />
-                  <div className="absolute rounded-full bg-sun" style={{ inset: "43%" }} />
-                  <span className="absolute left-1/2 top-[11%] -translate-x-1/2 font-semibold text-white/80">TAM</span>
-                  <span className="absolute left-1/2 top-[33%] -translate-x-1/2 font-semibold text-white">SAM</span>
-                  <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 t-small font-bold text-night">SOM</span>
-                </div>
-              </div>
-              <Stagger as="dl" className="lg:col-span-7 space-y-9">
-                <Item className="grid sm:grid-cols-[12rem_1fr] gap-x-8 gap-y-2">
-                  <dt>
-                    <span className="block t-small font-semibold text-haze">TAM · total addressable</span>
-                    <span className="block display t-head text-white">~{TAM_M}M</span>
-                  </dt>
-                  <dd className="text-haze sm:pt-6">Micro, small and medium businesses across our six target markets: the Philippines, Indonesia, Thailand, Taiwan, Malaysia and Singapore.</dd>
-                </Item>
-                <Item className="grid sm:grid-cols-[12rem_1fr] gap-x-8 gap-y-2">
-                  <dt>
-                    <span className="block t-small font-semibold text-haze">SAM · serviceable today</span>
-                    <span className="block display t-head text-mango">1.1M</span>
-                  </dt>
-                  <dd className="text-haze sm:pt-6">Philippine MSMEs, the market our apps are built and run for now: Filipino-first, local payments, local delivery.</dd>
-                </Item>
-                <Item className="grid sm:grid-cols-[12rem_1fr] gap-x-8 gap-y-2">
-                  <dt>
-                    <span className="block t-small font-semibold text-haze">SOM · first to win</span>
-                    <span className="block display t-lead text-sun mt-2">Set by pilots</span>
-                  </dt>
-                  <dd className="text-haze sm:pt-6">The merchants we can realistically serve first, starting close to our base in Pampanga. Targets are set from pilot results and shared in the investor brief, not guessed here.</dd>
-                </Item>
-              </Stagger>
-            </div>
-
-            {/* the six markets, with sources */}
-            <div className="mt-20 overflow-x-auto -mx-6 px-6">
-              <table className="w-full min-w-[640px] text-left">
-                <caption className="sr-only">Number of small and medium businesses by market</caption>
-                <thead>
-                  <tr className="t-small text-haze border-b border-white/15">
-                    <th scope="col" className="py-3 pr-6 font-semibold">Market</th>
-                    <th scope="col" className="py-3 pr-6 font-semibold text-right">MSMEs</th>
-                    <th scope="col" className="py-3 pr-6 font-semibold">Why it matters to Guma One</th>
-                    <th scope="col" className="py-3 font-semibold">Source</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {MARKETS.map((m) => (
-                    <tr key={m.country} className="border-b border-white/10 align-baseline">
-                      <th scope="row" className="py-4 pr-6 font-semibold whitespace-nowrap">
-                        {m.country}
-                        {m.home && <span className="ml-2 rounded-full bg-sun text-night px-2 py-0.5 text-[12px] font-bold align-middle">Home</span>}
-                      </th>
-                      <td className="py-4 pr-6 text-right font-spartan font-bold t-lead tabular-nums">{m.count}</td>
-                      <td className="py-4 pr-6 text-haze">{m.why}</td>
-                      <td className="py-4 t-small whitespace-nowrap">
-                        <a href={m.url} target="_blank" rel="noopener" className="underline underline-offset-4 text-haze hover:text-white">{m.source}</a>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p className="mt-5 t-small text-haze max-w-[80ch]">
-                Counts come from each government’s latest published figures, so years and definitions differ. Indonesia’s total is mostly micro businesses. TAM is a count of businesses, not a revenue projection.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* 2b. Where we go after the Philippines */}
-        <section className="bg-white">
-          <div className="max-w-7xl mx-auto px-6 py-24 md:py-32">
-            <Stagger className="lg:grid lg:grid-cols-12 lg:gap-10 items-end">
-              <Item as="h2" className="lg:col-span-6 t-head max-w-[13ch]">Philippines first. Then the region.</Item>
-              <Item as="p" className="lg:col-span-6 mt-6 lg:mt-0 max-w-[46ch]">
-                Expansion follows evidence. Each step starts only once the one before it shows real transactions and healthy unit economics.
-              </Item>
-            </Stagger>
-            <Stagger as="ol" className="mt-14 grid md:grid-cols-3 gap-5">
-              {ROADMAP.map((r, i) => (
-                <Item as="li" key={r.title} className={`rounded-[24px] p-7 sm:p-8 ${i === 0 ? "bg-night text-white" : "bg-tone"}`}>
-                  <p className={`t-small font-semibold ${i === 0 ? "text-sun" : "text-sunink"}`}>{r.when}</p>
-                  <h3 className="mt-3 t-lead">{r.title}</h3>
-                  <p className={`mt-3 ${i === 0 ? "text-haze" : ""}`}>{r.body}</p>
-                  <p className={`mt-5 t-small font-semibold ${i === 0 ? "text-white" : "text-night"}`}>{r.apps}</p>
-                </Item>
+      <Section id="market" eyebrow="The problem and the market" title="Every tool works alone."
+        lead="A typical micro business takes orders in chat, gets paid into a personal e-wallet, tracks stock in a notebook and finds a rider by text. Every step is manual and nothing connects. GUMA starts with the Philippines and is designed for markets across the region that work the same way.">
+        <div className="mt-12 overflow-x-auto rounded-[24px] ring-1 ring-tone-3">
+          <table className="w-full min-w-[640px] text-left">
+            <caption className="sr-only">Micro, small and medium businesses by market</caption>
+            <thead className="bg-tone t-small text-slate2">
+              <tr><th className="px-5 py-3 font-bold">Market</th><th className="px-5 py-3 font-bold">MSMEs</th><th className="px-5 py-3 font-bold">Relevance</th><th className="px-5 py-3 font-bold">Source</th></tr>
+            </thead>
+            <tbody>
+              {MARKETS.map((m) => (
+                <tr key={m.country} className="border-t border-tone-2">
+                  <td className="px-5 py-3 font-semibold">{m.country}</td>
+                  <td className="px-5 py-3 font-spartan font-bold">{m.count}</td>
+                  <td className="px-5 py-3 text-slate2">{m.role}</td>
+                  <td className="px-5 py-3"><a href={m.url} target="_blank" rel="noopener" className="t-small underline underline-offset-4">{m.source}</a></td>
+                </tr>
               ))}
-            </Stagger>
-          </div>
-        </section>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 t-small text-slate2 max-w-[70ch]">
+          Counts of businesses from each government's latest published figures; years and definitions differ, and Indonesia's total is mostly micro businesses. Across all ten ASEAN countries the ASEAN Secretariat counts about 70 million MSMEs. These are counts, not revenue projections.
+        </p>
+        <MarketFunnel />
+      </Section>
 
-        {/* 3. Why this team and this model */}
-        <section className="bg-white">
-          <div className="max-w-7xl mx-auto px-6 py-24 md:py-32">
-            <Stagger className="max-w-3xl">
-              <Item as="h2" className="t-head">Why Guma One.</Item>
-            </Stagger>
-            <Stagger className="mt-14 grid md:grid-cols-3 gap-x-10 gap-y-12">
-              {REASONS.map((r) => (
-                <Item key={r.title}>
-                  <PayongMark className="w-10" />
-                  <h3 className="mt-5 t-lead">{r.title}</h3>
-                  <p className="mt-3 max-w-[38ch]">{r.body}</p>
-                </Item>
-              ))}
-            </Stagger>
-          </div>
-        </section>
+      <Section id="why-now" tone="tone" eyebrow="Why now" title="The habits exist. The system does not.">
+        <div className="mt-12 grid md:grid-cols-3 gap-4">
+          {WHY_NOW.map(([t, b]) => (
+            <div key={t} className="rounded-[24px] bg-white p-6"><h3 className="t-lead font-semibold">{t}</h3><p className="mt-3 text-slate2">{b}</p></div>
+          ))}
+        </div>
+      </Section>
 
-        {/* 4. The portfolio by stage, straight from the app registry */}
-        <section className="bg-tone">
-          <div className="max-w-7xl mx-auto px-6 py-24 md:py-32">
-            <Stagger className="lg:flex lg:items-end lg:justify-between lg:gap-10">
-              <Item as="h2" className="t-head max-w-[14ch]">The portfolio, by stage.</Item>
-              <Item as="p" className="mt-6 lg:mt-0 max-w-[40ch]">
-                We scale what real transactions validate. Apps move from coming soon to live only when there is demand to serve.
-              </Item>
-            </Stagger>
-            <div className="mt-14 grid lg:grid-cols-3 gap-8">
-              {PIPELINE.map(({ label, keys }) => {
-                const apps = APPS.filter((a) => keys.includes(a.status));
-                return (
-                  <div key={label}>
-                    <h3 className="flex items-baseline justify-between font-semibold">
-                      {label} <span className="t-small text-slate2 font-normal">{apps.length} apps</span>
-                    </h3>
-                    <ul className="mt-4 space-y-2">
-                      {apps.map((a) => <AppChip key={a.key} app={a} />)}
-                    </ul>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
+      <Section id="building" eyebrow="What GUMA is building" title="GUMA OS, an SMB Digital Operating Ecosystem."
+        lead="GUMA OS is the coordinating layer for a set of business products. Its job is SMB Ecosystem Orchestration: one business identity, one customer record and orders that move between products, so the business runs as one system instead of six apps. It is not one giant app; each product stays focused and can be adopted on its own." />
 
-        {/* 5. Money in, and what the seed round has to prove */}
-        <section className="bg-white">
-          <div className="max-w-7xl mx-auto px-6 py-24 md:py-32 grid lg:grid-cols-2 gap-16 lg:gap-12">
-            <Stagger>
-              <Item as="h2" className="t-head max-w-[12ch]">How it makes money.</Item>
-              <Item as="dl" className="mt-10 space-y-7">
-                {REVENUE.map(([k, v]) => (
-                  <div key={k} className="border-t-2 border-tone-3 pt-5">
-                    <dt className="t-lead font-semibold">{k}</dt>
-                    <dd className="mt-1.5 text-slate2 max-w-[44ch]">{v}</dd>
-                  </div>
-                ))}
-              </Item>
-            </Stagger>
-            <Stagger>
-              <Item as="h2" className="t-head max-w-[14ch]">What the seed round proves.</Item>
-              <Item as="ol" className="mt-10 space-y-5">
-                {MILESTONES.map((m, i) => (
-                  <li key={m} className="grid grid-cols-[2.5rem_1fr] gap-3 items-baseline">
-                    <span className="font-spartan font-bold text-sunink t-lead">{i + 1}</span>
-                    <span className="font-semibold">{m}</span>
-                  </li>
-                ))}
-              </Item>
-              <Item as="p" className="mt-8 t-small text-slate2 max-w-[48ch]">
-                The roadmap, proposed allocation of funds and measurable milestones are in the investor brief.
-              </Item>
-            </Stagger>
-          </div>
-        </section>
-
-        {/* 6. One door per kind of investor */}
-        <section id="ways-to-invest" className="bg-white px-3 md:px-5 scroll-mt-24">
-          <div className="bg-leaf-soft">
-            <div className="max-w-7xl mx-auto px-6 py-24 md:py-32">
-              <Stagger className="lg:grid lg:grid-cols-12 lg:gap-10 items-end">
-                <Item as="h2" className="lg:col-span-6 t-head max-w-[13ch]">Ways to invest.</Item>
-                <Item as="p" className="lg:col-span-6 mt-6 lg:mt-0 max-w-[44ch]">
-                  Whether you write angel cheques, manage a fund or want to back a Filipino company as an individual, start with a conversation.
-                </Item>
-              </Stagger>
-              <Stagger className="mt-14 grid md:grid-cols-3 gap-5">
-                {PATHS.map((p) => (
-                  <Item key={p.who} as="article" className="flex flex-col rounded-[24px] bg-white p-7 sm:p-8">
-                    <h3 className="t-lead">{p.who}</h3>
-                    <p className="mt-3 flex-1">{p.body}</p>
-                    <a href={mail(p.subject)} className="group mt-8 inline-flex items-center gap-2 self-start rounded-full bg-night text-white px-5 py-3 font-semibold transition-[transform,background-color] duration-200 hover:bg-sunink hover:-translate-y-0.5">
-                      {p.cta} <ArrowUpRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </a>
-                  </Item>
-                ))}
-              </Stagger>
-              <div className="mt-14 grid md:grid-cols-12 gap-8 items-center">
-                <div className="md:col-span-5 hidden md:block">
-                  <Photo src={PHOTOS.cart.src} alt={PHOTOS.cart.alt} shape="payong" className="w-full max-w-[360px] aspect-[5/4]" />
+      <Section id="products" tone="tone" eyebrow="The eight-product ecosystem" title="Eight core products, each with a clear job.">
+        <ul className="mt-12 grid md:grid-cols-2 gap-4">
+          {PRODUCTS.map((p) => (
+            <li key={p.key} className="rounded-[24px] bg-white p-6">
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-center gap-4">
+                  <img src={p.icon} alt="" className="w-12 h-12 rounded-xl" loading="lazy" />
+                  <div><h3 className="t-lead font-semibold leading-tight">{p.name}</h3><p className="t-small text-sunink font-semibold">{p.function}</p></div>
                 </div>
-                <div className="md:col-span-7">
-                  <p className="t-lead font-semibold max-w-[34ch]">Prefer to talk first? Write to the founder directly.</p>
-                  <a href={mail("Guma One investor conversation")} className="mt-4 inline-flex items-center gap-2 font-semibold text-sunink hover:text-night">
-                    <Mail size={18} /> {IR}
-                  </a>
-                  <p className="mt-10 t-small text-slate2 max-w-[62ch]">
-                    This page describes strategy and planned products. It is not verified revenue, traction or a financial forecast, and it is not an offer to sell or a solicitation to buy securities. Any financing is subject to due diligence, definitive agreements and applicable Philippine law.
-                  </p>
-                  <Link to="/" className="mt-6 inline-block t-small font-semibold underline underline-offset-4 hover:text-sunink">Back to the home page</Link>
-                </div>
+                <StageBadge stage={p.stage} />
               </div>
-            </div>
+              <p className="mt-4">{p.purpose} {p.osRole}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6"><SecondaryLink to="/apps">Customer, problem and role for each product</SecondaryLink></p>
+      </Section>
+
+      <Section id="connect" eyebrow="How the products connect" title="Enter anywhere, grow into the rest.">
+        <EcosystemFlow />
+      </Section>
+
+      <Section id="different" tone="tone" eyebrow="Competitive differentiation" title="Others sell one tool. GUMA connects the business.">
+        <div className="mt-12 overflow-x-auto rounded-[24px] bg-white ring-1 ring-tone-3">
+          <table className="w-full min-w-[640px] text-left">
+            <thead className="t-small text-slate2 bg-tone-2">
+              <tr><th className="px-5 py-3 font-bold">Alternative</th><th className="px-5 py-3 font-bold">What it offers</th><th className="px-5 py-3 font-bold">What it leaves open</th></tr>
+            </thead>
+            <tbody>
+              {COMPARE.map((c) => (
+                <tr key={c.alt} className="border-t border-tone-2 align-top">
+                  <td className="px-5 py-4 font-semibold">{c.alt}</td><td className="px-5 py-4">{c.gives}</td><td className="px-5 py-4 text-slate2">{c.gap}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="mt-4 grid md:grid-cols-2 gap-4">
+          {EDGES.map(([t, b]) => (
+            <div key={t} className="rounded-[24px] bg-white p-6"><h3 className="font-semibold">{t}</h3><p className="mt-2 text-slate2">{b}</p></div>
+          ))}
+        </div>
+        <p className="mt-4 t-small text-slate2 max-w-[70ch]">Defensibility has to be earned: shared merchant data, switching costs across products and local rider and supplier networks grow only as merchants adopt more than one product.</p>
+      </Section>
+
+      <Section id="model" eyebrow="Business and revenue model" title="One merchant, several revenue lines."
+        lead="The model is land and expand: free entry, then subscriptions and fees as the merchant adopts more products. Revenue lines reinforce each other because they serve the same customer. All of it is proposed and still to be validated in pilots; no revenue is reported yet.">
+        <div className="mt-12 overflow-x-auto rounded-[24px] ring-1 ring-tone-3">
+          <table className="w-full min-w-[720px] text-left">
+            <thead className="t-small text-slate2 bg-tone">
+              <tr><th className="px-5 py-3 font-bold">Layer</th><th className="px-5 py-3 font-bold">What is sold</th><th className="px-5 py-3 font-bold">Why it matters</th><th className="px-5 py-3 font-bold">Status</th></tr>
+            </thead>
+            <tbody>
+              {REVENUE.map(([l, w, y, s]) => (
+                <tr key={l} className="border-t border-tone-2 align-top">
+                  <td className="px-5 py-4 font-semibold">{l}</td><td className="px-5 py-4">{w}</td><td className="px-5 py-4 text-slate2">{y}</td><td className="px-5 py-4 t-small font-semibold text-slate2">{s}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Section>
+
+      <Section id="expansion" tone="tone" eyebrow="Initial market and expansion" title="Central Luzon first. Each step earns the next.">
+        <ol className="mt-12 grid md:grid-cols-3 gap-4">
+          {EXPANSION.map(([when, where, body]) => (
+            <li key={where} className="rounded-[24px] bg-white p-6">
+              <p className="font-spartan font-bold text-sunink">{when}</p>
+              <h3 className="mt-2 t-lead font-semibold">{where}</h3>
+              <p className="mt-2 text-slate2">{body}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section id="status" eyebrow="Current company and product status" title="What exists today, and what does not.">
+        <div className="mt-12 grid lg:grid-cols-2 gap-4">
+          <div className="rounded-[24px] bg-tone p-6 sm:p-8">
+            <h3 className="t-lead font-semibold">Built today</h3>
+            <ul className="mt-5 space-y-3">{STATUS_TODAY.built.map((t) => <li key={t} className="flex gap-3"><Check size={20} className="shrink-0 mt-0.5 text-leaf" />{t}</li>)}</ul>
           </div>
-        </section>
-      </main>
-      <Footer />
-      <BackToTop />
-    </div>
+          <div className="rounded-[24px] bg-tone p-6 sm:p-8">
+            <h3 className="t-lead font-semibold">Not built yet</h3>
+            <ul className="mt-5 space-y-3">{STATUS_TODAY.notYet.map((t) => <li key={t} className="flex gap-3"><Minus size={20} className="shrink-0 mt-0.5 text-slate2" />{t}</li>)}</ul>
+          </div>
+        </div>
+        <p className="mt-4 t-small text-slate2">Stages: In market (publicly used and earning), Live · payments pending (publicly usable, payments and registration being completed), In pilot (a named pilot group), In development, Planned. No product is marked In market or In pilot until that use is confirmed.</p>
+      </Section>
+
+      <Section id="team" tone="tone" eyebrow="Founder and team" title="Founders who ran the business first.">
+        <div className="mt-12 grid lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-7 rounded-[24px] bg-white p-6 sm:p-8">
+            <p>{FOUNDER.experience.value} GUMA comes from problems the team lived: orders lost in Messenger, payments chased by text, and riders who never reach the barangay.</p>
+            <dl className="mt-6 space-y-3">
+              <div className="grid grid-cols-[8rem_1fr] gap-3"><dt className="text-slate2">Founder</dt><dd><Placeholder>{FOUNDER.name.value}, {FOUNDER.role.value}</Placeholder></dd></div>
+              <div className="grid grid-cols-[8rem_1fr] gap-3"><dt className="text-slate2">Background</dt><dd><Placeholder>{FOUNDER.credentials.value}</Placeholder></dd></div>
+              <div className="grid grid-cols-[8rem_1fr] gap-3"><dt className="text-slate2">Company</dt><dd className="font-semibold">{COMPANY.legalName} · {COMPANY.registration}</dd></div>
+            </dl>
+          </div>
+          <div className="lg:col-span-5 rounded-[24px] bg-white p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <p className="t-lead font-semibold">The seed round funds the core team: engineering, merchant operations and partnerships.</p>
+            <SecondaryLink to="/about">Read the founder story</SecondaryLink>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="milestones" eyebrow="Development priorities and funding milestones" title="What the seed round is for."
+        lead="The raise amount and terms will be set from this milestone plan and shared in the investor brief. They are not published here.">
+        <ol className="mt-12 grid md:grid-cols-2 gap-4">
+          {MILESTONES.map(([t, b]) => (
+            <li key={t} className="rounded-[24px] bg-tone p-6">
+              <h3 className="t-lead font-semibold">{t}</h3>
+              <p className="mt-2 text-slate2">{b}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-4 rounded-[24px] bg-tone p-6">
+          <p className="font-semibold">Proposed use of funds, by category</p>
+          <ul className="mt-3 flex flex-wrap gap-2">{USE_OF_FUNDS.map((u) => <li key={u} className="rounded-full bg-white px-4 py-2 t-small font-semibold">{u}</li>)}</ul>
+          <p className="mt-3 t-small text-slate2">Allocation by category is in the investor brief.</p>
+        </div>
+      </Section>
+
+      <Section id="risks" tone="tone" eyebrow="Risks and execution" title="The risks, and how we plan to manage them.">
+        <div className="mt-12 overflow-x-auto rounded-[24px] bg-white ring-1 ring-tone-3">
+          <table className="w-full min-w-[640px] text-left">
+            <thead className="t-small text-slate2 bg-tone-2">
+              <tr><th className="px-5 py-3 font-bold">Risk</th><th className="px-5 py-3 font-bold">What could go wrong</th><th className="px-5 py-3 font-bold">How we manage it</th></tr>
+            </thead>
+            <tbody>
+              {RISKS.map(([r, w, m]) => (
+                <tr key={r} className="border-t border-tone-2 align-top"><td className="px-5 py-4 font-semibold">{r}</td><td className="px-5 py-4">{w}</td><td className="px-5 py-4 text-slate2">{m}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Section>
+
+      <section id="contact" className="bg-night text-white scroll-mt-40">
+        <div className="max-w-7xl mx-auto px-6 py-20 md:py-28 grid lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-5">
+            <h2 className="t-head">Start a conversation.</h2>
+            <p className="mt-5 text-haze">Angel investors, pre-seed and seed funds, strategic investors, corporate partners and potential advisors: tell us who you are and what you would like. The founder replies personally.</p>
+            <ul className="mt-8 space-y-3 text-haze">
+              <li><span className="font-semibold text-white">Investor brief.</span> A short written case: market, model, milestones and use of funds.</li>
+              <li><span className="font-semibold text-white">Introductory call.</span> 30 minutes with the founder.</li>
+              <li><span className="font-semibold text-white">Diligence materials.</span> Shared after a first conversation, under a confidentiality agreement where appropriate.</li>
+            </ul>
+            <p className="mt-8 text-haze">Prefer email? <a href={`mailto:${COMPANY.investorEmail}`} className="font-semibold text-white underline decoration-sun underline-offset-4">{COMPANY.investorEmail}</a></p>
+          </div>
+          <div className="lg:col-span-7"><InquiryForm source="investors" /></div>
+        </div>
+        <div className="max-w-7xl mx-auto px-6 pb-16">
+          <p className="t-small text-haze/80 max-w-[70ch]">
+            This page describes strategy and planned products. It is not verified revenue, traction or a financial forecast, and it is not an offer to sell or a solicitation to buy securities. Guma One is not offering shares to the public. Any financing is subject to due diligence, definitive agreements and applicable Philippine law. <Link to="/privacy-policy" className="underline underline-offset-4">Privacy policy</Link>
+          </p>
+        </div>
+      </section>
+    </PageShell>
   );
 }

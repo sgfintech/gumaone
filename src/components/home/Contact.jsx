@@ -74,7 +74,7 @@ export default function Contact() {
                 <textarea value={form.message} onChange={set("message")} rows={4} className={`${field} !h-auto min-h-[128px] py-3.5 resize-y`} placeholder="What do you sell or do, and which app fits?" />
               </label>
               {error && <p className="text-[#9B1C1C] font-semibold" role="alert">{error}</p>}
-              <button type="submit" className="mt-2 h-14 w-full rounded-full inline-flex items-center justify-center gap-2 bg-night text-white font-semibold transition-[transform,background-color] duration-200 hover:bg-night-3 active:scale-[0.99]">
+              <button type="submit" className="mt-2 h-14 w-full rounded-full inline-flex items-center justify-center gap-2 bg-night text-white font-semibold transition-[transform,background-color] duration-200 hover:bg-night-3 active:scale-[0.97]">
                 Send message <ArrowRight size={18} />
               </button>
               <p className="t-small text-slate2">This opens your mail app with the message ready to send.</p>

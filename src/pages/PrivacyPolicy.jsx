@@ -7,13 +7,13 @@ export default function PrivacyPolicy() {
   return (
     <div className="min-h-screen bg-ghost dark:bg-obsidian">
       <Navbar />
-      <main className="pt-32 pb-20">
+      <main className="pt-40 pb-20">
         <div className="max-w-3xl mx-auto px-6">
           <h1 className="font-heading font-black text-4xl md:text-5xl text-obsidian dark:text-ghost mb-4">
             Privacy Policy
           </h1>
           <p className="text-sm text-slate-500 dark:text-steel mb-10">
-            Last updated: July 2026
+            Last updated: December 2026
           </p>
 
           <div className="space-y-6 text-slate-600 dark:text-steel leading-relaxed">
@@ -44,6 +44,17 @@ export default function PrivacyPolicy() {
                 when you submit a contact or investor form. We also collect
                 technical data including IP address, device and browser type,
                 and usage patterns through cookies and analytics tools.
+              </p>
+              <p className="mt-3">
+                <strong>Investor and partner inquiries.</strong> The inquiry form on our
+                investor page asks for your name, email address, organisation (optional),
+                the type of investor or partner you are, what you would like from us and
+                an optional message. We use these details only to reply to your inquiry and
+                to send investor updates you ask for. We do not sell or share them with third
+                parties, and we keep them only as long as needed for the inquiry and any
+                resulting conversation. To see, correct or delete your details, write to
+                ceo@sggwebs.com. We handle personal data in line with the Philippine Data
+                Privacy Act of 2012.
               </p>
             </section>
 

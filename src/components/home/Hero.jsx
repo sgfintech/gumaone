@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import CountUp from "./CountUp";
 import AppWheel from "./AppWheel";
-import { APPS } from "@/lib/apps";
+import { APPS, CORE_APPS } from "@/lib/apps";
 import DotField from "./DotField";
 
 /* The full business loop every Guma One app plugs into. */
@@ -63,13 +63,13 @@ export default function Hero() {
             </span>
           </motion.h1>
           <motion.p {...fade(0.2)} className="mt-8 t-lead text-night max-w-[34ch]">
-            Your online store, payments, printing, riders and repeat customers, connected in one loop for Filipino small businesses. One free account runs it all.
+            Your online store, payments, printing, riders and repeat customers, built to work as one loop for Filipino small businesses. Start free with the app you need today.
           </motion.p>
           <motion.ol {...fade(0.25)} aria-label="The Guma One business loop" className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-2 t-small font-semibold text-night">
             <LoopSteps reduce={reduce} />
           </motion.ol>
           <motion.div {...fade(0.3)} className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <button onClick={() => scrollTo("#apps")} className="group inline-flex items-center gap-2 rounded-full bg-sunink text-white px-7 py-4 font-semibold transition-[transform,background-color] duration-200 hover:bg-night hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]">
+            <button onClick={() => scrollTo("#apps")} className="group inline-flex items-center gap-2 rounded-full bg-sunink text-white px-7 py-4 font-semibold transition-[transform,background-color] duration-200 hover:bg-night hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]">
               Start free <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
             </button>
             <button onClick={() => scrollTo("#engine")} className="font-semibold text-night underline decoration-sun decoration-2 underline-offset-[6px] hover:decoration-night transition-colors">
@@ -81,9 +81,9 @@ export default function Hero() {
           </motion.div>
           <motion.div {...fade(0.4)} className="mt-12">
             <p className="text-slate2">
-              <span className="font-spartan font-bold t-lead tracking-[-0.03em] text-night"><CountUp to={APPS.length} /></span> apps, one account
+              <span className="font-spartan font-bold t-lead tracking-[-0.03em] text-night"><CountUp to={CORE_APPS.length} /></span> core apps, one ecosystem
               <span className="mx-3 text-tone-3" aria-hidden="true">·</span>
-              <span className="font-spartan font-bold t-lead tracking-[-0.03em] text-night"><CountUp to={live.length} /></span> live today
+              <span className="font-spartan font-bold t-lead tracking-[-0.03em] text-night"><CountUp to={live.length} /></span> to try today
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               {live.map((a) => (

@@ -1,9 +1,16 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
     darkMode: ["class"],
+    // Hover styles apply only on devices that can hover, so taps never stick in a hover state.
+    future: { hoverOnlyWhenSupported: true },
     content: ["./index.html", "./src/**/*.{ts,tsx,js,jsx}"],
   theme: {
   	extend: {
+  		transitionTimingFunction: {
+  			DEFAULT: 'cubic-bezier(0.23, 1, 0.32, 1)',
+  			out: 'cubic-bezier(0.23, 1, 0.32, 1)',
+  			'in-out': 'cubic-bezier(0.77, 0, 0.175, 1)'
+  		},
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
@@ -52,7 +59,7 @@ module.exports = {
   			},
   			obsidian: '#020617',
   			ink: '#0F2F51',
-  			muted2: '#50637A',
+  			muted2: '#43556B',
   			line: '#D6E4EE',
   			mist: '#E6EFF5',
   			cream: '#F5F9FB',
@@ -66,7 +73,7 @@ module.exports = {
   			paper: '#F2F7FA',
   			haze: '#B5CBDD',
   			tone: { DEFAULT: '#F2F7FA', 2: '#E6EFF5', 3: '#D6E4EE' },
-  			slate2: '#50637A',
+  			slate2: '#43556B',
   			sunink: '#016F65',
   			sun: { DEFAULT: '#6EAE1E', 2: '#8DC63F' },
   			leaf: {
@@ -94,8 +101,9 @@ module.exports = {
   		},
   		fontFamily: {
   			heading: ['var(--font-heading)'],
-  			spartan: ['"League Spartan"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-  			figtree: ['Figtree', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+  			// Class names kept so components need no edits: "spartan" is now the heading face, "figtree" the body face.
+  			spartan: ['"Space Grotesk"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+  			figtree: ['"DM Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
   			serif: ['var(--font-serif)'],
   			body: ['var(--font-body)'],
   			display: ['var(--font-display)'],

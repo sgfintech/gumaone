@@ -139,7 +139,7 @@ export function LedgerPanel() {
   ];
   return (
     <div data-ui className="ui-card p-5 w-full max-w-[460px]">
-      <Head icon={Wallet} app="One wallet · today" tint="bg-night" />
+      <Head icon={Wallet} app="One wallet · planned" tint="bg-night" />
       <p className="mt-4 text-[13px] text-slate2">Balance across all apps</p>
       <p className="text-[30px] font-semibold text-night leading-tight">₱12,480.00</p>
       <table className="mt-4 w-full text-[14px]">

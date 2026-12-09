@@ -1,16 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Logo from "@/components/Logo";
-import { liveApps } from "@/lib/apps";
 
 const NAV = [
-  { label: "Apps", href: "#apps" },
-  { label: "The engine", href: "#engine" },
-  { label: "Who it’s for", href: "#para-kanino" },
+  { label: "Ecosystem", to: "/ecosystem" },
+  { label: "Products", to: "/apps" },
   { label: "Investors", to: "/investors" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", to: "/about" },
 ];
 
 export default function Navbar() {
@@ -47,6 +45,15 @@ export default function Navbar() {
 
   return (
     <header className={`fixed top-0 inset-x-0 z-50 bg-white transition-shadow duration-300 ${scrolled ? "shadow-[0_1px_0_rgba(16,24,40,0.06),0_8px_24px_-12px_rgba(16,24,40,0.18)]" : ""}`}>
+      {/* Brand line, on every page: what Guma One is, in one glance. */}
+      <div className="bg-night text-white">
+        <p className="max-w-7xl mx-auto px-4 h-10 flex items-center justify-center gap-x-2 text-[13px] sm:text-[15px] leading-none whitespace-nowrap overflow-hidden">
+          <span className="hidden sm:inline font-spartan font-bold tracking-[0.01em]">Guma One:</span>
+          <span className="font-semibold text-sun-2">AI-engineered.</span>
+          <span className="font-semibold text-[#7FD0F2]">Human-led.</span>
+          <span className="text-haze"><span className="sm:hidden">Business-optimized.</span><span className="hidden sm:inline">Business-optimized platform.</span></span>
+        </p>
+      </div>
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-6">
         <Logo light={onDark} />
         <nav className="hidden lg:flex items-center gap-1">
@@ -57,28 +64,25 @@ export default function Navbar() {
           ))}
         </nav>
         <div className="hidden lg:flex items-center gap-2">
-          <a href={liveApps()[0]?.url} target="_blank" rel="noopener" className={`inline-flex items-center gap-1.5 px-3 py-2.5 text-[15px] font-semibold whitespace-nowrap ${link}`}>
-            Guma Kart <ArrowUpRight size={15} />
-          </a>
-          <button onClick={() => go({ href: "#contact" })} className="px-5 py-2.5 rounded-full text-[15px] font-semibold transition-[transform,background-color] duration-200 whitespace-nowrap bg-sunink text-white hover:bg-night hover:-translate-y-0.5 active:scale-[0.97]">
-            Partner with us
-          </button>
+          <Link to="/investors#contact" className="px-5 py-2.5 rounded-full text-[15px] font-semibold transition-[transform,background-color] duration-200 whitespace-nowrap bg-sunink text-white hover:bg-night hover:-translate-y-0.5 active:scale-[0.97]">
+            Investor inquiry
+          </Link>
         </div>
-        <button onClick={() => setOpen((v) => !v)} className="lg:hidden inline-flex items-center rounded-full bg-tone px-3 py-2 text-night" aria-label="Menu">
+        <button onClick={() => setOpen((v) => !v)} className="lg:hidden inline-flex items-center rounded-full bg-tone px-3 py-2 text-night transition-transform duration-150 active:scale-[0.94]" aria-label="Menu" aria-expanded={open}>
           {open ? <X size={18} /> : <Menu size={18} />}
         </button>
       </div>
       <AnimatePresence>
         {open && (
-          <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="lg:hidden overflow-hidden bg-white">
+          <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto", transition: { duration: 0.26, ease: [0.23, 1, 0.32, 1] } }} exit={{ opacity: 0, height: 0, transition: { duration: 0.18, ease: [0.23, 1, 0.32, 1] } }} className="lg:hidden overflow-hidden bg-white">
             <div className="px-6 py-4 flex flex-col">
               {NAV.map((item) => (
                 <button key={item.label} onClick={() => go(item)} className="py-3 text-left text-lg font-semibold text-night">
                   {item.label}
                 </button>
               ))}
-              <Link to="/" onClick={() => go({ href: "#contact" })} className="mt-4 text-center px-5 py-3 rounded-full bg-sunink text-white font-semibold">
-                Partner with us
+              <Link to="/investors#contact" className="mt-4 text-center px-5 py-3 rounded-full bg-sunink text-white font-semibold transition-transform duration-150 active:scale-[0.97]">
+                Investor inquiry
               </Link>
             </div>
           </motion.div>

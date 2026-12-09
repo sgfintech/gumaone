@@ -32,7 +32,7 @@ export default function Bayanihan() {
               We also know why OFWs can’t be sure where their remittance went. Those are the problems Guma One solves, from Porac, Pampanga.
             </Item>
             <Item>
-              <button onClick={() => scrollTo("#contact")} className="mt-12 rounded-full bg-night text-white px-7 py-4 font-semibold transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.98]">
+              <button onClick={() => scrollTo("#contact")} className="mt-12 rounded-full bg-night text-white px-7 py-4 font-semibold transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.97]">
                 Partner with us
               </button>
             </Item>

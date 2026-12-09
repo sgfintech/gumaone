@@ -13,6 +13,9 @@ const TermsOfService = lazy(() => import('./pages/TermsOfService'));
 const RefundPolicy = lazy(() => import('./pages/RefundPolicy'));
 const Investors = lazy(() => import('./pages/Investors'));
 const AppPreview = lazy(() => import('./pages/AppPreview'));
+const About = lazy(() => import('./pages/About'));
+const Ecosystem = lazy(() => import('./pages/Ecosystem'));
+const Products = lazy(() => import('./pages/Products'));
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -44,6 +47,9 @@ const AuthenticatedApp = () => {
       {/* Add your page Route elements here */}
       <Route path="/" element={<Home />} />
       <Route path="/investors" element={<Investors />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/ecosystem" element={<Ecosystem />} />
+      <Route path="/apps" element={<Products />} />
       <Route path="/apps/:key" element={<AppPreview />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
       <Route path="/terms-of-service" element={<TermsOfService />} />

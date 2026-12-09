@@ -47,7 +47,7 @@ export const APPS = [
     tagline: "Turn social selling into scalable commerce.",
     description: "Your customers already message you on Facebook and Viber. Guma Kart turns those chats into an order, a payment link and a delivery, without making you leave the apps you already sell on.",
 
-    status: "beta",
+    status: "live",
     url: "https://kart.guma.one",
     image: pexels(37212313),
     alt: "Shop owner using her phone inside a small local store",
@@ -81,7 +81,7 @@ export const APPS = [
     categoryLabel: "Print marketplace",
     tagline: "Commercial printing, without the sourcing maze.",
     description: "Connect businesses directly with print providers through clearer job specifications, competitive quotations and simpler order coordination.",
-    status: "beta",
+    status: "live",
     url: "https://printair.guma.one",
     image: pexels(9550363),
     alt: "Industrial printing machine processing paper sheets",
@@ -99,7 +99,7 @@ export const APPS = [
     description: "Quotes, jobs and customer follow-ups in one place, so a small print shop spends less time on paperwork and more time printing.",
 
     status: "building",
-    url: "https://frontdesk.guma.one",
+    url: null, // frontdesk.guma.one does not resolve (checked 9 Dec 2026)
     image: "/logos/gumaprint.png",
     alt: "Printer holding freshly printed sheets beside a press",
     credit: "Shkrabaanthony / Pexels",
@@ -116,7 +116,7 @@ export const APPS = [
     description: "Point of sale and stock tracking for small shops and food stalls, without the cost and complexity of enterprise systems.",
 
     status: "building",
-    url: "https://veyronpos.guma.one",
+    url: null, // veyronpos.guma.one does not resolve (checked 9 Dec 2026)
     image: pexels(12935081),
     alt: "Cashier using a touchscreen point-of-sale terminal",
     credit: "iMin Technology / Pexels",
@@ -133,7 +133,7 @@ export const APPS = [
     description: "Affordable local delivery for merchants, riders and households outside the big cities, so a seller in Porac can reach a buyer in the next town.",
 
     status: "building",
-    url: "https://bayango.guma.one",
+    url: "https://bayango.vercel.app", // bayango.guma.one has no DNS record yet (checked 9 Dec 2026)
     image: "/logos/bayango-logo-lockup.png",
     alt: "Delivery rider passing a flower shop in Manila",
     credit: "Visionsofnico / Pexels",
@@ -149,7 +149,7 @@ export const APPS = [
     tagline: "Direct from producers to Filipino households.",
     description: "Build a direct-to-consumer channel where producers can reach buyers with fewer unnecessary markups, transparent sourcing and commercially viable fulfillment.",
     status: "soon",
-    url: "https://rekta.guma.one",
+    url: null, // rekta.guma.one does not resolve (checked 9 Dec 2026)
     image: "/logos/rekta.png",
     alt: "Street vendors selling taho in Taal, Batangas",
     credit: "Meetjoeblack / Pexels",
@@ -165,7 +165,7 @@ export const APPS = [
     tagline: "From coastal catch to customer.",
     description: "Connect fishing communities directly with households, restaurants and hotels, pairing transparent sourcing with planned quality-controlled distribution.",
     status: "soon",
-    url: "https://seafoodsgo.guma.one",
+    url: null, // seafoodsgo.guma.one does not resolve (checked 9 Dec 2026)
     image: "/logos/seafoodsgo.png",
     alt: "Fisherman holding a fresh fish, Philippines",
     credit: "Khurt Create / Pexels",
@@ -229,7 +229,7 @@ export const APPS = [
     categoryLabel: "Claim-your-website",
     tagline: "A digital storefront for every local business.",
     description: "Help underserved merchants establish a credible online presence and connect it to customer inquiries, commerce tools and future direct sales.",
-    status: "soon",
+    status: "building",
     url: null,
     image: "/logos/gumaweb.png",
     alt: "Hands typing on a laptop showing an online store",
@@ -246,12 +246,44 @@ export const APPS = [
     tagline: "Useful AI workflows without an AI department.",
     description: "Make marketing posts, customer chat assistants and repeat workflows yourself. A person reviews anything important before it goes out.",
 
-    status: "soon",
+    status: "building",
     url: null,
     image: "/logos/aistudio.png",
     alt: "Glowing blue optical fibres",
     credit: "Gstudio / Pexels",
     gradient: "from-pink-500 to-rose-800",
+  },
+  {
+    key: "gumapay",
+    pitch: "Get paid, checked and settled in one place.",
+    forWhom: "makina",
+    name: "GumaPay",
+    category: "commerce",
+    categoryLabel: "Payments",
+    tagline: "Every payment, verified and recorded.",
+    description: "One record of every payment a merchant receives across GUMA apps: GCash, Maya, QR Ph, bank transfer and cash on delivery, with down payments and payouts. Money moves only through licensed payment partners; GUMA does not hold customer funds.",
+    status: "building",
+    url: null,
+    image: "/logos/icon-gumapay.webp",
+    alt: "GumaPay logo",
+    credit: "",
+    gradient: "from-orange-500 to-blue-900",
+  },
+  {
+    key: "gumapulse",
+    pitch: "The live pulse of your business, in one view.",
+    forWhom: "makina",
+    name: "GumaPulse",
+    category: "intelligence",
+    categoryLabel: "Business insights",
+    tagline: "Know what needs attention today.",
+    description: "Sales, stock, payments and customer signals from every GUMA app in one view, so an owner sees how the business is doing without opening five apps.",
+    status: "building",
+    url: null,
+    image: "/logos/icon-gumapulse.svg",
+    alt: "GumaPulse logo",
+    credit: "",
+    gradient: "from-lime-500 to-teal-800",
   },
   {
     key: "gumalo",
@@ -341,6 +373,24 @@ export const MARQUEE_LOGOS = {
   rektafuel: "/logos/marquee-rektafuel.webp",
   solarekta: "/logos/marquee-solarekta.webp",
 };
+
+/*
+  The seven core apps of GUMA OS, in the order the site presents them.
+  Everything else in APPS is an upcoming app: shown, but quietly.
+  `roles` drives the "What do you do?" filter on the home page.
+*/
+export const CORE_APPS = [
+  { key: "gumakart", name: "Guma Kart", role: "Social commerce", icon: "/logos/icon-gumakart.webp", roles: ["sell"] },
+  { key: "gumaweb", name: "GumaWeb", role: "Digital business presence", icon: "/logos/icon-gumaweb.webp", roles: ["sell"] },
+  { key: "aistudio", name: "Guma AI Studio", role: "AI content and automation", icon: "/logos/icon-aistudio.webp", roles: ["sell", "behind"] },
+  { key: "kuyaeddie", name: "Kuya Eddie", role: "Errands and services at home", icon: "/logos/icon-kuyaeddie.webp", roles: ["family"] },
+  { key: "printair", name: "PrintAir", role: "On-demand printing", icon: "/logos/icon-printair.webp", roles: ["sell"] },
+  { key: "gumapay", name: "GumaPay", role: "Payments and verification", icon: "/logos/icon-gumapay.webp", roles: ["sell", "behind"] },
+  { key: "gumapulse", name: "GumaPulse", role: "Business insights", icon: "/logos/icon-gumapulse.svg", roles: ["sell", "behind"] },
+  { key: "bayango", name: "BayanGo", role: "Delivery and fulfillment", icon: "/logos/icon-bayango.webp", roles: ["road", "behind"] },
+];
+export const CORE_KEYS = new Set(CORE_APPS.map((c) => c.key));
+export const UPCOMING_APPS = APPS.filter((a) => !CORE_KEYS.has(a.key));
 
 /* "Para kanino" groups used by the editorial app list on the home page. */
 export const FOR_WHOM = [

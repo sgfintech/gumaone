@@ -1,9 +1,9 @@
 import React, { useId, useState } from "react";
 import { Link } from "react-router-dom";
-import { CheckCircle2, Mail } from "lucide-react";
+import { CheckCircle2, Mail, Link2, ArrowUpRight } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { appParams } from "@/lib/app-params";
-import { COMPANY } from "@/lib/company";
+import { COMPANY, PRODUCTS } from "@/lib/company";
 import { BUSINESS_TYPES, ROLES } from "@/lib/waitlist";
 import { track } from "@/lib/track";
 
@@ -12,7 +12,12 @@ import { track } from "@/lib/track";
   Base44 WaitlistSignup entity when the backend is connected; otherwise the visitor's
   email app opens with the sign-up written out, and the form says so. It never claims a
   place was saved when it was not.
+
+  Built to be quick to finish: two fields and one tick are required; the business details
+  are optional and folded away. The thank-you state gives a next step (share it, try a
+  live app) instead of a dead end.
 */
+const LIVE = PRODUCTS.filter((p) => p.stage === "live" && p.preview);
 const EMPTY = { name: "", email: "", business: "", town: "", business_type: "", role: ROLES[0], consent: false, website: "" };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -30,7 +35,6 @@ export default function WaitlistForm({ appKey, appName, onDark = false }) {
     const errs = {};
     if (!v.name.trim()) errs.name = "Please enter your name.";
     if (!EMAIL_RE.test(v.email.trim())) errs.email = "Please enter a valid email address.";
-    if (merchant && !v.business_type) errs.business_type = "Please choose the closest match.";
     if (!v.consent) errs.consent = "Please confirm we may email you about this.";
     setErrors(errs);
     if (Object.keys(errs).length) {
@@ -73,18 +77,7 @@ export default function WaitlistForm({ appKey, appName, onDark = false }) {
     track("waitlist_mailto", { app: appKey, role: v.role });
   };
 
-  if (state === "saved") {
-    return (
-      <div role="status" className="rounded-[24px] bg-white p-8 text-night">
-        <CheckCircle2 className="text-leaf" size={32} />
-        <h3 className="mt-4 t-lead font-semibold">You are on the {appName} waitlist.</h3>
-        <p className="mt-2 text-slate2">We will email you when your invitation is ready. Invitations go out in the order people joined, Central Luzon first.</p>
-        {!merchant && (
-          <p className="mt-4"><Link to="/investors#contact" className="font-semibold underline decoration-sun decoration-2 underline-offset-4">Request the investor brief</Link></p>
-        )}
-      </div>
-    );
-  }
+  if (state === "saved") return <Saved appKey={appKey} appName={appName} merchant={merchant} />;
 
   const field = "mt-2 w-full rounded-xl bg-white px-4 py-3 text-night ring-1 ring-tone-3 placeholder:text-slate2/70 focus:outline-none focus:ring-2 focus:ring-sunink";
   const label = "block font-semibold text-night";
@@ -98,7 +91,7 @@ export default function WaitlistForm({ appKey, appName, onDark = false }) {
         <legend className={label}>I am joining because</legend>
         <div className="mt-2 flex flex-wrap gap-2">
           {ROLES.map((r) => (
-            <label key={r} className={`cursor-pointer rounded-full px-4 py-2 font-semibold transition-[transform,background-color,color] duration-150 active:scale-[0.97] ${v.role === r ? "bg-night text-white" : "bg-white text-night hover:bg-tone-2"}`}>
+            <label key={r} className={`cursor-pointer rounded-full px-4 py-2 font-semibold transition-[transform,background-color,color] duration-150 active:scale-[0.97] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-sunink has-[:focus-visible]:ring-offset-2 ${v.role === r ? "bg-night text-white" : "bg-white text-night hover:bg-tone-2"}`}>
               <input type="radio" name={`${uid}-role`} value={r} checked={v.role === r} onChange={set("role")} className="sr-only" />
               {r}
             </label>
@@ -116,24 +109,32 @@ export default function WaitlistForm({ appKey, appName, onDark = false }) {
           <input {...aria("email")} type="email" autoComplete="email" maxLength={254} value={v.email} onChange={set("email")} className={field} />
           {err("email")}
         </div>
-        <div>
-          <label htmlFor={`${uid}-business`} className={label}>{merchant ? "Business name" : "Organisation"} <span className="font-normal text-slate2">(optional)</span></label>
-          <input id={`${uid}-business`} type="text" autoComplete="organization" maxLength={160} value={v.business} onChange={set("business")} className={field} />
-        </div>
-        <div>
-          <label htmlFor={`${uid}-town`} className={label}>Town or city <span className="font-normal text-slate2">(optional)</span></label>
-          <input id={`${uid}-town`} type="text" autoComplete="address-level2" maxLength={120} value={v.town} onChange={set("town")} className={field} placeholder="Porac, Pampanga" />
-        </div>
-        {merchant && (
-          <div className="sm:col-span-2">
-            <label htmlFor={`${uid}-business_type`} className={label}>What kind of business?</label>
-            <select {...aria("business_type")} value={v.business_type} onChange={set("business_type")} className={field}>
-              <option value="">Choose one</option>
-              {BUSINESS_TYPES.map((t) => <option key={t}>{t}</option>)}
-            </select>
-            {err("business_type")}
+        <details className="sm:col-span-2 group/more rounded-xl bg-white/70 px-4 py-3">
+          <summary className="cursor-pointer list-none font-semibold text-night flex items-center justify-between gap-3">
+            <span>{merchant ? "Tell us about your business" : "Tell us about your organisation"} <span className="font-normal text-slate2">(optional)</span></span>
+            <span aria-hidden="true" className="text-sunink transition-transform duration-200 group-open/more:rotate-45 text-xl leading-none">+</span>
+          </summary>
+          <p className="mt-2 t-small text-slate2">It helps us build {appName} around businesses like yours.</p>
+          <div className="mt-3 grid sm:grid-cols-2 gap-4">
+            <div>
+              <label htmlFor={`${uid}-business`} className={label}>{merchant ? "Business name" : "Organisation"}</label>
+              <input id={`${uid}-business`} type="text" autoComplete="organization" maxLength={160} value={v.business} onChange={set("business")} className={field} />
+            </div>
+            <div>
+              <label htmlFor={`${uid}-town`} className={label}>Town or city</label>
+              <input id={`${uid}-town`} type="text" autoComplete="address-level2" maxLength={120} value={v.town} onChange={set("town")} className={field} placeholder="Porac, Pampanga" />
+            </div>
+            {merchant && (
+              <div className="sm:col-span-2">
+                <label htmlFor={`${uid}-business_type`} className={label}>What kind of business?</label>
+                <select id={`${uid}-business_type`} value={v.business_type} onChange={set("business_type")} className={field}>
+                  <option value="">Choose one</option>
+                  {BUSINESS_TYPES.map((t) => <option key={t}>{t}</option>)}
+                </select>
+              </div>
+            )}
           </div>
-        )}
+        </details>
         <div className="hidden" aria-hidden="true">
           <label htmlFor={`${uid}-website`}>Website</label>
           <input id={`${uid}-website`} type="text" tabIndex={-1} autoComplete="off" value={v.website} onChange={set("website")} />
@@ -152,6 +153,7 @@ export default function WaitlistForm({ appKey, appName, onDark = false }) {
       <button type="submit" disabled={state === "saving"} className="mt-6 w-full sm:w-auto inline-flex justify-center items-center gap-2 rounded-full bg-sunink text-white px-8 py-4 font-semibold transition-[transform,background-color] duration-200 hover:bg-night active:scale-[0.97] disabled:opacity-60">
         {state === "saving" ? "Saving your place…" : "Save my place"}
       </button>
+      <p className="mt-3 t-small text-slate2">Free. No payment details. One email when your invitation is ready, and updates only if you want them.</p>
       {state === "mailed" && (
         <div role="status" className="mt-6 flex gap-3 rounded-xl bg-white p-4">
           <Mail size={20} className="shrink-0 mt-0.5 text-sunink" />
@@ -162,5 +164,56 @@ export default function WaitlistForm({ appKey, appName, onDark = false }) {
         </div>
       )}
     </form>
+  );
+}
+
+/* The end of the sign-up is the moment people remember: say what happens next, make
+   sharing one tap, and point to the apps they can use today. */
+function Saved({ appKey, appName, merchant }) {
+  const [copied, setCopied] = useState(false);
+  const url = typeof window !== "undefined" ? window.location.href.split("#")[0] : `https://www.guma.one/waitlist/${appKey}`;
+  const text = `I just joined the ${appName} waitlist from Guma One. Join here:`;
+  const share = [
+    ["Facebook", `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`],
+    ["Viber", `viber://forward?text=${encodeURIComponent(`${text} ${url}`)}`],
+    ["WhatsApp", `https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`],
+  ];
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(url); setCopied(true); track("waitlist_share", { app: appKey, via: "copy" }); } catch { /* clipboard blocked */ }
+  };
+  const chip = "inline-flex items-center gap-1.5 rounded-full bg-tone px-4 py-2 font-semibold text-night transition-[transform,background-color] duration-150 hover:bg-tone-2 active:scale-[0.97]";
+  return (
+    <div role="status" className="rounded-[24px] bg-white p-6 sm:p-8 text-night ring-1 ring-tone-2">
+      <CheckCircle2 className="text-leaf" size={36} />
+      <h3 className="mt-4 t-lead font-spartan font-bold">You are on the {appName} waitlist.</h3>
+      <ul className="mt-4 space-y-2 text-night">
+        <li>Your place is saved in the order you joined.</li>
+        <li>Central Luzon businesses are invited first.</li>
+        <li>We will email you when your invitation is ready.</li>
+      </ul>
+
+      <p className="mt-7 font-semibold">Know a business that needs this? Send it to them.</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {share.map(([name, href]) => (
+          <a key={name} href={href} target="_blank" rel="noopener" onClick={() => track("waitlist_share", { app: appKey, via: name })} className={chip}>{name}</a>
+        ))}
+        <button type="button" onClick={copy} className={chip}><Link2 size={16} aria-hidden="true" />{copied ? "Link copied" : "Copy link"}</button>
+      </div>
+
+      {merchant ? (
+        <>
+          <p className="mt-7 font-semibold">While you wait, these GUMA apps work today:</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {LIVE.map((a) => (
+              <a key={a.key} href={a.preview} target="_blank" rel="noopener" className={chip}>
+                <img src={a.icon} alt="" width={20} height={20} className="size-5 object-contain" />{a.name} <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+        </>
+      ) : (
+        <p className="mt-7"><Link to="/investors#contact" className="font-semibold underline decoration-sun decoration-2 underline-offset-4">Request the investor brief</Link></p>
+      )}
+    </div>
   );
 }

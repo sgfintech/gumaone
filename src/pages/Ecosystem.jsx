@@ -82,12 +82,12 @@ export default function Ecosystem() {
         </div>
       </Section>
 
-      <Section id="gumaweb" tone="night" eyebrow="The acquisition wedge · Planned" title="&ldquo;We created and prepared your website. Claim it absolutely free.&rdquo;">
+      <Section id="gumaweb" tone="night" eyebrow="The acquisition wedge · In development" title="&ldquo;We created and prepared your website. Claim it absolutely free.&rdquo;">
         <div className="mt-8 grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-5">
             <div className="flex items-center gap-4">
               <img src={productByKey.gumaweb.icon} alt="" className="w-12 h-12 rounded-xl" />
-              <StageBadge stage="planned" />
+              <StageBadge stage="development" />
             </div>
             <p className="mt-6 text-haze">
               GumaWeb is planned to prepare a simple website for businesses that have none, then invite the owner to claim it free. Claiming brings the business into GUMA OS, where it can start selling with Guma Kart and add other products later. No sites have been created or claimed yet; the programme launches with the safeguards on the right.

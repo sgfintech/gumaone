@@ -10,7 +10,7 @@ Draft · December 2026 · Placeholders in **[TO CONFIRM]** must be filled before
 
 Guma One is building GUMA OS, an SMB Digital Operating Ecosystem. It gives a micro or small business eight focused products (for getting found, selling, getting paid, printing, delivery, household services, AI and business insight) designed to work as one system. A merchant starts free with one product and adopts more as it grows, and each product adopted is another revenue line from the same customer.
 
-We start with Philippine MSMEs in Central Luzon, from our base in Porac, Pampanga. Three products have public previews today. The shared account, customer record and order flow that connect the products are not built yet; they are what the seed round funds.
+We start with Philippine MSMEs in Central Luzon, from our base in Porac, Pampanga. Three products are live today: Guma Kart, PrintAir and Kuya Eddie, with payments and business registration being completed. The shared account, customer record and order flow that connect the products are not built yet; they are what the seed round funds.
 
 ## 2. The problem
 
@@ -54,16 +54,16 @@ GUMA OS coordinates a set of focused products. Its role, SMB Ecosystem Orchestra
 
 | Product | Job in the business | Stage |
 | --- | --- | --- |
-| Guma Kart | Sell: social commerce and storefronts | In development, public preview |
-| GumaWeb | Get found: free business website, the acquisition wedge | Planned |
-| Guma AI Studio | Work smarter: AI content and automation; also the shared AI layer | Planned |
+| Guma Kart | Sell: social commerce and storefronts | Live, payments pending |
+| GumaWeb | Get found: free business website, the acquisition wedge | In development |
+| Guma AI Studio | Work smarter: AI content and automation; also the shared AI layer | In development |
 | Kuya Eddie | Bring in demand: Pasuyo and Pabili errands and purchases for households | Live, payments pending |
-| PrintAir | Produce: on-demand printing commerce | In development, public preview |
-| GumaPay | Get paid: payments, verification and payouts through licensed payment partners | Planned |
+| PrintAir | Produce: on-demand printing commerce | Live, payments pending |
+| GumaPay | Get paid: payments, verification and payouts through licensed payment partners | In development |
 | GumaPulse | Read the business: insights across every GUMA app | In development |
-| BayanGo | Deliver: fulfillment and delivery coordination | Beta |
+| BayanGo | Deliver: fulfillment and delivery coordination | In development |
 
-Stages: In market (used and earning), Live, payments pending (publicly usable; payments through a licensed gateway and business registration being completed), Beta (built and working; public access being finished), In pilot (a named pilot group), In development, Planned. **[TO CONFIRM: any product with users outside the team, and how many]**
+Stages: In market (used and earning), Live, payments pending (publicly usable; payments through a licensed gateway and business registration being completed), In pilot (a named pilot group), In development, Planned. **[TO CONFIRM: any product with users outside the team, and how many]**
 
 **The planned connections** (none exist yet): a claimed GumaWeb site opens a Guma Kart store; Guma Kart passes each order's payment to GumaPay to check and record; a paid order books a BayanGo delivery; any product can order print from PrintAir; Guma AI Studio works across all of them; GumaPulse shows the owner the whole picture; Kuya Eddie routes household demand to local merchants.
 
@@ -100,7 +100,7 @@ The logic: acquisition cost falls because entry is free; revenue per merchant ri
 
 ## 9. Status today
 
-Built: Kuya Eddie live and publicly usable (payments and registration being completed); BayanGo in beta; public previews of Guma Kart and PrintAir; GumaPulse in development; a founding team with twelve years of print and online-selling operations.
+Built: Guma Kart, PrintAir and Kuya Eddie live and publicly usable (payments and registration being completed); the other five products in development; GumaPulse in development; a founding team with twelve years of print and online-selling operations.
 
 Not built: one shared account; a shared wallet or payment system; the GumaWeb programme; Guma AI Studio as a product; verified revenue, merchant counts or pilot results.
 

@@ -13,7 +13,7 @@ Each slide: the headline (the point, as a sentence), what goes on it, and the vi
 | 7 | A merchant can enter anywhere and grow into the rest. | The loop: get found, sell, get paid, produce, deliver, sell again; AI and insights underneath; household demand in. Connections marked planned. | Loop diagram with dashed (planned) links. |
 | 8 | Enter free, then several revenue lines from one merchant. | Free entry, subscriptions, transaction fees, usage AI, partner revenue. All proposed. **[TO CONFIRM: any revenue to date]** | Stacked revenue layers. |
 | 9 | Others sell one tool; GUMA connects the business. | Comparison with marketplaces, global SaaS, single-purpose apps, DIY; GUMA's four edges. | Comparison table. |
-| 10 | Built and not yet built, stated plainly. | Status today: three public previews, products in development, what is not built. | Two columns with check and dash marks. |
+| 10 | Built and not yet built, stated plainly. | Status today: three live products (payments pending), five in development, what is not built. | Two columns with check and dash marks. |
 | 11 | Founders who ran the business first. | **[TO CONFIRM: founder name, photo, bio, credentials, team, advisors]** Twelve years of print and online selling. | Founder photo and short bio. |
 | 12 | The seed round proves one complete business loop. | Four milestones with evidence; use of funds by category; contact. **[TO CONFIRM: amount, instrument]** | Milestone timeline; call to action. |
 

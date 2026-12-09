@@ -47,7 +47,7 @@ export const APPS = [
     tagline: "Turn social selling into scalable commerce.",
     description: "Your customers already message you on Facebook and Viber. Guma Kart turns those chats into an order, a payment link and a delivery, without making you leave the apps you already sell on.",
 
-    status: "beta",
+    status: "live",
     url: "https://kart.guma.one",
     image: pexels(37212313),
     alt: "Shop owner using her phone inside a small local store",
@@ -81,7 +81,7 @@ export const APPS = [
     categoryLabel: "Print marketplace",
     tagline: "Commercial printing, without the sourcing maze.",
     description: "Connect businesses directly with print providers through clearer job specifications, competitive quotations and simpler order coordination.",
-    status: "beta",
+    status: "live",
     url: "https://printair.guma.one",
     image: pexels(9550363),
     alt: "Industrial printing machine processing paper sheets",
@@ -132,7 +132,7 @@ export const APPS = [
     tagline: "Local delivery infrastructure beyond big cities.",
     description: "Affordable local delivery for merchants, riders and households outside the big cities, so a seller in Porac can reach a buyer in the next town.",
 
-    status: "beta",
+    status: "building",
     url: null, // bayango.guma.one does not resolve (checked 9 Dec 2026)
     image: "/logos/bayango-logo-lockup.png",
     alt: "Delivery rider passing a flower shop in Manila",
@@ -229,7 +229,7 @@ export const APPS = [
     categoryLabel: "Claim-your-website",
     tagline: "A digital storefront for every local business.",
     description: "Help underserved merchants establish a credible online presence and connect it to customer inquiries, commerce tools and future direct sales.",
-    status: "soon",
+    status: "building",
     url: null,
     image: "/logos/gumaweb.png",
     alt: "Hands typing on a laptop showing an online store",
@@ -246,7 +246,7 @@ export const APPS = [
     tagline: "Useful AI workflows without an AI department.",
     description: "Make marketing posts, customer chat assistants and repeat workflows yourself. A person reviews anything important before it goes out.",
 
-    status: "soon",
+    status: "building",
     url: null,
     image: "/logos/aistudio.png",
     alt: "Glowing blue optical fibres",
@@ -262,7 +262,7 @@ export const APPS = [
     categoryLabel: "Payments",
     tagline: "Every payment, verified and recorded.",
     description: "One record of every payment a merchant receives across GUMA apps: GCash, Maya, QR Ph, bank transfer and cash on delivery, with down payments and payouts. Money moves only through licensed payment partners; GUMA does not hold customer funds.",
-    status: "soon",
+    status: "building",
     url: null,
     image: "/logos/icon-gumapay.webp",
     alt: "GumaPay logo",

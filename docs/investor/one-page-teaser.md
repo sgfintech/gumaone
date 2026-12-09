@@ -18,14 +18,14 @@ Draft · December 2026 · Confidential once placeholders are filled
 
 | Product | Job | Stage |
 | --- | --- | --- |
-| Guma Kart | Social commerce | In development, public preview |
-| GumaWeb | Digital presence and acquisition | Planned |
-| Guma AI Studio | AI content and automation | Planned |
+| Guma Kart | Social commerce | Live, payments pending |
+| GumaWeb | Digital presence and acquisition | In development |
+| Guma AI Studio | AI content and automation | In development |
 | Kuya Eddie | Household demand: errands and purchases | Live, payments pending |
-| PrintAir | On-demand printing | In development, public preview |
-| GumaPay | Payments and verification (licensed partners) | Planned |
+| PrintAir | On-demand printing | Live, payments pending |
+| GumaPay | Payments and verification (licensed partners) | In development |
 | GumaPulse | Business insights | In development |
-| BayanGo | Delivery coordination | Beta |
+| BayanGo | Delivery coordination | In development |
 
 **Why us.** The founding team ran a print shop and sold on Facebook for twelve years in Pampanga. **[TO CONFIRM: founder name and one-line credential]**
 

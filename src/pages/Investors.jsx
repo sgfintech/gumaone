@@ -102,7 +102,7 @@ function Proposition() {
           {[
             ["Category", COMPANY.category],
             ["First market", `Philippine MSMEs, ${COMPANY.beachhead} first`],
-            ["Core products", "8: one live, one in beta, two with public previews"],
+            ["Core products", "8: three live, five in development"],
             ["Stage", "Preparing a seed round"],
           ].map(([k, v]) => (
             <div key={k} className="bg-night-2 p-5">
@@ -257,7 +257,7 @@ export default function Investors() {
             <ul className="mt-5 space-y-3">{STATUS_TODAY.notYet.map((t) => <li key={t} className="flex gap-3"><Minus size={20} className="shrink-0 mt-0.5 text-slate2" />{t}</li>)}</ul>
           </div>
         </div>
-        <p className="mt-4 t-small text-slate2">Stages: In market (publicly used and earning), Live · payments pending (publicly usable, payments and registration being completed), Beta (built and working, public access being finished), In pilot (a named pilot group), In development, Planned. No product is marked In market or In pilot until that use is confirmed.</p>
+        <p className="mt-4 t-small text-slate2">Stages: In market (publicly used and earning), Live · payments pending (publicly usable, payments and registration being completed), In pilot (a named pilot group), In development, Planned. No product is marked In market or In pilot until that use is confirmed.</p>
       </Section>
 
       <Section id="team" tone="tone" eyebrow="Founder and team" title="Founders who ran the business first.">

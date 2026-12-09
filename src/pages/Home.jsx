@@ -215,7 +215,7 @@ function Merchants() {
   return (
     <section id="contact" className="bg-white scroll-mt-40">
       <div className="max-w-7xl mx-auto px-6 py-14 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <p className="t-lead font-semibold max-w-[34ch]">Merchant or partner? Try a public preview or write to us.</p>
+        <p className="t-lead font-semibold max-w-[34ch]">Merchant or partner? Try a live app or write to us.</p>
         <div className="flex flex-wrap items-center gap-2">
           {previews.map((p) => (
             <a key={p.key} href={p.preview} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-full bg-tone px-4 py-2 font-semibold transition-[transform,background-color,color] duration-200 hover:bg-night hover:text-white active:scale-[0.97]">

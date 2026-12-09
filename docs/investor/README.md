@@ -15,7 +15,7 @@ Draft investor materials for GUMA OS. Every factual statement comes from guma.on
 ## Claims policy
 
 - No revenue, merchant counts, users, partnerships, valuation, raise amount or terms appear anywhere until the founders confirm them in writing.
-- Product stages use six labels only: In market, Live (payments pending), Beta, In pilot, In development, Planned.
+- Product stages use five labels only: In market, Live (payments pending), In pilot, In development, Planned.
 - Payments, stored value and remittance are described only as future features through licensed partners.
 - Market figures are counts of businesses from government sources, cited with year and definition.
 

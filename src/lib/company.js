@@ -41,7 +41,6 @@ export const FOUNDER = {
 export const STAGES = {
   market: { label: "In market", tone: "bg-leaf-soft text-leaf", note: "Publicly available and used by people outside the team." },
   live: { label: "Live · payments pending", tone: "bg-leaf-soft text-leaf", note: "Publicly usable today. Payments through a licensed gateway and business registration are being completed, so it is not yet earning revenue." },
-  beta: { label: "Beta", tone: "bg-brand-soft text-brand-dark", note: "Built and working; public access is still being finished." },
   pilot: { label: "In pilot", tone: "bg-leaf-soft text-leaf", note: "Running with a limited, named pilot group." },
   development: { label: "In development", tone: "bg-tone-2 text-night", note: "Being built. Not yet generally usable." },
   planned: { label: "Planned", tone: "bg-white text-slate2 ring-1 ring-tone-3", note: "Designed, not yet built." },
@@ -61,7 +60,7 @@ export const PRODUCTS = [
     customer: "Offline and under-digitised businesses with no website.",
     problem: "Many small businesses cannot be found or trusted online, and building a site costs time and money they do not have.",
     osRole: "The acquisition wedge: a free business website that brings the owner into GUMA OS.",
-    stage: "planned",
+    stage: "development",
     preview: null,
   },
   {
@@ -73,7 +72,7 @@ export const PRODUCTS = [
     customer: "Social sellers and small merchants who take orders in Messenger, Viber and Facebook.",
     problem: "Orders arrive as chat messages and are tracked by hand, so sellers lose orders and cannot see repeat customers.",
     osRole: "The selling front door: turns conversations into orders, payment requests and delivery requests.",
-    stage: "development",
+    stage: "live",
     preview: "https://kart.guma.one",
   },
   {
@@ -85,7 +84,7 @@ export const PRODUCTS = [
     customer: "Merchants paid by GCash, Maya, QR Ph, bank transfer and cash on delivery.",
     problem: "Payments are checked screenshot by screenshot, down payments are tracked by hand and cash on delivery is hard to reconcile.",
     osRole: "The money record of the ecosystem: every payment in one place. Money moves only through licensed payment partners; GUMA does not hold customer funds.",
-    stage: "planned",
+    stage: "development",
     preview: null,
   },
   {
@@ -97,7 +96,7 @@ export const PRODUCTS = [
     customer: "Businesses and organisations that need printing, and the print suppliers who serve them.",
     problem: "Buying print means calling shops, comparing quotes by hand and chasing production status.",
     osRole: "Production on demand: packaging, labels and marketing materials for merchants in the ecosystem.",
-    stage: "development",
+    stage: "live",
     preview: "https://printair.guma.one",
   },
   {
@@ -109,7 +108,7 @@ export const PRODUCTS = [
     customer: "Merchants, riders and buyers outside the big-city delivery networks.",
     problem: "Provincial deliveries are arranged by text with no tracking, quote or proof of delivery.",
     osRole: "Fulfillment: takes an order from any GUMA app to the buyer's door.",
-    stage: "beta",
+    stage: "development",
     preview: null,
   },
   {
@@ -133,7 +132,7 @@ export const PRODUCTS = [
     customer: "Owners who need marketing and follow-up done but cannot hire for it.",
     problem: "Posting, replying and following up take hours an owner does not have.",
     osRole: "Both a product owners use and the shared intelligence the other apps are designed to call on.",
-    stage: "planned",
+    stage: "development",
     preview: null,
   },
   {
@@ -155,15 +154,14 @@ export const productByKey = Object.fromEntries(PRODUCTS.map((p) => [p.key, p]));
 /* What exists today versus what the seed round is for. Used on /investors and the homepage. */
 export const STATUS_TODAY = {
   built: [
-    "Kuya Eddie is live and publicly usable. Payments through a licensed gateway and business registration are being completed.",
-    "BayanGo in beta: the product works and its public site is being reconnected.",
-    "Public preview sites for Guma Kart and PrintAir; GumaPulse in development.",
+    "Guma Kart, PrintAir and Kuya Eddie are live and publicly usable. Payments through a licensed gateway and business registration are being completed.",
+    "GumaWeb, GumaPay, BayanGo, Guma AI Studio and GumaPulse in development.",
     "A founder team with twelve years of print and online-selling operations in Pampanga.",
   ],
   notYet: [
     "One shared GUMA account across the apps.",
     "A shared wallet or payment system. Any payment or remittance feature will run through licensed partners.",
-    "The GumaWeb free-website programme, Guma AI Studio as a product, and GumaPay.",
+    "Public launch of the five products still in development.",
     "Verified revenue, merchant counts or pilot results to publish.",
   ],
 };

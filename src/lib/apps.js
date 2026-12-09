@@ -238,13 +238,13 @@ export const APPS = [
   },
   {
     key: "aistudio",
-    pitch: "Put AI productivity within reach of small businesses.",
+    pitch: "Ads that used to need a videographer, from one prompt.",
     forWhom: "makina",
     name: "GUMA AI Studio",
     category: "intelligence",
-    categoryLabel: "Creative & agent studio",
-    tagline: "Useful AI workflows without an AI department.",
-    description: "Make marketing posts, customer chat assistants and repeat workflows yourself. A person reviews anything important before it goes out.",
+    categoryLabel: "AI marketing studio",
+    tagline: "Video ads and posts from one prompt.",
+    description: "Type one line about what you want to sell. Guma AI Studio is built to turn it into a short video ad and a week of posts, made from your own products, prices and photos. You approve everything before it goes out.",
 
     status: "building",
     url: null,
@@ -382,7 +382,7 @@ export const MARQUEE_LOGOS = {
 export const CORE_APPS = [
   { key: "gumakart", name: "Guma Kart", role: "Social commerce", icon: "/logos/icon-gumakart.webp", roles: ["sell"] },
   { key: "gumaweb", name: "GumaWeb", role: "Digital business presence", icon: "/logos/icon-gumaweb.webp", roles: ["sell"] },
-  { key: "aistudio", name: "Guma AI Studio", role: "AI content and automation", icon: "/logos/icon-aistudio.webp", roles: ["sell", "behind"] },
+  { key: "aistudio", name: "Guma AI Studio", role: "AI video ads and posts", icon: "/logos/icon-aistudio.webp", roles: ["sell", "behind"] },
   { key: "kuyaeddie", name: "Kuya Eddie", role: "Errands and services at home", icon: "/logos/icon-kuyaeddie.webp", roles: ["family"] },
   { key: "printair", name: "PrintAir", role: "On-demand printing", icon: "/logos/icon-printair.webp", roles: ["sell"] },
   { key: "gumapay", name: "GumaPay", role: "Payments and verification", icon: "/logos/icon-gumapay.webp", roles: ["sell", "behind"] },

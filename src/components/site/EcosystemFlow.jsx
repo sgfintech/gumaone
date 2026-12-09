@@ -66,7 +66,7 @@ export default function EcosystemFlow({ showStage = true }) {
         <div className="mt-4 rounded-2xl bg-tone-2 px-4 py-4 grid sm:grid-cols-2 gap-4">
           <div className="flex flex-col gap-2">
             <ProductChip k="aistudio" showStage={showStage} />
-            <p className="t-small text-slate2">Writes posts, answers customers and drafts reorders. A person approves anything important.</p>
+            <p className="t-small text-slate2">Turns one prompt into video ads and posts from the merchant's own products. A person approves before anything goes out.</p>
           </div>
           <div className="flex flex-col gap-2">
             <ProductChip k="gumapulse" showStage={showStage} />

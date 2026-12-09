@@ -20,7 +20,7 @@ Draft · December 2026 · Confidential once placeholders are filled
 | --- | --- | --- |
 | Guma Kart | Social commerce | Live, payments pending |
 | GumaWeb | Digital presence and acquisition | In development |
-| Guma AI Studio | AI content and automation | In development |
+| Guma AI Studio | AI video ads and posts from one prompt | In development |
 | Kuya Eddie | Household demand: errands and purchases | Live, payments pending |
 | PrintAir | On-demand printing | Live, payments pending |
 | GumaPay | Payments and verification (licensed partners) | In development |

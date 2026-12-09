@@ -18,7 +18,7 @@ const CONNECTIONS = [
   ["Guma Kart → GumaPay", "Each order's payment is checked, matched and recorded once, whichever way the buyer paid."],
   ["Guma Kart → BayanGo", "A paid order books a local delivery with tracking for the buyer."],
   ["Any product → PrintAir", "Packaging, labels and flyers ordered from the merchant's own dashboard."],
-  ["Guma AI Studio → all products", "Posts, customer replies and reorder suggestions, using the merchant's own data."],
+  ["Guma AI Studio → all products", "Video ads and posts made from the merchant's own products and prices, plus replies and reorder suggestions."],
   ["Kuya Eddie → local merchants", "Household errands and purchases routed to merchants in the ecosystem."],
   ["All products → GumaPulse", "Sales, stock, payments and deliveries in one view for the owner."],
 ];

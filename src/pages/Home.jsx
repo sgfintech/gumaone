@@ -56,7 +56,7 @@ const TOOLS = [
   ["Printing", "Phone calls to print shops", "printair", "Order labels, packaging and prints online and follow the job."],
   ["Delivery", "A rider found by text", "bayango", "Book a local rider and track the drop to the door."],
   ["Customers from nearby households", "Word of mouth and neighbourhood group chats", "kuyaeddie", "Households send errands and purchases to local merchants."],
-  ["Marketing and replies", "Done late at night, if at all", "aistudio", "Drafts posts and replies; the owner approves before anything goes out."],
+  ["Marketing and ads", "A few photos posted when there is time", "aistudio", "One prompt becomes a video ad and a week of posts."],
   ["Knowing how the business is doing", "Guesswork at the end of the month", "gumapulse", "Sales, stock and payments in one view, with what needs attention."],
 ];
 

@@ -56,7 +56,7 @@ GUMA OS coordinates a set of focused products. Its role, SMB Ecosystem Orchestra
 | --- | --- | --- |
 | Guma Kart | Sell: social commerce and storefronts | Live, payments pending |
 | GumaWeb | Get found: free business website, the acquisition wedge | In development |
-| Guma AI Studio | Work smarter: AI content and automation; also the shared AI layer | In development |
+| Guma AI Studio | Market with AI: video ads and posts from one prompt; also the shared AI layer | In development |
 | Kuya Eddie | Bring in demand: Pasuyo and Pabili errands and purchases for households | Live, payments pending |
 | PrintAir | Produce: on-demand printing commerce | Live, payments pending |
 | GumaPay | Get paid: payments, verification and payouts through licensed payment partners | In development |

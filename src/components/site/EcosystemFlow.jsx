@@ -17,15 +17,16 @@ const STEPS = [
   { step: "Restock", keys: ["printair"], note: "Printed cups, labels and packaging in bulk." },
 ];
 
+/* A tool: icon and name on one line, its stage on the line below, so a long stage ("Live · payments pending") never widens the card. */
 function ProductChip({ k, showStage }) {
   const p = productByKey[k];
   return (
-    <div className="flex items-center gap-3">
-      <img src={p.icon} alt="" className="w-10 h-10 rounded-xl shrink-0" loading="lazy" decoding="async" />
-      <div className="min-w-0">
-        <p className="font-semibold text-night leading-tight">{p.name}</p>
-        {showStage && <StageBadge stage={p.stage} className="mt-1 !text-[13px] !px-2 !py-0.5" />}
+    <div className="min-w-0">
+      <div className="flex items-center gap-2.5">
+        <img src={p.icon} alt="" className="w-9 h-9 rounded-xl shrink-0 object-contain" loading="lazy" decoding="async" />
+        <p className="min-w-0 font-semibold text-night leading-tight">{p.name}</p>
       </div>
+      {showStage && <StageBadge stage={p.stage} className="mt-2 !whitespace-normal !text-[12px] !leading-snug !px-2 !py-0.5" />}
     </div>
   );
 }
@@ -40,20 +41,28 @@ export default function EcosystemFlow({ showStage = true }) {
         </div>
         <div className="flex justify-center py-2 text-slate2" aria-hidden="true"><ArrowDown size={18} /></div>
 
-        <ol className="grid gap-3 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr] items-stretch">
+        {/*
+          Phones: one column with down arrows. Tablets and small laptops: numbered cards in two or three
+          columns, no arrows. Wide screens: the five steps in a row with arrows. minmax(0,1fr) lets every
+          card shrink to its share of the row instead of pushing the last one off the edge.
+        */}
+        <ol className="grid gap-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] xl:gap-2 items-stretch">
           {STEPS.map((s, i) => (
             <React.Fragment key={s.step}>
-              <li className="rounded-2xl bg-white p-4 ring-1 ring-tone-3">
-                <p className="font-spartan font-bold text-sunink">{s.step}</p>
+              <li className="flex min-w-0 flex-col rounded-2xl bg-white p-4 ring-1 ring-tone-3">
+                <p className="flex items-center gap-2 font-spartan font-bold text-sunink">
+                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-sunink text-[13px] text-white">{i + 1}</span>
+                  {s.step}
+                </p>
                 <div className="mt-3 space-y-3">
                   {s.keys.map((k) => <ProductChip key={k} k={k} showStage={showStage} />)}
                 </div>
-                <p className="mt-3 t-small text-slate2">{s.note}</p>
+                <p className="mt-auto pt-3 t-small text-slate2">{s.note}</p>
               </li>
               {i < STEPS.length - 1 && (
-                <li aria-hidden="true" className="flex items-center justify-center text-slate2">
-                  <ArrowRight size={18} className="hidden lg:block" />
-                  <ArrowDown size={18} className="lg:hidden" />
+                <li aria-hidden="true" className="flex items-center justify-center text-slate2 md:hidden xl:flex">
+                  <ArrowRight size={18} className="hidden xl:block" />
+                  <ArrowDown size={18} className="xl:hidden" />
                 </li>
               )}
             </React.Fragment>

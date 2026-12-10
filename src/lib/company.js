@@ -27,14 +27,14 @@ export const COMPANY = {
 
 /*
   Founder profile, as approved by the founder for publishing (11 Dec 2026).
-  Fields still marked placeholder (photo, LinkedIn) are not shown until he supplies them.
+  Fields still marked placeholder (LinkedIn) are not shown until he supplies them.
   Source and checklist: docs/FOUNDER_STORY_DRAFT.md in the GumaOne_3.1 workspace.
 */
 export const FOUNDER = {
   name: { value: "Samuel Gamoza Gumata", placeholder: false },
   initials: "SG",
   role: { value: "Founder and CEO", placeholder: false },
-  photo: { value: null, placeholder: true },
+  photo: { value: "/photos/founder-samuel-gumata.webp", placeholder: false }, // temporary portrait, supplied by the founder (11 Dec 2026)
   experience: {
     value: "Twelve years running a print shop and selling on Facebook, and fifteen years of self-taught coding, before building GUMA.",
     placeholder: false,

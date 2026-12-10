@@ -53,7 +53,8 @@ export default function About() {
               <span className="font-spartan font-bold text-[4.5rem] leading-none text-white">{FOUNDER.initials}</span>
             </div>
           ) : (
-            <img src={FOUNDER.photo.value} alt={FOUNDER.name.value} className="aspect-square w-full max-w-[220px] rounded-2xl object-cover" />
+            <img src={FOUNDER.photo.value} alt={`${FOUNDER.name.value}, ${FOUNDER.role.value}`} width={220} height={275} loading="lazy" decoding="async"
+              className="aspect-[4/5] w-full max-w-[220px] rounded-2xl bg-tone object-cover object-[center_30%]" />
           )}
           <div>
             <h3 className="t-lead font-semibold">{field(FOUNDER.name)}</h3>

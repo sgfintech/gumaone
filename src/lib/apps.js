@@ -6,7 +6,7 @@
   `status` and `url`. Photos are Pexels CDN URLs (free licence); each card
   falls back to a brand gradient if the image cannot load.
 
-  status: "live" | "beta" | "building" | "soon"
+  status: "live" | "beta" | "mvp" | "building" | "soon"
 */
 
 /* 4:3 crop at a card-friendly size so thumbnails load fast on mobile data. */
@@ -24,6 +24,7 @@ export const STATUS = {
   live: { label: "Live", tone: "bg-white text-ink" },
   beta: { label: "Beta", tone: "bg-white text-ink" },
   building: { label: "In development", tone: "bg-white/90 text-ink" },
+  mvp: { label: "MVP", tone: "bg-white/90 text-ink" },
   soon: { label: "Coming soon", tone: "bg-ink text-white" },
 };
 
@@ -203,6 +204,21 @@ export const APPS = [
     credit: "Ian Panelo / Pexels",
     gradient: "from-indigo-700 to-slate-950",
     featured: true,
+  },
+  {
+    key: "gumachat",
+    pitch: "Every chat in one place, with an AI agent that follows up.",
+    forWhom: "makina",
+    name: "GumaChat",
+    category: "intelligence",
+    categoryLabel: "AI chat for business",
+    tagline: "One chat for the whole business.",
+    description: "Brings customer, rider and supplier chats and the GUMA OS apps into one inbox. AI agents draft replies, reminders and promo messages from each customer's purchase history in Guma Kart and Veyron POS. The owner approves before anything is sent, and only customers who opted in receive them.",
+    status: "mvp",
+    url: null,
+    image: "/logos/icon-gumachat.svg", // placeholder mark until the final GumaChat logo is ready
+    alt: "GumaChat icon",
+    gradient: "from-teal-500 to-sky-900",
   },
   {
     key: "gumadial",

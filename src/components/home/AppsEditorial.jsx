@@ -16,7 +16,7 @@ const CHOICES = [
   { key: "behind", label: "Behind it all" },
 ];
 
-const STATUS_TONE = { live: "text-leaf", beta: "text-leaf", building: "text-night-3", soon: "text-slate2" };
+const STATUS_TONE = { live: "text-leaf", beta: "text-leaf", mvp: "text-night-3", building: "text-night-3", soon: "text-slate2" };
 const byKey = Object.fromEntries(APPS.map((a) => [a.key, a]));
 
 function CoreRow({ core, index, on }) {

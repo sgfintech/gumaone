@@ -5,7 +5,7 @@ import { StageBadge } from "./Kit";
 
 /*
   How a merchant moves through GUMA OS: get found, sell, produce, deliver, sell again.
-  Guma AI Studio and GumaPulse run under every step; Kuya Eddie brings household demand in.
+  GumaAds and GumaPulse run under every step; Kuya Eddie brings household demand in.
   Every connection between products is PLANNED: drawn dashed, and labelled so.
 */
 const STEPS = [

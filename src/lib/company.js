@@ -125,8 +125,8 @@ export const PRODUCTS = [
   },
   {
     key: "aistudio",
-    name: "Guma AI Studio",
-    icon: "/logos/icon-aistudio.webp",
+    name: "GumaAds",
+    icon: "/logos/icon-gumaads.svg",
     function: "Market with AI",
     purpose: "AI video ads and posts, made from one prompt.",
     customer: "Owners who need ads and posts every week but cannot hire a marketer or a videographer.",
@@ -155,7 +155,7 @@ export const productByKey = Object.fromEntries(PRODUCTS.map((p) => [p.key, p]));
 export const STATUS_TODAY = {
   built: [
     "Guma Kart, PrintAir and Kuya Eddie are live and publicly usable. Payments through a licensed gateway and business registration are being completed.",
-    "GumaWeb, GumaPay, BayanGo, Guma AI Studio and GumaPulse in development.",
+    "GumaWeb, GumaPay, BayanGo, GumaAds and GumaPulse in development.",
     "A founder team with twelve years of print and online-selling operations in Pampanga.",
   ],
   notYet: [

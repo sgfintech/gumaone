@@ -240,11 +240,11 @@ export const APPS = [
     key: "aistudio",
     pitch: "Ads that used to need a videographer, from one prompt.",
     forWhom: "makina",
-    name: "GUMA AI Studio",
+    name: "GumaAds",
     category: "intelligence",
     categoryLabel: "AI marketing studio",
     tagline: "Video ads and posts from one prompt.",
-    description: "Type one line about what you want to sell. Guma AI Studio is built to turn it into a short video ad and a week of posts, made from your own products, prices and photos. You approve everything before it goes out.",
+    description: "Type one line about what you want to sell. GumaAds is built to turn it into a short video ad and a week of posts, made from your own products, prices and photos. You approve everything before it goes out.",
 
     status: "building",
     url: null,
@@ -369,7 +369,7 @@ export const MARQUEE_LOGOS = {
   abios: "/logos/marquee-abios.webp",
   gumadial: "/logos/marquee-gumadial.webp",
   gumaweb: "/logos/marquee-gumaweb.webp",
-  aistudio: "/logos/marquee-aistudio.webp",
+  aistudio: "/logos/marquee-gumaads.svg",
   rektafuel: "/logos/marquee-rektafuel.webp",
   solarekta: "/logos/marquee-solarekta.webp",
 };
@@ -382,7 +382,7 @@ export const MARQUEE_LOGOS = {
 export const CORE_APPS = [
   { key: "gumakart", name: "Guma Kart", role: "Social commerce", icon: "/logos/icon-gumakart.webp", roles: ["sell"] },
   { key: "gumaweb", name: "GumaWeb", role: "Digital business presence", icon: "/logos/icon-gumaweb.webp", roles: ["sell"] },
-  { key: "aistudio", name: "Guma AI Studio", role: "AI video ads and posts", icon: "/logos/icon-aistudio.webp", roles: ["sell", "behind"] },
+  { key: "aistudio", name: "GumaAds", role: "AI video ads and posts", icon: "/logos/icon-gumaads.svg", roles: ["sell", "behind"] },
   { key: "kuyaeddie", name: "Kuya Eddie", role: "Errands and services at home", icon: "/logos/icon-kuyaeddie.webp", roles: ["family"] },
   { key: "printair", name: "PrintAir", role: "On-demand printing", icon: "/logos/icon-printair.webp", roles: ["sell"] },
   { key: "gumapay", name: "GumaPay", role: "Payments and verification", icon: "/logos/icon-gumapay.webp", roles: ["sell", "behind"] },

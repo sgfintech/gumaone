@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GumaAds typography directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Martian+Mono:wght@500&family=Syne:wght@600;800&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Azeret+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #F4F5F9; color: #0F1B3D; }
+  main { max-width: 1040px; margin: 0 auto; padding: 36px 28px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.lead { margin: 0 0 28px; color: #5B6478; }
+  section { margin-bottom: 34px; }
+  h2 { font-size: 15px; margin: 0 0 2px; }
+  .why { margin: 0 0 12px; color: #5B6478; font-size: 14px; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+  .card { border-radius: 16px; padding: 30px 26px; display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 150px; }
+  .light { background: #fff; color: #0F1B3D; }
+  .dark { background: #0B1020; color: #fff; }
+  .mark { flex: none; }
+  .word { line-height: 1; white-space: nowrap; }
+  .ads { background: linear-gradient(90deg, #7A3CFF 0%, #FF3D8B 55%, #FF8A3D 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tag { display: block; margin-top: 10px; opacity: .62; text-transform: uppercase; }
+
+  /* A: Broadcast (Unbounded + Martian Mono) */
+  .a .word { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -1.5px; }
+  .a .guma { font-weight: 500; }
+  .a .tag { font-family: "Martian Mono", monospace; font-size: 11px; letter-spacing: 3px; }
+
+  /* B: Gallery (Syne) */
+  .b .word { font-family: "Syne", sans-serif; font-weight: 800; font-size: 56px; letter-spacing: -2px; }
+  .b .tag { font-family: "Syne", sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 5px; }
+
+  /* C: Street sale (Bricolage Grotesque condensed + Azeret Mono) */
+  .c .word { font-family: "Bricolage Grotesque", sans-serif; font-variation-settings: "opsz" 96, "wdth" 75; font-weight: 800; font-size: 64px; letter-spacing: -2px; }
+  .c .ads { font-style: italic; padding-right: 4px; }
+  .c .tag { font-family: "Azeret Mono", monospace; font-size: 11px; letter-spacing: 3.5px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>GumaAds typography directions</h1>
+  <p class="lead">Same mark, three uncommon typefaces. None of them is used anywhere else on the Guma site.</p>
+
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="g" x1="18" y1="110" x2="100" y2="20" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#2F6BFF"/><stop offset="0.55" stop-color="#6A3CFF"/><stop offset="1" stop-color="#B23CFF"/>
+      </linearGradient>
+      <linearGradient id="hot" x1="44" y1="80" x2="132" y2="28" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#FF3D8B"/><stop offset="1" stop-color="#FF8A3D"/>
+      </linearGradient>
+      <symbol id="mark" viewBox="0 0 144 128">
+        <path d="M88.64 40.29 A40 40 0 1 0 98 66 L84 66" fill="none" stroke="url(#g)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M47 54.5 Q45 53 45 55.5 V76.5 Q45 79 47 77.5 L66 67.6 Q68 66 66 64.4 Z" fill="url(#hot)" stroke="url(#hot)" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M107.74 32.45 A60 60 0 0 1 117.67 59.73" fill="none" stroke="url(#hot)" stroke-width="7" stroke-linecap="round"/>
+        <path d="M122.09 29 A74 74 0 0 1 130.88 53.15" fill="none" stroke="url(#hot)" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <section class="a">
+    <h2>A. Broadcast: Unbounded + Martian Mono</h2>
+    <p class="why">Wide, rounded and confident, like a billboard. A light "Guma" against a heavy "Ads" puts the weight on what the product does.</p>
+    <div class="pair">
+      <div class="card light"><svg class="mark" width="92" viewBox="0 0 144 128"><use href="#mark"/></svg><div><span class="word"><span class="guma">Guma</span><span class="ads">Ads</span></span><span class="tag">Create · Advertise · Sell</span></div></div>
+      <div class="card dark"><svg class="mark" width="92" viewBox="0 0 144 128"><use href="#mark"/></svg><div><span class="word"><span class="guma">Guma</span><span class="ads">Ads</span></span><span class="tag">Create · Advertise · Sell</span></div></div>
+    </div>
+  </section>
+
+  <section class="b">
+    <h2>B. Gallery: Syne</h2>
+    <p class="why">Quirky, art-school letterforms with an unusual "a" and "s". Feels creative and premium, like a design studio.</p>
+    <div class="pair">
+      <div class="card light"><svg class="mark" width="92" viewBox="0 0 144 128"><use href="#mark"/></svg><div><span class="word">Guma<span class="ads">Ads</span></span><span class="tag">Create · Advertise · Sell</span></div></div>
+      <div class="card dark"><svg class="mark" width="92" viewBox="0 0 144 128"><use href="#mark"/></svg><div><span class="word">Guma<span class="ads">Ads</span></span><span class="tag">Create · Advertise · Sell</span></div></div>
+    </div>
+  </section>
+
+  <section class="c">
+    <h2>C. Street sale: Bricolage Grotesque (condensed) + Azeret Mono</h2>
+    <p class="why">Tall, punchy and slightly hand-cut, like a sale poster. An italic "Ads" adds motion. Most at home in social and video ads.</p>
+    <div class="pair">
+      <div class="card light"><svg class="mark" width="92" viewBox="0 0 144 128"><use href="#mark"/></svg><div><span class="word">Guma<span class="ads">Ads</span></span><span class="tag">Create · Advertise · Sell</span></div></div>
+      <div class="card dark"><svg class="mark" width="92" viewBox="0 0 144 128"><use href="#mark"/></svg><div><span class="word">Guma<span class="ads">Ads</span></span><span class="tag">Create · Advertise · Sell</span></div></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

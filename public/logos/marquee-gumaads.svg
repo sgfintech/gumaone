@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 38 612 116" role="img" aria-label="GumaAds logo">
+  <defs>
+    <linearGradient id="gl-g" x1="18" y1="110" x2="100" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2F6BFF"/>
+      <stop offset="0.55" stop-color="#6A3CFF"/>
+      <stop offset="1" stop-color="#B23CFF"/>
+    </linearGradient>
+    <linearGradient id="gl-hot" x1="44" y1="80" x2="132" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF3D8B"/>
+      <stop offset="1" stop-color="#FF8A3D"/>
+    </linearGradient>
+    <linearGradient id="gl-text" x1="430" y1="0" x2="616" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7A3CFF"/>
+      <stop offset="0.55" stop-color="#FF3D8B"/>
+      <stop offset="1" stop-color="#FF8A3D"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(16 34) scale(0.882)">
+    <path d="M88.64 40.29 A40 40 0 1 0 98 66 L84 66" fill="none" stroke="url(#gl-g)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M47 54.5 Q45 53 45 55.5 V76.5 Q45 79 47 77.5 L66 67.6 Q68 66 66 64.4 Z" fill="url(#gl-hot)" stroke="url(#gl-hot)" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M107.74 32.45 A60 60 0 0 1 117.67 59.73" fill="none" stroke="url(#gl-hot)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M122.09 29 A74 74 0 0 1 130.88 53.15" fill="none" stroke="url(#gl-hot)" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+  </g>
+  <text x="162" y="108" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-weight="900" font-size="88" letter-spacing="-2.75"><tspan fill="#0F1B3D">Guma</tspan><tspan fill="url(#gl-text)" font-style="italic">Ads</tspan></text>
+  <text x="164" y="144" font-family="Consolas, Menlo, 'Courier New', monospace" font-size="15" letter-spacing="4.8" fill="#0F1B3D" fill-opacity="0.62">CREATE · ADVERTISE · SELL</text>
+</svg>

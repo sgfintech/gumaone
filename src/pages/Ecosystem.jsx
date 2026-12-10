@@ -8,8 +8,8 @@ import { productByKey } from "@/lib/company";
 
 const LAYERS = [
   ["One business identity", "The business signs up once. Its name, location, products and customers are shared by every GUMA product it uses."],
-  ["Shared intelligence", "Guma AI Studio writes and replies for every product; GumaPulse turns their data into what the owner should do next. A person approves anything important."],
-  ["The products", "Eight focused products, each useful alone: GumaWeb, Guma Kart, GumaPay, PrintAir, BayanGo, Kuya Eddie, Guma AI Studio and GumaPulse."],
+  ["Shared intelligence", "GumaAds writes and replies for every product; GumaPulse turns their data into what the owner should do next. A person approves anything important."],
+  ["The products", "Eight focused products, each useful alone: GumaWeb, Guma Kart, GumaPay, PrintAir, BayanGo, Kuya Eddie, GumaAds and GumaPulse."],
   ["Shared transactions", "Orders, payments through licensed partners, print jobs and deliveries move between products without retyping."],
 ];
 
@@ -18,7 +18,7 @@ const CONNECTIONS = [
   ["Guma Kart → GumaPay", "Each order's payment is checked, matched and recorded once, whichever way the buyer paid."],
   ["Guma Kart → BayanGo", "A paid order books a local delivery with tracking for the buyer."],
   ["Any product → PrintAir", "Packaging, labels and flyers ordered from the merchant's own dashboard."],
-  ["Guma AI Studio → all products", "Video ads and posts made from the merchant's own products and prices, plus replies and reorder suggestions."],
+  ["GumaAds → all products", "Video ads and posts made from the merchant's own products and prices, plus replies and reorder suggestions."],
   ["Kuya Eddie → local merchants", "Household errands and purchases routed to merchants in the ecosystem."],
   ["All products → GumaPulse", "Sales, stock, payments and deliveries in one view for the owner."],
 ];

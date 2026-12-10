@@ -53,7 +53,7 @@ const EDGES = [
 
 const REVENUE = [
   ["Free entry", "Business website, basic store, quotes.", "Acquisition. Brings merchants in at no cost.", "Planned"],
-  ["Software subscriptions", "Premium store and website tools, AI Studio and GumaPulse plans.", "Recurring revenue that grows with each product adopted.", "Proposed"],
+  ["Software subscriptions", "Premium store and website tools, GumaAds and GumaPulse plans.", "Recurring revenue that grows with each product adopted.", "Proposed"],
   ["Transaction fees", "A small share of orders, print jobs, deliveries and payments processed through GumaPay's licensed partners.", "Revenue that grows with merchant sales volume.", "Proposed"],
   ["Usage-based AI", "Credits for AI video ads, posts and automation above a plan's allowance.", "High-margin usage revenue.", "Proposed"],
   ["Services and partners", "Setup and onboarding; payment and remittance revenue only through licensed partners.", "Higher-touch and partner revenue.", "Proposed"],

@@ -19,7 +19,7 @@ const CORE = [
   { key: "printair", label: "PrintAir", icon: "/logos/icon-printair.webp" },
   { key: "bayango", label: "BayanGo", icon: "/logos/icon-bayango.webp" },
   { key: "kuyaeddie", label: "Kuya Eddie", icon: "/logos/icon-kuyaeddie.webp" },
-  { key: "aistudio", label: "Guma AI Studio", icon: "/logos/icon-aistudio.webp" },
+  { key: "aistudio", label: "GumaAds", icon: "/logos/icon-gumaads.svg" },
   { key: "gumapulse", label: "GumaPulse", icon: "/logos/icon-gumapulse.svg" },
   { key: "gumaweb", label: "GumaWeb", icon: "/logos/icon-gumaweb.webp" },
 ];

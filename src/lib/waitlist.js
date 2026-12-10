@@ -56,7 +56,7 @@ export const WAITLIST = {
   aistudio: {
     key: "aistudio",
     title: "One prompt. A video ad.",
-    sub: "Type what you want to sell. Guma AI Studio is built to turn that one line into a short video ad and a week of posts, made from your own products, prices and photos.",
+    sub: "Type what you want to sell. GumaAds is built to turn that one line into a short video ad and a week of posts, made from your own products, prices and photos.",
     before: [
       "A video ad means paying a videographer and an editor.",
       "Posts go out when there is time, which is rarely.",
@@ -73,8 +73,8 @@ export const WAITLIST = {
       ["Your language, your approval", "English, Filipino or Taglish. Every ad and post waits for your OK before it goes anywhere."],
     ],
     connects: ["gumakart", "gumaweb", "printair"],
-    cost: "Guma AI Studio will be priced by use, so a small shop pays for a small amount. Prices will be published before launch.",
-    investor: "Short video sells on Facebook and TikTok, and it is the format small businesses can least afford to make. Guma AI Studio turns one prompt into a video ad, and it is the shared AI every GUMA app is designed to call on.",
+    cost: "GumaAds will be priced by use, so a small shop pays for a small amount. Prices will be published before launch.",
+    investor: "Short video sells on Facebook and TikTok, and it is the format small businesses can least afford to make. GumaAds turns one prompt into a video ad, and it is the shared AI every GUMA app is designed to call on.",
   },
   gumapulse: {
     key: "gumapulse",

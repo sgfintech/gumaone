@@ -31,10 +31,10 @@ export const COMPANY = {
   Source and checklist: docs/FOUNDER_STORY_DRAFT.md in the GumaOne_3.1 workspace.
 */
 export const FOUNDER = {
-  name: { value: "Samuel Gamoza Gumata", placeholder: false },
+  name: { value: "Sam G. Gumata", placeholder: false },
   initials: "SG",
   role: { value: "Founder and CEO", placeholder: false },
-  photo: { value: "/photos/founder-samuel-gumata-colour.jpg", placeholder: false }, // colour portrait from LinkedIn, upscaled 3x (11 Dec 2026); replace with a larger original when available
+  photo: { value: "/photos/founder-sam-gumata.webp", placeholder: false }, // enhanced colour portrait, 1254x1254, supplied by the founder (11 Dec 2026)
   experience: {
     value: "Thirteen years in the making: a failed first company in 2013, coding self-taught since, and twelve years running a print shop that sold through Facebook, before building GUMA.",
     placeholder: false,
@@ -42,12 +42,12 @@ export const FOUNDER = {
   credentials: { value: "BS Biology, Mountain View College, Valencia City, Bukidnon, 1998. Webpreneur and technopreneur; self-taught software developer since 2013.", placeholder: false },
   linkedin: { value: "https://www.linkedin.com/in/sggwebgroup/", placeholder: false },
   /* One line for the investor page and the deck. */
-  oneLiner: "A Biology graduate of Mountain View College (1998) who meant to become a doctor, Samuel Gamoza Gumata founded a network marketing company in 2013, lost nearly a million pesos on a system that was never delivered, taught himself to code, and spent thirteen years turning one question from the palengke into GUMA, named from his family name.",
+  oneLiner: "A Biology graduate of Mountain View College (1998) who meant to become a doctor, Sam G. Gumata founded a network marketing company in 2013, lost nearly a million pesos on a system that was never delivered, taught himself to code, and spent thirteen years turning one question from the palengke into GUMA, named from his family name.",
   /* The short version, for the homepage founder band. */
-  short: "Samuel Gamoza Gumata studied Biology to become a doctor for poor Filipinos, but the money for medical school never came. In 2013 a failed first company taught him to build his own systems, and one question from the palengke, why onions cost so much when farmers earn so little, set his direction. GUMA, named from his family name, is thirteen years in the making.",
+  short: "Sam G. Gumata studied Biology to become a doctor for poor Filipinos, but the money for medical school never came. In 2013 a failed first company taught him to build his own systems, and one question from the palengke, why onions cost so much when farmers earn so little, set his direction. GUMA, named from his family name, is thirteen years in the making.",
   /* The full story, for the About page. */
   story: [
-    "Samuel Gamoza Gumata wanted to be a doctor. He took up Biology at Mountain View College in Bukidnon, graduating in 1998, because he wanted to help poor Filipinos, the families who wait longest and pay most for care. The money for medical school never came, and the dream had to change shape.",
+    "Sam G. Gumata wanted to be a doctor. He took up Biology at Mountain View College in Bukidnon, graduating in 1998, because he wanted to help poor Filipinos, the families who wait longest and pay most for care. The money for medical school never came, and the dream had to change shape.",
     "In 2013 he founded PSure, Inc., a network marketing company. He paid IT professionals close to a million pesos to build its system. It was never delivered, and the company never took off. That loss changed how he works: he taught himself to code, built his own website and systems, and made sure he would never again depend on someone else to ship.",
     "The question behind GUMA came from the palengke. Every time he bought daily needs, it nagged at him: “Bakit ang mahal ng sibuyas at bawang sa palengke, samantalang hindi naman kumikita nang maayos ang mga magsasaka?” Why are onions and garlic so expensive at the market, when the farmers who grow them barely earn? His answer was a direct-to-consumer model: help farmers earn more, and let customers pay less.",
     "He tested that model on his own business, D2C Printing, which found its customers through a Facebook page. That is where he met the problem GUMA solves. Orders get lost in the chat scroll. Payments are screenshots checked one by one. Regular customers drift away. And if the page is suspended, the business goes with it overnight. Small businesses are not designed to grow by default. They are designed to survive the day.",

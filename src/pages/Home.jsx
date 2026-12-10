@@ -85,8 +85,8 @@ function Problem() {
       id="problem"
       tone="tone"
       eyebrow="The problem"
-      title="Meet Ana's milk tea order."
-      lead="Today it lives in four chats, a notebook and the owner's memory. Follow it through GUMA OS instead."
+      title="Meet Liza's milk tea shop."
+      lead="Today it runs on four chats, a notebook and Liza's memory. Follow her day, and the cycle around it, through GUMA OS instead."
     >
       <OrderStory />
       <details className="mt-10 group/all">

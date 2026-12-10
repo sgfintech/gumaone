@@ -1,18 +1,21 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, BellRing, Pause, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BellRing, Pause, Play, RotateCcw } from "lucide-react";
 import { PRODUCTS } from "@/lib/company";
 
 /*
-  "One order's day": an autoplaying story that follows one ordinary order through GUMA OS.
+  "Liza's day": an autoplaying story that follows a small shop owner's day and business cycle
+  through GUMA OS: check the business, promote, sell, get paid, deliver right away, restock
+  supplies when they run low, learn what worked, and go again. Products are made and packed
+  before they sell; PrintAir supplies printed cups, labels and boxes in bulk, never per order.
   It plays by itself while on screen (see useAutoplay); the rail and dots let visitors jump.
 
   Desktop: a stage whose whole field changes colour with each step. The phone starts
-  in chat chaos (bubbles wobble, notifications pop, the unread count climbs), then one order
-  card fills in as each app stamps its row. A route draws itself for the rider. A playful
+  in chat chaos (bubbles wobble, notifications pop, the unread count climbs), then the shop's
+  "today" card stamps a row as each app does its job. A route draws itself for the rider. A playful
   "owner's headache" meter drains as the work is handled, and a rail on the right fills with
-  the story. The story ends on the business model: one order, five apps, five revenue lines.
+  the cycle. The story ends on the business model: one shop, six apps, six revenue lines.
   Phones: the same steps as coloured cards. Reduced motion: fades only, no travel or loops.
   It is an illustration of how GUMA OS is designed to work, and says so under the stage.
 */
@@ -20,26 +23,36 @@ const EASE = [0.23, 1, 0.32, 1];
 const POP = { type: "spring", stiffness: 420, damping: 22 };
 
 const STEPS = [
-  { key: "chaos", label: "One order", bg: "#FCE4DF", title: "This is one order.", body: "It comes in by chat, gets paid by screenshot, printed after a phone call and delivered after a text. The owner keeps the rest in their head.", headache: 100 },
-  { key: "gumakart", label: "Ordered", bg: "#DDF0EC", app: "Guma Kart", icon: "/logos/icon-gumakart.png", title: "Caught the moment she says yes.", body: "Guma Kart turns the chat into an order: what, how many, for whom and where.", row: ["Order", "2 milk tea, large"], headache: 80 },
-  { key: "gumapay", label: "Paid", bg: "#E1ECFB", app: "GumaPay", icon: "/logos/icon-gumapay.svg", title: "Paid, and matched.", body: "GumaPay links the payment to the order. Nobody scrolls back to find the screenshot.", row: ["Paid", "₱240 by GCash"], headache: 60 },
-  { key: "printair", label: "Printed", bg: "#FBE3EE", app: "PrintAir", icon: "/logos/icon-printair.png", title: "Labels, printed.", body: "PrintAir prints the cup labels with the order details already on them.", row: ["Printed", "2 cup labels"], headache: 42 },
-  { key: "bayango", label: "On the way", bg: "#E6F2D6", app: "BayanGo", icon: "/logos/icon-bayango.png", title: "Rider on the way.", body: "BayanGo books a local rider, and Ana can watch her milk tea come down the road.", row: ["Delivery", "Rider booked · Porac"], headache: 24 },
-  { key: "gumapulse", label: "Insight", bg: "#D9F1EE", app: "GumaPulse", icon: "/logos/icon-gumapulse.svg", title: "Next order, suggested.", body: "GumaPulse notices Ana orders on Fridays and reminds the owner to say hello.", row: ["Insight", "Ana usually reorders Fridays"], headache: 8 },
-  { key: "payoff", label: "Revenue", bg: "#0F2F51", title: "One order. Five apps.", body: "Each app is designed to earn from the same order. One merchant, five revenue lines, and every new app adds another.", headache: 0 },
+  { key: "chaos", label: "Today", bg: "#FCE4DF", title: "This is a normal day.", body: "Orders arrive by chat, payments by screenshot, riders by text. Cups and labels run out without warning. Liza keeps the rest in her head.", headache: 100 },
+  { key: "morning", label: "Morning", bg: "#E4EEF8", app: "GumaPulse", icon: "/logos/icon-gumapulse.svg", title: "Start the day knowing.", body: "Before the shop opens, GumaPulse shows yesterday's sales, today's orders and what is running low.", row: ["Today", "3 orders waiting · cups low"], pill: "Opening", headache: 85 },
+  { key: "gumaads", label: "Promote", bg: "#FFF0D4", app: "GumaAds", icon: "/logos/icon-gumaads.svg", title: "One prompt, a payday ad.", body: "“Buy 2, payday weekend” becomes a short video for Facebook and TikTok, made from the menu already in Guma Kart.", row: ["Ad", "Payday promo posted"], pill: "Promo live", headache: 72 },
+  { key: "gumakart", label: "Ordered", bg: "#DDF0EC", app: "Guma Kart", icon: "/logos/icon-gumakart.png", title: "Ana orders from the ad.", body: "Guma Kart turns her chat into an order: what, how many and where.", row: ["Order", "2 milk tea, large"], pill: "New order", headache: 58 },
+  { key: "gumapay", label: "Paid", bg: "#E1ECFB", app: "GumaPay", icon: "/logos/icon-gumapay.svg", title: "Paid, and matched.", body: "GumaPay links the GCash payment to the order. Nobody scrolls back for the screenshot.", row: ["Paid", "₱240 by GCash"], pill: "Paid", headache: 45 },
+  { key: "bayango", label: "Delivered", bg: "#E6F2D6", app: "BayanGo", icon: "/logos/icon-bayango.png", title: "Out the door right away.", body: "The milk tea is already made and sealed. Once it is paid, BayanGo books a local rider, and Ana can watch it come down the road.", row: ["Delivery", "Rider booked · Porac"], pill: "On the way", headache: 32 },
+  { key: "printair", label: "Restock", bg: "#FBE3EE", app: "PrintAir", icon: "/logos/icon-printair.png", title: "Running low? Reorder.", body: "Printed cups, labels and boxes are bought in bulk, not per order. When they run low, Liza reorders on PrintAir before the weekend rush.", row: ["Supplies", "500 printed cups ordered"], pill: "Restocking", headache: 20 },
+  { key: "learn", label: "Learn", bg: "#D9F1EE", app: "GumaPulse", icon: "/logos/icon-gumapulse.svg", title: "See what worked. Go again.", body: "GumaPulse shows the payday ad brought in 38 orders and that Ana reorders on Fridays. Liza knows when to restock and when to advertise next.", row: ["Insight", "Payday ad, 38 orders"], pill: "Week review", headache: 8 },
+  { key: "payoff", label: "Revenue", bg: "#0F2F51", title: "One shop. Six revenue lines.", body: "Every turn of the cycle earns for GUMA OS, and every new app adds another line.", headache: 0 },
 ];
 const APP_STEPS = STEPS.filter((s) => s.app);
-const REVENUE = { gumakart: "Store plan", gumapay: "Payment fee", printair: "Print job", bayango: "Delivery fee", gumapulse: "Insights plan" };
+const DELIVERY = STEPS.findIndex((s) => s.key === "bayango");
+/* The finale: one tile per app, in the order the money comes in over a cycle. */
+const REVENUE = [
+  ["gumakart", "Store plan"], ["gumapay", "Payment fee"], ["bayango", "Delivery fee"],
+  ["printair", "Supply orders"], ["gumaads", "Ads plan"], ["learn", "Insights plan"],
+].map(([key, label]) => ({ ...STEPS.find((s) => s.key === key), label }));
+/* The phone card shows the latest rows only (fewer while the rider's route is drawn), so it never runs off the screen. */
+const CARD_ROWS = 4;
+const CARD_ROWS_WITH_ROUTE = 3;
 
 const CHATS = [
   { who: "Ana", text: "Ate, 2 milk tea po, large", x: "5%", y: "16%", r: -4 },
   { who: "You", text: "Sige po! ₱240 po lahat", x: "28%", y: "27%", r: 3, me: true },
   { who: "Ana", text: "Paid na po", shot: true, x: "3%", y: "38%", r: -2 },
   { who: "Ana", text: "Pa-deliver sa Porac?", x: "25%", y: "56%", r: 4 },
-  { who: "Print shop", text: "Ilang labels po ulit?", x: "6%", y: "68%", r: -5 },
-  { who: "Rider", text: "Boss, saan po pick-up?", x: "27%", y: "80%", r: 2 },
+  { who: "Rider", text: "Boss, saan po pick-up?", x: "6%", y: "68%", r: -5 },
+  { who: "Supplier", text: "Ubos na po yung printed cups", x: "27%", y: "80%", r: 2 },
 ];
-const PINGS = ["GCash: You received ₱240.00", "Print shop: 2 missed calls", "Rider: Nasaan na po?", "Ana: Hello po?"];
+const PINGS = ["GCash: You received ₱240.00", "Supplier: Out of printed cups", "Rider: Nasaan na po?", "Ana: Hello po?"];
 
 function Bubble({ c }) {
   return (
@@ -80,23 +93,24 @@ function useTicker(active, reduce, every, max) {
   return n;
 }
 
-function Route({ stage, reduce }) {
+/* Shown on the delivery step only: the rider sets off from the shop and arrives at Ana's. */
+function Route({ reduce }) {
   const d = "M18 52 C 70 52, 70 14, 130 18 S 200 50, 262 26";
   return (
     <div className="relative mt-3 overflow-hidden rounded-2xl bg-[#E6EFF5]">
       <svg viewBox="0 0 280 70" className="block w-full" aria-hidden="true">
         <path d={d} fill="none" stroke="#C9DAE6" strokeWidth="8" strokeLinecap="round" />
         <motion.path d={d} fill="none" stroke="#016F65" strokeWidth="4" strokeLinecap="round"
-          initial={{ pathLength: reduce ? 1 : 0 }} animate={{ pathLength: stage >= 5 ? 1 : 0.55 }} transition={{ duration: reduce ? 0 : 1.2, ease: [0.77, 0, 0.175, 1] }} />
+          initial={{ pathLength: reduce ? 1 : 0 }} animate={{ pathLength: 1 }} transition={{ duration: reduce ? 0 : 2.2, delay: reduce ? 0 : 0.5, ease: [0.77, 0, 0.175, 1] }} />
         <rect x="6" y="42" width="22" height="20" rx="4" fill="#0F2F51" />
         <path d="M250 22 l12 -10 l12 10 v14 h-24z" fill="#8DC63F" />
       </svg>
       <motion.span
         className="absolute left-0 top-0"
         style={{ offsetPath: `path("${d}")`, offsetRotate: "0deg" }}
-        initial={{ offsetDistance: reduce ? "55%" : "0%" }}
-        animate={{ offsetDistance: stage >= 5 ? "100%" : "55%" }}
-        transition={{ duration: reduce ? 0 : 1.2, ease: [0.77, 0, 0.175, 1] }}
+        initial={{ offsetDistance: reduce ? "100%" : "0%" }}
+        animate={{ offsetDistance: "100%" }}
+        transition={{ duration: reduce ? 0 : 2.2, delay: reduce ? 0 : 0.5, ease: [0.77, 0, 0.175, 1] }}
       >
         <span className="block -translate-x-1/2 -translate-y-[85%]"><Scooter /></span>
       </motion.span>
@@ -118,14 +132,16 @@ function Scooter() {
   );
 }
 
-/* The phone: chaos first, then the order card filling in. `stage` is the step index. */
+/* The phone: chaos first, then the shop's "today" card stamping a row per job. `stage` is the step index. */
 function Phone({ stage, reduce }) {
   const chaos = stage === 0;
-  const rows = APP_STEPS.filter((_, i) => stage >= i + 1);
+  const done = APP_STEPS.filter((_, i) => stage >= i + 1);
+  const rows = done.slice(-(stage === DELIVERY ? CARD_ROWS_WITH_ROUTE : CARD_ROWS));
+  const pill = done.at(-1)?.pill ?? "Opening";
   const unread = useTicker(chaos, reduce, 600, 9);
   const ping = useTicker(chaos, reduce, 1400, PINGS.length - 1);
   return (
-    <div role="img" aria-label="Illustration: one milk tea order moving from scattered chats into a single GUMA order" className="relative mx-auto aspect-[9/18.5] h-full max-h-[620px] rounded-[48px] bg-night p-3">
+    <div role="img" aria-label="Illustration: a milk tea shop's day moving from scattered chats into one GUMA OS view" className="relative mx-auto aspect-[9/18.5] h-full max-h-[620px] rounded-[48px] bg-night p-3">
       <div className="relative h-full w-full overflow-hidden rounded-[38px] bg-[#EEF4F8]">
         <StatusBar />
         <motion.div className="flex items-center justify-between px-5 pt-3" animate={{ opacity: chaos ? 1 : 0 }} transition={{ duration: 0.3 }}>
@@ -173,24 +189,25 @@ function Phone({ stage, reduce }) {
               transition={{ duration: 0.5, ease: EASE }}
             >
               <div className="flex items-center gap-3">
-                <span className="grid size-10 place-items-center rounded-full bg-sun-2 font-spartan font-bold text-night">A</span>
+                <span className="grid size-10 place-items-center rounded-full bg-sun-2 font-spartan font-bold text-night">L</span>
                 <div className="min-w-0 flex-1 leading-tight">
-                  <p className="truncate font-spartan font-bold text-[16px]">Ana · Porac</p>
-                  <p className="text-[12px] text-slate2">Order #1042</p>
+                  <p className="truncate font-spartan font-bold text-[16px]">Liza's Milk Tea</p>
+                  <motion.span key={pill} initial={reduce ? false : { scale: 1.2, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={POP}
+                    className="mt-1 inline-block origin-left whitespace-nowrap rounded-full bg-leaf-soft px-2 py-0.5 text-[11px] font-bold text-leaf">
+                    {pill}
+                  </motion.span>
                 </div>
-                <motion.span key={stage >= 4 ? "way" : stage >= 2 ? "paid" : "new"} initial={reduce ? false : { scale: 1.3, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={POP}
-                  className={`rounded-full px-2.5 py-1 text-[12px] font-bold ${stage >= 4 ? "bg-leaf-soft text-leaf" : stage >= 2 ? "bg-[#E1ECFB] text-[#0B4FB3]" : "bg-tone text-slate2"}`}>
-                  {stage >= 4 ? "On the way" : stage >= 2 ? "Paid" : "New"}
-                </motion.span>
               </div>
               <ul className="mt-4 space-y-2">
-                <AnimatePresence initial={false}>
+                <AnimatePresence initial={false} mode="popLayout">
                   {rows.map((s) => (
                     <motion.li
                       key={s.key}
+                      layout={!reduce}
                       className="flex items-center gap-3 rounded-2xl bg-tone px-3 py-2.5"
                       initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.12 }}
                       animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, transition: { duration: 0.2 } }}
                       transition={reduce ? { duration: 0.2 } : POP}
                     >
                       <motion.img src={s.icon} alt="" width={30} height={30} className="size-[30px] shrink-0 object-contain"
@@ -203,7 +220,7 @@ function Phone({ stage, reduce }) {
                   ))}
                 </AnimatePresence>
               </ul>
-              {stage >= 4 && <Route stage={stage} reduce={reduce} />}
+              {stage === DELIVERY && <Route reduce={reduce} />}
             </motion.div>
           )}
         </AnimatePresence>
@@ -230,14 +247,14 @@ function Headache({ value }) {
   );
 }
 
-/* The investor finale: coins stack into five labelled revenue lanes. */
+/* The investor finale: coins stack into six labelled revenue lanes. */
 function Finale({ reduce }) {
   return (
-    <div className="mt-8">
-      <div className="grid grid-cols-5 gap-2 sm:gap-3" aria-label="Five revenue lines from one order">
-        {APP_STEPS.map((s, i) => (
+    <div className="mt-6">
+      <div className="grid grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-6 sm:gap-3" aria-label="Six revenue lines from one shop">
+        {REVENUE.map((s, i) => (
           <div key={s.key} className="flex flex-col items-center text-center">
-            <div className="flex h-28 w-full flex-col-reverse items-center gap-1 overflow-hidden rounded-2xl bg-white/10 p-2">
+            <div className="flex h-20 sm:h-24 w-full flex-col-reverse items-center gap-1 overflow-hidden rounded-2xl bg-white/10 p-2">
               {[0, 1, 2].map((k) => (
                 <motion.span key={k} className="block h-4 w-[80%] max-w-12 rounded-full bg-sun-2"
                   initial={reduce ? false : { y: -130, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
@@ -245,12 +262,12 @@ function Finale({ reduce }) {
               ))}
             </div>
             <img src={s.icon} alt="" width={30} height={30} className="mt-3 size-[30px] rounded-full bg-white object-contain p-0.5" />
-            <span className="mt-1.5 text-[13px] font-bold leading-tight text-white">{REVENUE[s.key]}</span>
+            <span className="mt-1.5 text-[13px] font-bold leading-tight text-white">{s.label}</span>
             <span className="text-[12px] text-haze">{s.app}</span>
           </div>
         ))}
       </div>
-      <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+      <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
         <Link to="/investors" className="group inline-flex items-center gap-2 rounded-full bg-sun px-6 py-3.5 font-semibold text-night transition-[transform,background-color] duration-200 hover:bg-white active:scale-[0.97]">
           See the investor case <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
         </Link>
@@ -265,7 +282,7 @@ function Finale({ reduce }) {
 /* The step rail. Every step is a button, so the story can be jumped to any point. */
 function Rail({ stage, onPick, dark }) {
   return (
-    <div className="relative h-[70%] max-h-[460px]">
+    <div className="relative h-[64%] max-h-[430px]">
       <span className={`absolute left-[7px] top-0 h-full w-0.5 rounded ${dark ? "bg-white/20" : "bg-white"}`} />
       <motion.span className="absolute left-[7px] top-0 h-full w-0.5 origin-top rounded bg-sunink" initial={false} animate={{ scaleY: stage / (STEPS.length - 1) }} transition={{ duration: 0.5, ease: EASE }} />
       <ol className="relative flex h-full flex-col justify-between">
@@ -278,12 +295,16 @@ function Rail({ stage, onPick, dark }) {
           </li>
         ))}
       </ol>
+      {/* the story is a cycle: after the revenue step the owner's day starts again */}
+      <button type="button" onClick={() => onPick(1)} className={`absolute -bottom-8 left-0 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full text-[12px] font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sunink ${dark ? "text-haze hover:text-white" : "text-slate2 hover:text-night"}`}>
+        <RotateCcw size={14} aria-hidden="true" />And again
+      </button>
     </div>
   );
 }
 
 /* How long each step stays before the story moves on (ms). The opening chaos and the revenue finale get longer. */
-const HOLD = { chaos: 5200, payoff: 8500 };
+const HOLD = { chaos: 5200, payoff: 9000 };
 const holdFor = (key) => HOLD[key] ?? 4400;
 
 /*
@@ -332,7 +353,7 @@ function PlayPause({ paused, setPaused, reduce, dark }) {
   if (reduce) return null;
   const Icon = paused ? Play : Pause;
   return (
-    <button type="button" onClick={() => setPaused((p) => !p)} aria-label={paused ? "Play the order story" : "Pause the order story"}
+    <button type="button" onClick={() => setPaused((p) => !p)} aria-label={paused ? "Play the shop story" : "Pause the shop story"}
       className={`inline-flex size-9 shrink-0 items-center justify-center rounded-full transition-colors duration-200 ${dark ? "bg-white/15 text-white hover:bg-white/25" : "bg-white text-night hover:bg-night hover:text-white"}`}>
       <Icon size={16} aria-hidden="true" />
     </button>
@@ -358,7 +379,7 @@ export default function OrderStory() {
       {/* Desktop: a stage that plays the order through by itself */}
       <div className="relative mt-12 hidden lg:block">
         <motion.div
-          className="relative grid h-[660px] grid-cols-12 items-center gap-8 overflow-hidden rounded-[36px] px-10 pt-6 pb-16"
+          className="relative grid h-[680px] grid-cols-12 items-center gap-8 overflow-hidden rounded-[36px] px-10 pt-6 pb-20"
           initial={false}
           animate={{ backgroundColor: step.bg }}
           transition={{ duration: 0.5, ease: EASE }}
@@ -404,7 +425,7 @@ export default function OrderStory() {
       <div className="mt-10 lg:hidden">
         <motion.div
           // fixed to the tallest step (the revenue finale) so the page below never jumps as the story plays
-          className={`relative min-h-[720px] sm:min-h-[680px] overflow-hidden rounded-[28px] p-6 pb-24 ${dark ? "text-white" : "text-night"}`}
+          className={`relative min-h-[800px] sm:min-h-[680px] overflow-hidden rounded-[28px] p-6 pb-24 ${dark ? "text-white" : "text-night"}`}
           initial={false}
           animate={{ backgroundColor: step.bg }}
           transition={{ duration: 0.5, ease: EASE }}
@@ -459,7 +480,7 @@ export default function OrderStory() {
       </div>
 
       <p className="mt-6 t-small text-slate2 max-w-[70ch]">
-        An illustration of how GUMA OS is designed to work, with a sample order. {listNames(live)} {live.length === 1 ? "is" : "are"} live today; {listNames(mvp)} {mvp.length === 1 ? "is" : "are"} in the MVP stage, and the connections between the apps are being built.
+        An illustration of how GUMA OS is designed to work, with a sample shop and sample figures. {listNames(live)} {live.length === 1 ? "is" : "are"} live today; {listNames(mvp)} {mvp.length === 1 ? "is" : "are"} in the MVP stage, and the connections between the apps are being built.
       </p>
     </div>
   );

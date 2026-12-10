@@ -34,7 +34,7 @@ export const FOUNDER = {
   name: { value: "Sam G. Gumata", placeholder: false },
   initials: "SG",
   role: { value: "Founder and CEO", placeholder: false },
-  photo: { value: "/photos/founder-samuel-gumata-colour.jpg", placeholder: false }, // colour portrait from LinkedIn, upscaled 3x (11 Dec 2026); replace with a larger original when available
+  photo: { value: "/photos/founder-sam-gumata.webp", placeholder: false }, // enhanced colour portrait, 1254x1254, supplied by the founder (11 Dec 2026)
   experience: {
     value: "Thirteen years in the making: a failed first company in 2013, coding self-taught since, and twelve years running a print shop that sold through Facebook, before building GUMA.",
     placeholder: false,

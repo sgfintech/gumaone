@@ -260,13 +260,13 @@ export default function Investors() {
         <p className="mt-4 t-small text-slate2">Stages: In market (publicly used and earning), Live · payments pending (publicly usable, payments and registration being completed), In pilot (a named pilot group), In development, Planned. No product is marked In market or In pilot until that use is confirmed.</p>
       </Section>
 
-      <Section id="team" tone="tone" eyebrow="Founder and team" title="Founders who ran the business first.">
+      <Section id="team" tone="tone" eyebrow="Founder and team" title="A founder who ran the business first.">
         <div className="mt-12 grid lg:grid-cols-12 gap-6">
           <div className="lg:col-span-7 rounded-[24px] bg-white p-6 sm:p-8">
-            <p>{FOUNDER.experience.value} GUMA comes from problems the team lived: orders lost in Messenger, payments chased by text, and riders who never reach the barangay.</p>
+            <p>{FOUNDER.oneLiner} GUMA comes from problems he lived: orders lost in Messenger, payments chased by text, and riders who never reach the barangay.</p>
             <dl className="mt-6 space-y-3">
-              <div className="grid grid-cols-[8rem_1fr] gap-3"><dt className="text-slate2">Founder</dt><dd><Placeholder>{FOUNDER.name.value}, {FOUNDER.role.value}</Placeholder></dd></div>
-              <div className="grid grid-cols-[8rem_1fr] gap-3"><dt className="text-slate2">Background</dt><dd><Placeholder>{FOUNDER.credentials.value}</Placeholder></dd></div>
+              <div className="grid grid-cols-[8rem_1fr] gap-3"><dt className="text-slate2">Founder</dt><dd className="font-semibold">{FOUNDER.name.placeholder || FOUNDER.role.placeholder ? <Placeholder>{FOUNDER.name.value}, {FOUNDER.role.value}</Placeholder> : `${FOUNDER.name.value}, ${FOUNDER.role.value}`}</dd></div>
+              <div className="grid grid-cols-[8rem_1fr] gap-3"><dt className="text-slate2">Background</dt><dd>{FOUNDER.credentials.placeholder ? <Placeholder>{FOUNDER.credentials.value}</Placeholder> : FOUNDER.credentials.value}</dd></div>
               <div className="grid grid-cols-[8rem_1fr] gap-3"><dt className="text-slate2">Company</dt><dd className="font-semibold">{COMPANY.legalName} · {COMPANY.registration}</dd></div>
             </dl>
           </div>

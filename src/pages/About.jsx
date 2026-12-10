@@ -1,5 +1,4 @@
 import React from "react";
-import { UserRound } from "lucide-react";
 import { Stagger, Item } from "@/components/home/Payong";
 import Photo from "@/components/home/Photo";
 import { PageShell, Section, Placeholder, InvestorCta } from "@/components/site/Kit";
@@ -10,6 +9,9 @@ import { PHOTOS } from "@/lib/photos";
   Company and founder profile. Only facts already published on guma.one are stated.
   Everything else is a visible "To be confirmed" placeholder until the founders supply it.
 */
+/* A confirmed founder field shows as plain text; an unconfirmed one as a visible "To be confirmed" chip. */
+const field = (f) => (f.placeholder ? <Placeholder>{f.value}</Placeholder> : f.value);
+
 const PRINCIPLES = [
   ["Human-led, AI-powered", "AI does the repetitive work. A person stays responsible for anything important to a customer or a merchant."],
   ["Honest about what exists", "We label every product by its real stage and never present a plan as a working feature."],
@@ -45,18 +47,26 @@ export default function About() {
 
       <Section eyebrow="Founder" title="Meet the founder.">
         <div className="mt-10 grid md:grid-cols-[220px_1fr] gap-8 items-start rounded-[24px] ring-1 ring-tone-3 p-6 sm:p-8">
-          <div className="aspect-square w-full max-w-[220px] rounded-2xl bg-mango/15 flex flex-col items-center justify-center text-center p-4">
-            <UserRound size={40} className="text-mango" />
-            <p className="mt-2 t-small font-semibold">Founder photo to be supplied</p>
-          </div>
+          {FOUNDER.photo.placeholder ? (
+            // no photo yet: his initials, not a "to be supplied" box
+            <div aria-hidden="true" className="aspect-square w-full max-w-[220px] rounded-2xl bg-sunink flex items-center justify-center">
+              <span className="font-spartan font-bold text-[4.5rem] leading-none text-white">{FOUNDER.initials}</span>
+            </div>
+          ) : (
+            <img src={FOUNDER.photo.value} alt={`${FOUNDER.name.value}, ${FOUNDER.role.value}`} width={220} height={275} loading="lazy" decoding="async"
+              className="aspect-[4/5] w-full max-w-[220px] rounded-2xl bg-tone object-cover object-[center_30%]" />
+          )}
           <div>
-            <h3 className="t-lead font-semibold"><Placeholder>{FOUNDER.name.value}</Placeholder></h3>
-            <p className="mt-2 text-slate2"><Placeholder>{FOUNDER.role.value}</Placeholder></p>
-            <p className="mt-5">{FOUNDER.experience.value}</p>
+            <h3 className="t-lead font-semibold">{field(FOUNDER.name)}</h3>
+            <p className="mt-2 text-slate2">{field(FOUNDER.role)}</p>
+            <div className="mt-6 space-y-4 max-w-[64ch]">
+              {FOUNDER.story.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
+            </div>
             <dl className="mt-6 space-y-3">
-              <div className="grid sm:grid-cols-[10rem_1fr] gap-1 sm:gap-3"><dt className="text-slate2">Background</dt><dd><Placeholder>{FOUNDER.credentials.value}</Placeholder></dd></div>
-              <div className="grid sm:grid-cols-[10rem_1fr] gap-1 sm:gap-3"><dt className="text-slate2">Operating history</dt><dd><Placeholder>Year the print shop started, what it sold, team size</Placeholder></dd></div>
-              <div className="grid sm:grid-cols-[10rem_1fr] gap-1 sm:gap-3"><dt className="text-slate2">Profile</dt><dd><Placeholder>LinkedIn or other public profile</Placeholder></dd></div>
+              <div className="grid sm:grid-cols-[10rem_1fr] gap-1 sm:gap-3"><dt className="text-slate2">Background</dt><dd>{field(FOUNDER.credentials)}</dd></div>
+              {!FOUNDER.linkedin.placeholder && (
+                <div className="grid sm:grid-cols-[10rem_1fr] gap-1 sm:gap-3"><dt className="text-slate2">Profile</dt><dd><a href={FOUNDER.linkedin.value} target="_blank" rel="noopener" className="font-semibold underline decoration-sun underline-offset-4">LinkedIn</a></dd></div>
+              )}
             </dl>
           </div>
         </div>

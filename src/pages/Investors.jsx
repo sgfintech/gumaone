@@ -267,6 +267,9 @@ export default function Investors() {
             <dl className="mt-6 space-y-3">
               <div className="grid grid-cols-[8rem_1fr] gap-3"><dt className="text-slate2">Founder</dt><dd className="font-semibold">{FOUNDER.name.placeholder || FOUNDER.role.placeholder ? <Placeholder>{FOUNDER.name.value}, {FOUNDER.role.value}</Placeholder> : `${FOUNDER.name.value}, ${FOUNDER.role.value}`}</dd></div>
               <div className="grid grid-cols-[8rem_1fr] gap-3"><dt className="text-slate2">Background</dt><dd>{FOUNDER.credentials.placeholder ? <Placeholder>{FOUNDER.credentials.value}</Placeholder> : FOUNDER.credentials.value}</dd></div>
+              {!FOUNDER.linkedin.placeholder && (
+                <div className="grid grid-cols-[8rem_1fr] gap-3"><dt className="text-slate2">Profile</dt><dd><a href={FOUNDER.linkedin.value} target="_blank" rel="noopener" className="font-semibold underline decoration-sun underline-offset-4">LinkedIn<span className="sr-only"> (opens in a new tab)</span></a></dd></div>
+              )}
               <div className="grid grid-cols-[8rem_1fr] gap-3"><dt className="text-slate2">Company</dt><dd className="font-semibold">{COMPANY.legalName} · {COMPANY.registration}</dd></div>
             </dl>
           </div>

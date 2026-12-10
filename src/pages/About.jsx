@@ -65,7 +65,7 @@ export default function About() {
             <dl className="mt-6 space-y-3">
               <div className="grid sm:grid-cols-[10rem_1fr] gap-1 sm:gap-3"><dt className="text-slate2">Background</dt><dd>{field(FOUNDER.credentials)}</dd></div>
               {!FOUNDER.linkedin.placeholder && (
-                <div className="grid sm:grid-cols-[10rem_1fr] gap-1 sm:gap-3"><dt className="text-slate2">Profile</dt><dd><a href={FOUNDER.linkedin.value} target="_blank" rel="noopener" className="font-semibold underline decoration-sun underline-offset-4">LinkedIn</a></dd></div>
+                <div className="grid sm:grid-cols-[10rem_1fr] gap-1 sm:gap-3"><dt className="text-slate2">Profile</dt><dd><a href={FOUNDER.linkedin.value} target="_blank" rel="noopener" className="font-semibold underline decoration-sun underline-offset-4">LinkedIn<span className="sr-only"> (opens in a new tab)</span></a></dd></div>
               )}
             </dl>
           </div>

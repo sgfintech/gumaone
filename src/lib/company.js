@@ -27,7 +27,7 @@ export const COMPANY = {
 
 /*
   Founder profile, as approved by the founder for publishing (11 Dec 2026).
-  Fields still marked placeholder (LinkedIn) are not shown until he supplies them.
+  A field marked placeholder is not shown until he supplies it.
   Source and checklist: docs/FOUNDER_STORY_DRAFT.md in the GumaOne_3.1 workspace.
 */
 export const FOUNDER = {
@@ -40,7 +40,7 @@ export const FOUNDER = {
     placeholder: false,
   },
   credentials: { value: "BS Biology, 1998. Webpreneur and technopreneur, with fifteen years of self-taught software development.", placeholder: false },
-  linkedin: { value: null, placeholder: true },
+  linkedin: { value: "https://www.linkedin.com/in/sggwebgroup/", placeholder: false },
   /* One line for the investor page and the deck. */
   oneLiner: "A Biology graduate (1998) who meant to become a doctor, Samuel Gamoza Gumata became a webpreneur and technopreneur, spent fifteen years teaching himself to code and twelve running a print shop and selling on Facebook, then built GUMA, named from his family name, to give small Filipino businesses the system he never had.",
   /* The short version, for the homepage founder band. */

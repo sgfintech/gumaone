@@ -1,28 +1,20 @@
 import React from "react";
 import { motion, useReducedMotion, useMotionValue, useSpring, useTransform, useMotionTemplate, animate } from "framer-motion";
 import { APPS } from "@/lib/apps";
+import { PRODUCTS } from "@/lib/company";
 import { WAITLIST as WAITLIST_PAGES } from "@/lib/waitlist";
 
 /*
-  The hero wheel. GUMA OS is the hub and the eight core apps sit at the ends of
-  the spokes. Apps on the waitlist are not shown here; they have their own
+  The hero wheel. GUMA OS is the hub and the nine intelligent tools sit at the ends of
+  the spokes, each with its job under its name. Apps on the waitlist are not shown here; they have their own
   section further down the homepage. The wheel is a disc in 3D space: it tilts back in perspective,
   slowly rocks and spins, and leans toward the pointer. Every logo is a
   billboard: it counter-spins and undoes the tilt, so the real logos always
   face the viewer, while the far side of the wheel recedes in depth.
 */
 
-/* Clockwise from the top, in the order a sale moves: sell, get paid, produce, deliver, serve, then the intelligence. */
-const CORE = [
-  { key: "gumakart", label: "Guma Kart", icon: "/logos/icon-gumakart.png" },
-  { key: "gumapay", label: "GumaPay", icon: "/logos/icon-gumapay.svg" },
-  { key: "printair", label: "PrintAir", icon: "/logos/icon-printair.png" },
-  { key: "bayango", label: "BayanGo", icon: "/logos/icon-bayango.png" },
-  { key: "kuyaeddie", label: "Kuya Eddie", icon: "/logos/icon-kuyaeddie.png" },
-  { key: "aistudio", label: "GumaAds", icon: "/logos/icon-gumaads.svg" },
-  { key: "gumapulse", label: "GumaPulse", icon: "/logos/icon-gumapulse.svg" },
-  { key: "gumaweb", label: "GumaWeb", icon: "/logos/icon-gumaweb.png" },
-];
+/* Clockwise from the top, in the order of a business day (the order of the register in company.js). */
+const CORE = PRODUCTS.map((p) => ({ key: p.key, label: p.name, icon: p.icon, job: p.job }));
 
 /* The floating-icon look: a 3 px stacked edge (the "thickness"), then a soft drop shadow. drop-shadow follows the icon's own shape. */
 const FLOAT_3D = [
@@ -155,8 +147,8 @@ export default function AppWheel() {
                     <span aria-hidden="true" className="g1-bob-shadow -mt-0.5 h-1.5 w-7 sm:w-10 rounded-[50%] bg-night/25 blur-[3px]" style={{ animationDelay: `${-i * 0.55}s` }} />
                   </span>
                   <span className="hidden sm:block whitespace-nowrap rounded-full bg-white/90 px-2.5 py-0.5 text-[13px] font-semibold text-night">{c.label}</span>
-                  {c.note && <span className="hidden sm:block -mt-0.5 whitespace-nowrap rounded-full bg-night px-2 py-px text-[10px] font-semibold tracking-[0.02em] text-[#D9F0B8]">{c.note}</span>}
-                  <span className="sr-only sm:hidden">{c.label}{c.note ? ` (${c.note})` : ""}</span>
+                  {c.job && <span className="hidden sm:block -mt-0.5 whitespace-nowrap rounded-full bg-night px-2 py-px text-[10.5px] font-semibold tracking-[0.02em] text-[#D9F0B8]">{c.job}</span>}
+                  <span className="sr-only sm:hidden">{c.label}{c.job ? ` (${c.job})` : ""}</span>
                 </Tag>
                </Billboard>
               </div>
@@ -185,7 +177,7 @@ export default function AppWheel() {
      </motion.div>
 
       <p className="sr-only">
-        GUMA OS at the centre, connecting {CORE.length} core apps: {CORE.map((c) => (c.note ? `${c.label} (${c.note})` : c.label)).join(", ")}.
+        GUMA OS at the centre, connecting {CORE.length} intelligent tools: {CORE.map((c) => (c.job ? `${c.label} (${c.job})` : c.label)).join(", ")}.
       </p>
     </div>
     </TiltContext.Provider>

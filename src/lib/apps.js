@@ -391,22 +391,25 @@ export const MARQUEE_LOGOS = {
 };
 
 /*
-  The seven core apps of GUMA OS, in the order the site presents them.
+  The nine intelligent tools of GUMA OS (the register in company.js is the source of truth).
+  Kuya Eddie is a household app built on GUMA OS: not a tool, and not an upcoming concept either.
   Everything else in APPS is an upcoming app: shown, but quietly.
   `roles` drives the "What do you do?" filter on the home page.
 */
 export const CORE_APPS = [
   { key: "gumakart", name: "Guma Kart", role: "Social commerce", icon: "/logos/icon-gumakart.png", roles: ["sell"] },
   { key: "gumaweb", name: "GumaWeb", role: "Digital business presence", icon: "/logos/icon-gumaweb.png", roles: ["sell"] },
+  { key: "veyron", name: "Veyron POS", role: "Point of sale and stock", icon: "/logos/icon-veyron.png", roles: ["sell"] },
   { key: "aistudio", name: "GumaAds", role: "AI video ads and posts", icon: "/logos/icon-gumaads.svg", roles: ["sell", "behind"] },
-  { key: "kuyaeddie", name: "Kuya Eddie", role: "Errands and services at home", icon: "/logos/icon-kuyaeddie.png", roles: ["family"] },
+  { key: "gumachat", name: "GumaChat", role: "One chat, with AI follow-ups", icon: "/logos/icon-gumachat.svg", roles: ["sell", "behind"] },
   { key: "printair", name: "PrintAir", role: "On-demand printing", icon: "/logos/icon-printair.png", roles: ["sell"] },
   { key: "gumapay", name: "GumaPay", role: "Payments and verification", icon: "/logos/icon-gumapay.svg", roles: ["sell", "behind"] },
   { key: "gumapulse", name: "GumaPulse", role: "Business insights", icon: "/logos/icon-gumapulse.svg", roles: ["sell", "behind"] },
   { key: "bayango", name: "BayanGo", role: "Delivery and fulfillment", icon: "/logos/icon-bayango.png", roles: ["road", "behind"] },
 ];
 export const CORE_KEYS = new Set(CORE_APPS.map((c) => c.key));
-export const UPCOMING_APPS = APPS.filter((a) => !CORE_KEYS.has(a.key));
+export const HOUSEHOLD_KEYS = new Set(["kuyaeddie"]);
+export const UPCOMING_APPS = APPS.filter((a) => !CORE_KEYS.has(a.key) && !HOUSEHOLD_KEYS.has(a.key));
 
 /* "Para kanino" groups used by the editorial app list on the home page. */
 export const FOR_WHOM = [

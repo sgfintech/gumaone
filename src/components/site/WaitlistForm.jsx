@@ -202,7 +202,7 @@ function Saved({ appKey, appName, merchant }) {
 
       {merchant ? (
         <>
-          <p className="mt-7 font-semibold">While you wait, these GUMA apps work today:</p>
+          <p className="mt-7 font-semibold">While you wait, these GUMA tools work today:</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {LIVE.map((a) => (
               <a key={a.key} href={a.preview} target="_blank" rel="noopener" className={chip}>

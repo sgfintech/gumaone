@@ -9,6 +9,7 @@ import EcosystemFlow from "@/components/site/EcosystemFlow";
 import OrderStory from "@/components/home/OrderStory";
 import { COMPANY, PRODUCTS, STATUS_TODAY, DTI_URL } from "@/lib/company";
 import { APPS, MARQUEE_LOGOS, STATUS as APP_STATUS } from "@/lib/apps";
+import { WAITLIST } from "@/lib/waitlist";
 
 const EASE = [0.23, 1, 0.32, 1];
 const fade = (d) => ({ initial: { opacity: 0, transform: "translateY(12px)" }, animate: { opacity: 1, transform: "translateY(0px)" }, transition: { delay: d * 0.75, duration: 0.6, ease: EASE } });
@@ -22,18 +23,18 @@ function HomeHero() {
           {/* The product is the headline; Guma One is the company that builds it. */}
           <motion.h1 {...fade(0.04)} className="t-display lg:!text-[clamp(2.75rem,1.2rem+3vw,4.25rem)] max-w-[16ch]">
             <span className="block font-spartan tracking-[-0.01em] text-sunink">GUMA OS.</span>
-            <span className="block">One platform to run the whole business.</span>
+            <span className="block">Nine intelligent tools. One owner in charge.</span>
           </motion.h1>
           <motion.p {...fade(0.12)} className="mt-5 font-spartan font-bold text-[clamp(1.25rem,1rem+1vw,1.75rem)] leading-tight tracking-[-0.01em]">
-            <span className="text-night whitespace-nowrap">All-in-one.</span> <span className="text-leaf whitespace-nowrap">AI-engineered.</span> <span className="text-[#1D6FA3] whitespace-nowrap">Human-led.</span>
+            <span className="text-night whitespace-nowrap">All-in-one.</span> <span className="text-leaf whitespace-nowrap">AI-powered.</span> <span className="text-[#1D6FA3] whitespace-nowrap">Human-led.</span>
           </motion.p>
-          <motion.p {...fade(0.18)} className="mt-4 t-lead text-night max-w-[42ch]">
-            The business optimization platform for Philippine small businesses: eight apps, from getting found to getting paid and delivered, built to run as one system. AI does the busywork. People stay accountable.
+          <motion.p {...fade(0.18)} className="mt-4 t-lead text-night max-w-[44ch]">
+            The business optimization system for Philippine small businesses: smart tools for every job, from getting found to bringing customers back, built to work as one. AI does the busywork. You keep the business, and grow it.
           </motion.p>
           <motion.dl {...fade(0.24)} className="mt-7 grid grid-cols-3 max-w-[30rem] divide-x divide-tone-3 rounded-2xl bg-white/80 ring-1 ring-tone-3">
             {[
-              [String(PRODUCTS.filter((p) => p.stage === "live").length), "apps live today"],
-              [String(PRODUCTS.filter((p) => p.stage === "mvp").length), "apps in MVP stage"],
+              [String(PRODUCTS.filter((p) => p.stage === "live").length), "tools live today"],
+              [String(PRODUCTS.filter((p) => p.stage === "mvp").length), "tools in MVP stage"],
               ["1.1M", "MSMEs in our first market"],
             ].map(([n, label]) => (
               <div key={label} className="px-4 py-3 flex flex-col-reverse justify-end">
@@ -66,16 +67,17 @@ function HomeHero() {
   );
 }
 
-// In the order a sale happens, then the layers around it (same order as the products).
-// [business job, how it is done today, product key, what the product does in a line]
+// In the order of a business day (same order as the tools).
+// [business job, how it is done today, tool key, what the tool does in a line]
 const TOOLS = [
   ["Getting found online", "None, or a page nobody can find", "gumaweb", "A free website for the business, ready to claim."],
   ["Taking orders", "Typed out from Messenger and Viber chats", "gumakart", "Chat orders land in one list, ready to pay and ship."],
+  ["Selling at the counter", "A notebook, and stock counted by eye", "veyron", "Ring up sales, keep one stock count and save every sale to the customer's record."],
   ["Getting paid", "GCash screenshots checked one by one", "gumapay", "Every payment matched to its order, through licensed partners."],
-  ["Printing", "Phone calls to print shops", "printair", "Order labels, packaging and prints online and follow the job."],
   ["Delivery", "A rider found by text", "bayango", "Book a local rider and track the drop to the door."],
-  ["Customers from nearby households", "Word of mouth and neighbourhood group chats", "kuyaeddie", "Households send errands and purchases to local merchants."],
+  ["Restocking supplies", "Phone calls to print shops", "printair", "Order printed cups, labels and packaging in bulk and follow the job."],
   ["Marketing and ads", "A few photos posted when there is time", "aistudio", "One prompt becomes a video ad and a week of posts."],
+  ["Bringing customers back", "Hoping regulars remember you", "gumachat", "One inbox, and an AI agent that drafts reminders and promos for the owner to approve."],
   ["Knowing how the business is doing", "Guesswork at the end of the month", "gumapulse", "Sales, stock and payments in one view, with what needs attention."],
 ];
 
@@ -91,7 +93,7 @@ function Problem() {
       <OrderStory />
       <details className="mt-10 group/all">
         <summary className="cursor-pointer list-none inline-flex items-center gap-2 font-semibold text-night underline decoration-sun decoration-2 underline-offset-[6px]">
-          See all eight business jobs and the app for each
+          See all nine business jobs and the tool for each
           <span aria-hidden="true" className="text-sunink transition-transform duration-200 group-open/all:rotate-45">+</span>
         </summary>
       <div className="mt-6 overflow-hidden rounded-[24px] bg-white ring-1 ring-tone-3">
@@ -110,9 +112,13 @@ function Problem() {
                     <a href={p.preview} target="_blank" rel="noopener" className="inline-flex items-center gap-1 font-semibold text-sunink underline decoration-sun decoration-2 underline-offset-4 transition-colors hover:text-night">
                       {p.name} <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span>
                     </a>
-                  ) : (
+                  ) : WAITLIST[p.key] ? (
                     <Link to={`/waitlist/${p.key}`} className="font-semibold text-sunink underline decoration-tone-3 decoration-2 underline-offset-4 transition-colors hover:decoration-sun">
                       {p.name} <span className="font-normal text-slate2">· join the waitlist</span>
+                    </Link>
+                  ) : (
+                    <Link to={`/apps/${p.key}`} className="font-semibold text-sunink underline decoration-tone-3 decoration-2 underline-offset-4 transition-colors hover:decoration-sun">
+                      {p.name}
                     </Link>
                   )}
                   <span className="block text-slate2">{line}</span>
@@ -132,12 +138,12 @@ function Ecosystem() {
     <Section
       id="ecosystem"
       eyebrow="What GUMA is building"
-      title="Eight products, one operating ecosystem."
-      lead="Each product is useful on its own. GUMA OS is the layer designed to connect them, so a business never has to enter the same customer, product or order twice."
+      title="Nine intelligent tools, one business optimization system."
+      lead="Each tool is useful on its own. GUMA OS is the AI layer designed to connect them, so a business never has to enter the same customer, product or order twice, and the owner stays in charge of every decision."
     >
       <EcosystemFlow />
       <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-        <PrimaryLink to="/apps">See all eight products</PrimaryLink>
+        <PrimaryLink to="/apps">See all nine tools</PrimaryLink>
         <SecondaryLink to="/ecosystem">How the ecosystem works</SecondaryLink>
       </div>
     </Section>
@@ -157,7 +163,7 @@ function Opportunity() {
       tone="night"
       eyebrow="The commercial opportunity"
       title="Start with one. Add the rest."
-      lead="Every product a merchant adopts adds revenue and makes leaving harder. Every new product can reuse what the others have built. That is what makes an ecosystem worth more than the same apps sold separately."
+      lead="Every tool a merchant adopts adds revenue and makes leaving harder. Every new tool can reuse what the others have built. That is what makes one system worth more than the same tools sold separately."
     >
       <div className="mt-12 grid md:grid-cols-3 gap-4">
         {MODEL.map((m) => (
@@ -211,7 +217,7 @@ function Status() {
           </ul>
         </div>
       </div>
-      <ul className="mt-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <ul className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {PRODUCTS.map((p) => (
           <li key={p.key} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-2xl ring-1 ring-tone-3 px-4 py-3">
             <span className="flex items-center gap-3 font-semibold whitespace-nowrap"><img src={p.icon} alt="" className="w-8 h-8 object-contain" loading="lazy" />{p.name}</span>
@@ -223,7 +229,7 @@ function Status() {
   );
 }
 
-/* Apps planned to plug into GUMA OS after the eight core apps. Shown here, not on the hero wheel. */
+/* Apps planned to plug into GUMA OS after the nine tools. Shown here, not in the hero picture. */
 const NEXT_KEYS = ["gumaprint", "gumadial", "abios", "rektafuel", "solarekta", "rekta", "seafoodsgo", "farmmer", "gumalo"];
 
 function NextApps() {
@@ -297,7 +303,7 @@ function Merchants() {
   return (
     <section id="contact" className="bg-white scroll-mt-40">
       <div className="max-w-7xl mx-auto px-6 py-14 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <p className="t-lead font-semibold max-w-[34ch]">Merchant or partner? Try a live app or write to us.</p>
+        <p className="t-lead font-semibold max-w-[34ch]">Merchant or partner? Try a live tool or write to us.</p>
         <div className="flex flex-wrap items-center gap-2">
           {previews.map((p) => (
             <a key={p.key} href={p.preview} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-full bg-tone px-4 py-2 font-semibold transition-[transform,background-color,color] duration-200 hover:bg-night hover:text-white active:scale-[0.97]">

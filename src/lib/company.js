@@ -48,10 +48,12 @@ export const STAGES = {
 };
 
 /*
-  The eight core products of GUMA OS. `preview` = a public site that loads today
+  The product register. `preview` = a public site that loads today
   (checked 9 Dec 2026). A public preview alone does not make a product "In market".
+  PRODUCTS (below) are the nine intelligent tools of GUMA OS; Kuya Eddie is kept here
+  too, as a household app built on GUMA OS rather than a tool for the business owner.
 */
-export const PRODUCTS = [
+const REGISTER = [
   {
     key: "gumaweb",
     name: "GumaWeb",
@@ -148,21 +150,55 @@ export const PRODUCTS = [
     stage: "mvp",
     preview: null,
   },
+  {
+    key: "veyron",
+    name: "Veyron POS",
+    icon: "/logos/icon-veyron.png",
+    function: "Sell at the counter",
+    purpose: "Point of sale and stock tracking.",
+    customer: "Small shops, food stalls and sari-sari stores that sell over the counter.",
+    problem: "Counter sales go into a notebook, stock is counted by eye, and nobody knows an item is gone until a customer asks for it.",
+    osRole: "The counter and the stock count: every sale, counter or online, comes off one count, and each one is saved to the customer's record.",
+    stage: "development",
+    preview: null,
+  },
+  {
+    key: "gumachat",
+    name: "GumaChat",
+    icon: "/logos/icon-gumachat.svg",
+    function: "Bring customers back",
+    purpose: "One chat for the whole business, with AI agents that follow up.",
+    customer: "Owners who answer customers, riders and suppliers across several chat apps all day.",
+    problem: "Conversations are scattered over four apps, and regular customers drift away because nobody has time to remind them.",
+    osRole: "The one inbox of GUMA OS: AI agents read each customer's purchase history and draft reminders and promos. The owner approves before anything is sent, and only customers who opted in receive them.",
+    stage: "mvp",
+    preview: null,
+  },
 ];
 
-export const productByKey = Object.fromEntries(PRODUCTS.map((p) => [p.key, p]));
+/* The job each tool does, as the hero picture labels it. */
+const JOBS = {
+  gumaweb: "Get found", gumakart: "Sell online", veyron: "Sell at the counter", gumapay: "Get paid", bayango: "Deliver",
+  printair: "Restock supplies", aistudio: "Market", gumachat: "Bring them back", gumapulse: "Read the business",
+};
+/* The nine intelligent tools of GUMA OS, in the order of a business day. */
+export const PRODUCTS = Object.keys(JOBS).map((k) => ({ ...REGISTER.find((p) => p.key === k), job: JOBS[k] }));
+/* Built on GUMA OS, but for households rather than the business owner. */
+export const HOUSEHOLD_APPS = REGISTER.filter((p) => !JOBS[p.key]);
+
+export const productByKey = Object.fromEntries([...PRODUCTS, ...HOUSEHOLD_APPS].map((p) => [p.key, p]));
 
 /* What exists today versus what the seed round is for. Used on /investors and the homepage. */
 export const STATUS_TODAY = {
   built: [
-    "Guma Kart, PrintAir, Kuya Eddie, BayanGo and GumaAds are live and publicly usable. Payments through a licensed gateway and business registration are being completed.",
-    "GumaWeb, GumaPay and GumaPulse are in the MVP stage: a working first version, being tested before public launch.",
+    "Guma Kart, PrintAir, BayanGo and GumaAds are live and publicly usable, and so is Kuya Eddie, the household app built on GUMA OS. Payments through a licensed gateway and business registration are being completed.",
+    "GumaWeb, GumaPay, GumaPulse and GumaChat are in the MVP stage: a working first version, being tested before public launch. Veyron POS is in development.",
     "A founder team with twelve years of print and online-selling operations in Pampanga.",
   ],
   notYet: [
-    "One shared GUMA account across the apps.",
+    "One shared GUMA account across the tools.",
     "A shared wallet or payment system. Any payment or remittance feature will run through licensed partners.",
-    "Public launch of the three products in the MVP stage.",
+    "Public launch of the four tools in the MVP stage, and of Veyron POS.",
     "Verified revenue, merchant counts or pilot results to publish.",
   ],
 };

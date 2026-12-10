@@ -11,7 +11,7 @@ import { PHOTOS } from "@/lib/photos";
   Everything else is a visible "To be confirmed" placeholder until the founders supply it.
 */
 const PRINCIPLES = [
-  ["Human-led, AI-engineered", "AI does the repetitive work. A person stays responsible for anything important to a customer or a merchant."],
+  ["Human-led, AI-powered", "AI does the repetitive work. A person stays responsible for anything important to a customer or a merchant."],
   ["Honest about what exists", "We label every product by its real stage and never present a plan as a working feature."],
   ["Provincial first", "We start where national platforms are thinnest: provincial merchants, riders and suppliers."],
   ["Earn each step", "A new product or market starts only when the one before it shows real use."],

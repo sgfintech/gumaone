@@ -77,12 +77,12 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-6 pt-20 md:pt-28 pb-10">
           <Wordmark />
           <p className="mt-6 md:mt-8 font-spartan font-bold tracking-[-0.01em] text-[clamp(1.25rem,0.9rem+1.4vw,2rem)] leading-tight">
-            <span className="text-white/70">The company behind GUMA OS:</span> <span className="text-white">All-in-one.</span> <span className="text-[#D9F0B8]">AI-engineered.</span> <span className="text-white">Human-led.</span>
+            <span className="text-white/70">The company behind GUMA OS:</span> <span className="text-white">All-in-one.</span> <span className="text-[#D9F0B8]">AI-powered.</span> <span className="text-white">Human-led.</span>
           </p>
 
           <div className="mt-20 md:mt-28 grid grid-cols-2 md:grid-cols-12 gap-x-8 gap-y-12">
             <div className="col-span-2 md:col-span-4">
-              <h4 className={head}>Core products</h4>
+              <h4 className={head}>Intelligent tools</h4>
               <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2.5">
                 {PRODUCTS.map((p) => (
                   <li key={p.key}>
@@ -96,7 +96,7 @@ export default function Footer() {
             <div className="md:col-span-2">
               <h4 className={head}>Guma One</h4>
               <ul className="mt-5 space-y-2.5">
-                {[["Ecosystem", "/ecosystem"], ["Products", "/apps"], ["Investors", "/investors"], ["About", "/about"], ["Contact", "/investors#contact"]].map(([l, to]) => (
+                {[["Ecosystem", "/ecosystem"], ["Tools", "/apps"], ["Investors", "/investors"], ["About", "/about"], ["Contact", "/investors#contact"]].map(([l, to]) => (
                   <li key={l}><Link to={to} className={link}>{l}</Link></li>
                 ))}
               </ul>

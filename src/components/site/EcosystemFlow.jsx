@@ -4,16 +4,17 @@ import { productByKey } from "@/lib/company";
 import { StageBadge } from "./Kit";
 
 /*
-  How a merchant moves through GUMA OS: get found, sell, produce, deliver, sell again.
-  GumaAds and GumaPulse run under every step; Kuya Eddie brings household demand in.
-  Every connection between products is PLANNED: drawn dashed, and labelled so.
+  How a merchant moves through GUMA OS with the nine intelligent tools: get found, sell, get paid,
+  deliver, restock, sell again. GumaAds, GumaChat and GumaPulse run under every step; Kuya Eddie,
+  the household app, brings household demand in.
+  Every connection between tools is PLANNED, and labelled so.
 */
 const STEPS = [
   { step: "Get found", keys: ["gumaweb"], note: "A free business website brings the owner in." },
-  { step: "Sell", keys: ["gumakart"], note: "Chats become orders." },
+  { step: "Sell", keys: ["gumakart", "veyron"], note: "Chats become orders; counter sales come off one stock count." },
   { step: "Get paid", keys: ["gumapay"], note: "Every payment checked and recorded." },
-  { step: "Produce", keys: ["printair"], note: "Packaging, labels and print on demand." },
   { step: "Deliver", keys: ["bayango"], note: "The order reaches the buyer." },
+  { step: "Restock", keys: ["printair"], note: "Printed cups, labels and packaging in bulk." },
 ];
 
 function ProductChip({ k, showStage }) {
@@ -35,7 +36,7 @@ export default function EcosystemFlow({ showStage = true }) {
       <div className="rounded-[24px] bg-tone p-4 sm:p-6">
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 rounded-2xl bg-white px-4 py-3 ring-1 ring-tone-3">
           <ProductChip k="kuyaeddie" showStage={showStage} />
-          <p className="t-small text-slate2 sm:ml-2">Brings household demand to local merchants.</p>
+          <p className="t-small text-slate2 sm:ml-2">A household app built on GUMA OS: it brings household demand to local merchants.</p>
         </div>
         <div className="flex justify-center py-2 text-slate2" aria-hidden="true"><ArrowDown size={18} /></div>
 
@@ -63,10 +64,14 @@ export default function EcosystemFlow({ showStage = true }) {
           <RotateCcw size={16} className="text-sunink" /> The customer buys again, and the merchant adds the next tool when ready.
         </div>
 
-        <div className="mt-4 rounded-2xl bg-tone-2 px-4 py-4 grid sm:grid-cols-2 gap-4">
+        <div className="mt-4 rounded-2xl bg-tone-2 px-4 py-4 grid sm:grid-cols-3 gap-4">
           <div className="flex flex-col gap-2">
             <ProductChip k="aistudio" showStage={showStage} />
             <p className="t-small text-slate2">Turns one prompt into video ads and posts from the merchant's own products. A person approves before anything goes out.</p>
+          </div>
+          <div className="flex flex-col gap-2">
+            <ProductChip k="gumachat" showStage={showStage} />
+            <p className="t-small text-slate2">One inbox for customers, riders and suppliers. Its AI agent drafts reminders and promos; the owner approves before they go.</p>
           </div>
           <div className="flex flex-col gap-2">
             <ProductChip k="gumapulse" showStage={showStage} />
@@ -75,7 +80,7 @@ export default function EcosystemFlow({ showStage = true }) {
         </div>
       </div>
       <p className="mt-4 t-small text-slate2 max-w-[70ch]">
-        <span className="font-semibold text-night">Status of the connections:</span> each product is being built to stand on its own first. The links between them (one account, one customer record, orders passing from one app to the next) are planned and are what the seed round funds. They do not exist yet.
+        <span className="font-semibold text-night">Status of the connections:</span> each tool is being built to stand on its own first. The links between them (one account, one customer record, orders passing from one tool to the next) are planned and are what the seed round funds. They do not exist yet.
       </p>
     </div>
   );

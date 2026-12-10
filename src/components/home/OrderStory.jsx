@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, BellRing, Check, Pause, Play, RotateCcw, Send } from "lucide-react";
 import { PRODUCTS } from "@/lib/company";
-import { APPS, STATUS as APP_STATUS } from "@/lib/apps";
 
 /*
   "Liza's day": an autoplaying story that follows a small shop owner's day and business cycle
@@ -472,9 +471,6 @@ function PlayPause({ paused, setPaused, reduce, dark }) {
 function listNames(names) {
   return names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 }
-const STAGE_PHRASE = { live: "live", beta: "in beta", mvp: "in the MVP stage", building: "in development", soon: "coming soon" };
-/* Apps in the story that are not in the eight-product register. */
-const EXTRA = ["veyron", "gumachat"].map((k) => APPS.find((a) => a.key === k)).filter(Boolean);
 
 export default function OrderStory() {
   const ref = useRef(null);
@@ -484,7 +480,7 @@ export default function OrderStory() {
   const dark = step.key === "payoff";
   const live = PRODUCTS.filter((p) => p.stage === "live").map((p) => p.name);
   const mvp = PRODUCTS.filter((p) => p.stage === "mvp").map((p) => p.name);
-  const extra = EXTRA.map((a) => `${a.name} is ${STAGE_PHRASE[a.status] ?? APP_STATUS[a.status]?.label.toLowerCase()}`);
+  const dev = PRODUCTS.filter((p) => p.stage === "development").map((p) => p.name);
 
   return (
     <div ref={ref} {...holdProps}>
@@ -597,7 +593,7 @@ export default function OrderStory() {
       </div>
 
       <p className="mt-6 t-small text-slate2 max-w-[70ch]">
-        An illustration of how GUMA OS is designed to work, with a sample shop and sample figures. {listNames(live)} {live.length === 1 ? "is" : "are"} live today; {listNames(mvp)} {mvp.length === 1 ? "is" : "are"} in the MVP stage{extra.length ? `; ${listNames(extra)}` : ""}. The connections between the apps are being built, and customers get messages only if they opted in.
+        An illustration of how GUMA OS is designed to work, with a sample shop and sample figures. {listNames(live)} {live.length === 1 ? "is" : "are"} live today; {listNames(mvp)} {mvp.length === 1 ? "is" : "are"} in the MVP stage{dev.length ? `; ${listNames(dev)} ${dev.length === 1 ? "is" : "are"} in development` : ""}. The connections between the tools are being built, and customers get messages only if they opted in.
       </p>
     </div>
   );

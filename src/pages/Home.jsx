@@ -7,7 +7,7 @@ import { Stagger, Item } from "@/components/home/Payong";
 import { PageShell, Section, StageBadge, PrimaryLink, SecondaryLink, InvestorCta } from "@/components/site/Kit";
 import EcosystemFlow from "@/components/site/EcosystemFlow";
 import OrderStory from "@/components/home/OrderStory";
-import { COMPANY, PRODUCTS, STATUS_TODAY, DTI_URL } from "@/lib/company";
+import { COMPANY, FOUNDER, PRODUCTS, STATUS_TODAY, DTI_URL } from "@/lib/company";
 import { APPS, MARQUEE_LOGOS, STATUS as APP_STATUS } from "@/lib/apps";
 import { WAITLIST } from "@/lib/waitlist";
 
@@ -272,15 +272,14 @@ function Founder() {
     <Section id="founder" tone="tone">
       <div className="grid lg:grid-cols-12 gap-10 items-center">
         <Stagger className="lg:col-span-7">
-          <Item as="h2" className="t-head max-w-[18ch]">Built by people who ran the business first.</Item>
-          <Item as="p" className="mt-5 t-lead text-slate2 max-w-[48ch]">
-            The founding team ran a print shop and sold on Facebook for twelve years in Pampanga before building these products. GUMA comes from problems they lived: orders lost in Messenger, payments chased by text, riders who never reach the barangay.
-          </Item>
-          <Item className="mt-8"><SecondaryLink to="/about">About the company and founder</SecondaryLink></Item>
+          <Item as="h2" className="t-head max-w-[18ch]">Built by someone who ran the business first.</Item>
+          <Item as="p" className="mt-5 t-lead text-slate2 max-w-[48ch]">{FOUNDER.short}</Item>
+          <Item className="mt-8"><SecondaryLink to="/about">Read the founder's story</SecondaryLink></Item>
         </Stagger>
         <div className="lg:col-span-5 rounded-[24px] bg-white p-6 sm:p-8">
           <dl className="space-y-4">
             {[
+              ["Founder", `${FOUNDER.name.value}, ${FOUNDER.role.value}`],
               ["Company", `${COMPANY.legalName}, operating as ${COMPANY.brand}`],
               ["Base", COMPANY.base],
               ["First market", `Philippine MSMEs, starting in ${COMPANY.beachhead}`],

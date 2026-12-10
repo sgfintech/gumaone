@@ -25,17 +25,34 @@ export const COMPANY = {
   beachhead: "Central Luzon",
 };
 
-/* Founder profile. Every field marked placeholder must be supplied by the founders. */
+/*
+  Founder profile, as approved by the founder for publishing (11 Dec 2026).
+  Fields still marked placeholder (photo, LinkedIn) are not shown until he supplies them.
+  Source and checklist: docs/FOUNDER_STORY_DRAFT.md in the GumaOne_3.1 workspace.
+*/
 export const FOUNDER = {
-  name: { value: "Founder name", placeholder: true },
-  role: { value: "Founder and CEO", placeholder: true },
+  name: { value: "Samuel Gamoza Gumata", placeholder: false },
+  initials: "SG",
+  role: { value: "Founder and CEO", placeholder: false },
   photo: { value: null, placeholder: true },
   experience: {
-    value: "Twelve years running a print shop and selling on Facebook before building the GUMA apps.",
+    value: "Twelve years running a print shop and selling on Facebook, and fifteen years of self-taught coding, before building GUMA.",
     placeholder: false,
   },
-  credentials: { value: "Education, prior roles and notable achievements", placeholder: true },
+  credentials: { value: "BS Biology. Fifteen years of self-taught software development.", placeholder: false },
   linkedin: { value: null, placeholder: true },
+  /* One line for the investor page and the deck. */
+  oneLiner: "A Biology graduate who meant to become a doctor, Samuel Gamoza Gumata spent fifteen years teaching himself to code and twelve running a print shop and selling on Facebook, then built GUMA, named from his family name, to give small Filipino businesses the system he never had.",
+  /* The short version, for the homepage founder band. */
+  short: "Samuel Gamoza Gumata studied Biology to become a doctor for poor Filipinos. The money for medical school never came, so he found another way to help: fifteen years of teaching himself to code, twelve of running a print shop and selling on Facebook, and now GUMA, named from his family name, Gumata.",
+  /* The full story, for the About page. */
+  story: [
+    "Samuel Gamoza Gumata wanted to be a doctor. He took up Biology because he wanted to help poor Filipinos, the families who wait longest and pay most for care. The money for medical school never came, and the dream had to change shape.",
+    "It turned into building. Samuel taught himself to code and kept at it for fifteen years, first as a webpreneur, then as a technopreneur. For twelve of those years he also ran a print shop and sold on Facebook in Pampanga. That is where he met the problem GUMA solves.",
+    "Selling on Facebook works until it doesn't. Orders arrive as chat messages and get lost in the scroll. Payments are screenshots checked one by one. Regular customers drift away because nobody has time to remind them. And the business is never really the owner's: if the page is suspended, the customers, the history and the income go with it overnight. Small businesses are not designed to grow by default. They are designed to survive the day.",
+    "GUMA, from his family name Gumata, is his answer. GUMA OS is one app with nine intelligent tools, for getting found, selling online and at the counter, getting paid, delivering, restocking, marketing, bringing customers back and reading the business. AI does the busywork. The owner stays in charge, owns her customer list, and can take her data with her.",
+    "Samuel started GUMA at 51, with fifteen years of code and twelve years of selling behind him. The goal is the one he had in Biology: help the people who need it most. Today that means Filipino sellers and farmers. Tomorrow, the micro businesses across the region that run on chats, notebooks and memory.",
+  ],
 };
 
 export const STAGES = {

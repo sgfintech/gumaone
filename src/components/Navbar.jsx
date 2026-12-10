@@ -6,7 +6,7 @@ import Logo from "@/components/Logo";
 
 const NAV = [
   { label: "Ecosystem", to: "/ecosystem" },
-  { label: "Products", to: "/apps" },
+  { label: "Tools", to: "/apps" },
   { label: "Investors", to: "/investors" },
   { label: "About", to: "/about" },
 ];
@@ -50,9 +50,9 @@ export default function Navbar() {
         <p className="max-w-7xl mx-auto px-4 h-10 flex items-center justify-center gap-x-2 text-[13px] sm:text-[15px] leading-none whitespace-nowrap overflow-hidden">
           <span className="font-spartan font-bold tracking-[0.01em]">GUMA OS:</span>
           <span className="font-semibold text-white">All-in-one.</span>
-          <span className="font-semibold text-sun-2">AI-engineered.</span>
+          <span className="font-semibold text-sun-2">AI-powered.</span>
           <span className="font-semibold text-[#7FD0F2]">Human-led.</span>
-          <span className="hidden md:inline text-haze">Business optimization platform.</span>
+          <span className="hidden md:inline text-haze">Business optimization system.</span>
         </p>
       </div>
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-6">

@@ -27,7 +27,7 @@ const MARKETS = [
 
 const NAV = [
   ["proposition", "Proposition"], ["market", "Market"], ["why-now", "Why now"], ["building", "What we build"],
-  ["products", "Products"], ["connect", "How they connect"], ["different", "Differentiation"], ["model", "Revenue model"],
+  ["products", "Tools"], ["connect", "How they connect"], ["different", "Differentiation"], ["model", "Revenue model"],
   ["expansion", "Expansion"], ["status", "Status"], ["team", "Team"], ["milestones", "Milestones"], ["risks", "Risks"], ["contact", "Contact"],
 ];
 
@@ -75,7 +75,7 @@ const MILESTONES = [
 const USE_OF_FUNDS = ["Product and engineering", "Merchant acquisition and onboarding", "Compliance, legal and partnerships", "Operations and support"];
 
 const RISKS = [
-  ["Focus", "Eight products is a lot for an early team.", "Prove one loop with two or three products first; the rest follow evidence."],
+  ["Focus", "Nine tools is a lot for an early team.", "Prove one loop with two or three tools first; the rest follow evidence."],
   ["Regulation", "Payments, stored value and remittance are regulated.", "GUMA will offer these only through licensed partners and claims no regulatory approval it does not hold."],
   ["Data and consent", "Pre-built business websites use public business data.", "Verification, consent, correction, suppression and takedown before launch."],
   ["Competition", "Large platforms could copy single features.", "Compete on the connected ecosystem and provincial reach, not on one feature."],
@@ -91,7 +91,7 @@ function Proposition() {
             The investor case for GUMA OS.
           </Item>
           <Item as="p" className="mt-6 t-lead text-haze max-w-[50ch]">
-            Guma One is building GUMA OS: eight products, designed to work together, that let a micro or small business get found, sell, get paid, print, deliver and use AI from one place. Merchants enter free with one product and adopt more as they grow. Each product adopted is another revenue line from the same customer.
+            Guma One is building GUMA OS, an AI-powered, human-led business optimization system: nine intelligent tools, designed to work together, that let a micro or small business get found, sell, get paid, deliver, restock, market and bring customers back from one place, with the owner in charge. Merchants enter free with one tool and adopt more as they grow. Each tool adopted is another revenue line from the same customer.
           </Item>
           <Item className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
             <PrimaryLink href="#contact" onDark>Request the investor brief</PrimaryLink>
@@ -102,7 +102,7 @@ function Proposition() {
           {[
             ["Category", COMPANY.category],
             ["First market", `Philippine MSMEs, ${COMPANY.beachhead} first`],
-            ["Core products", "8: three live, five in development"],
+            ["Intelligent tools", `${PRODUCTS.length}: ${["live", "mvp", "development"].map((s) => [PRODUCTS.filter((p) => p.stage === s).length, s]).filter(([n]) => n).map(([n, s]) => `${n} ${s === "mvp" ? "in MVP stage" : s === "live" ? "live" : "in development"}`).join(", ")}`],
             ["Stage", "Preparing a seed round"],
           ].map(([k, v]) => (
             <div key={k} className="bg-night-2 p-5">
@@ -169,9 +169,9 @@ export default function Investors() {
       </Section>
 
       <Section id="building" eyebrow="What GUMA is building" title="GUMA OS, an SMB Digital Operating Ecosystem."
-        lead="GUMA OS is the coordinating layer for a set of business products. Its job is SMB Ecosystem Orchestration: one business identity, one customer record and orders that move between products, so the business runs as one system instead of six apps. It is not one giant app; each product stays focused and can be adopted on its own." />
+        lead="GUMA OS is the AI layer that coordinates a set of intelligent business tools. Its job is SMB Ecosystem Orchestration: one business identity, one customer record and orders that move between tools, so the business runs as one system instead of nine apps. It is not one giant app; each tool stays focused and can be adopted on its own, and the owner approves anything important." />
 
-      <Section id="products" tone="tone" eyebrow="The eight-product ecosystem" title="Eight core products, each with a clear job.">
+      <Section id="products" tone="tone" eyebrow="Nine intelligent tools" title="Nine tools, each with a clear job.">
         <ul className="mt-12 grid md:grid-cols-2 gap-4">
           {PRODUCTS.map((p) => (
             <li key={p.key} className="rounded-[24px] bg-white p-6">
@@ -186,7 +186,7 @@ export default function Investors() {
             </li>
           ))}
         </ul>
-        <p className="mt-6"><SecondaryLink to="/apps">Customer, problem and role for each product</SecondaryLink></p>
+        <p className="mt-6"><SecondaryLink to="/apps">Customer, problem and role for each tool</SecondaryLink></p>
       </Section>
 
       <Section id="connect" eyebrow="How the products connect" title="Enter anywhere, grow into the rest.">

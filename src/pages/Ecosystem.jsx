@@ -7,20 +7,22 @@ import { productByKey } from "@/lib/company";
 /* How GUMA OS is intended to work. Every cross-product connection here is planned, and labelled so. */
 
 const LAYERS = [
-  ["One business identity", "The business signs up once. Its name, location, products and customers are shared by every GUMA product it uses."],
-  ["Shared intelligence", "GumaAds writes and replies for every product; GumaPulse turns their data into what the owner should do next. A person approves anything important."],
-  ["The products", "Eight focused products, each useful alone: GumaWeb, Guma Kart, GumaPay, PrintAir, BayanGo, Kuya Eddie, GumaAds and GumaPulse."],
-  ["Shared transactions", "Orders, payments through licensed partners, print jobs and deliveries move between products without retyping."],
+  ["One business identity", "The business signs up once. Its name, location, products and customers are shared by every GUMA tool it uses."],
+  ["Shared intelligence", "GumaAds writes for every tool, GumaChat's agents follow up with customers, and GumaPulse turns the data into what the owner should do next. A person approves anything important."],
+  ["The tools", "Nine intelligent tools, each useful alone: GumaWeb, Guma Kart, Veyron POS, GumaPay, BayanGo, PrintAir, GumaAds, GumaChat and GumaPulse. Kuya Eddie, a household app, is built on the same system."],
+  ["Shared transactions", "Orders, payments through licensed partners, print jobs and deliveries move between tools without retyping."],
 ];
 
 const CONNECTIONS = [
   ["GumaWeb → Guma Kart", "A claimed website gets a store, so the business can take orders the day it is found."],
   ["Guma Kart → GumaPay", "Each order's payment is checked, matched and recorded once, whichever way the buyer paid."],
+  ["Guma Kart + Veyron POS → one record", "Online and counter sales come off one stock count and land on one customer record."],
   ["Guma Kart → BayanGo", "A paid order books a local delivery with tracking for the buyer."],
-  ["Any product → PrintAir", "Packaging, labels and flyers ordered from the merchant's own dashboard."],
-  ["GumaAds → all products", "Video ads and posts made from the merchant's own products and prices, plus replies and reorder suggestions."],
+  ["Any tool → PrintAir", "Packaging, labels and flyers ordered in bulk from the merchant's own dashboard."],
+  ["GumaAds → all tools", "Video ads and posts made from the merchant's own products and prices."],
+  ["Customer record → GumaChat", "Reminders, back-in-stock notes and promos drafted from purchase history, sent only after the owner approves, and only to customers who opted in."],
   ["Kuya Eddie → local merchants", "Household errands and purchases routed to merchants in the ecosystem."],
-  ["All products → GumaPulse", "Sales, stock, payments and deliveries in one view for the owner."],
+  ["All tools → GumaPulse", "Sales, stock, payments and deliveries in one view for the owner."],
 ];
 
 const FREE = ["A ready-made website for the business", "Basic business profile and contact details", "A link to start selling with Guma Kart"];
@@ -40,7 +42,7 @@ export default function Ecosystem() {
           <Stagger className="max-w-3xl">
             <Item as="h1" className="t-display lg:!text-[clamp(2.5rem,1.4rem+2.6vw,3.75rem)]">How GUMA OS is designed to work.</Item>
             <Item as="p" className="mt-6 t-lead text-slate2">
-              A small business has the same jobs every day: get found, sell, get paid, print, deliver, serve customers, keep up with marketing and know how it is doing. GUMA OS gives each job a focused product and connects them, so the business runs as one system. The products are being built first; the connections are what comes next.
+              A small business has the same jobs every day: get found, sell online and at the counter, get paid, deliver, restock, keep up with marketing, bring customers back and know how it is doing. GUMA OS gives each job an intelligent tool and connects them, so the business runs as one system and the owner stays in charge. The tools are being built first; the connections are what comes next.
             </Item>
           </Stagger>
         </div>
@@ -110,8 +112,8 @@ export default function Ecosystem() {
         </div>
       </Section>
 
-      <Section eyebrow="Next" title="See each product in detail.">
-        <p className="mt-6"><SecondaryLink to="/apps">The eight core products</SecondaryLink></p>
+      <Section eyebrow="Next" title="See each tool in detail.">
+        <p className="mt-6"><SecondaryLink to="/apps">The nine intelligent tools</SecondaryLink></p>
       </Section>
 
       <InvestorCta />

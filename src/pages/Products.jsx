@@ -3,10 +3,11 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { Stagger, Item } from "@/components/home/Payong";
 import { PageShell, Section, StageBadge, InvestorCta } from "@/components/site/Kit";
-import { PRODUCTS, STAGES } from "@/lib/company";
+import { PRODUCTS, HOUSEHOLD_APPS, STAGES } from "@/lib/company";
 import { UPCOMING_APPS } from "@/lib/apps";
+import { WAITLIST } from "@/lib/waitlist";
 
-/* The eight core products, then upcoming concepts kept clearly apart. */
+/* The nine intelligent tools, then the household app and the upcoming concepts, kept clearly apart. */
 
 function ProductCard({ p }) {
   return (
@@ -26,9 +27,13 @@ function ProductCard({ p }) {
             <a href={p.preview} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-full bg-sunink px-5 py-2.5 font-semibold text-white transition-[transform,background-color] duration-200 hover:bg-night active:scale-[0.97]">
               {p.stage === "live" ? `Open ${p.name}` : "Open the public preview"} <ArrowUpRight size={16} />
             </a>
-          ) : (
+          ) : WAITLIST[p.key] ? (
             <Link to={`/waitlist/${p.key}`} className="inline-flex items-center rounded-full bg-night px-5 py-2.5 font-semibold text-white transition-[transform,background-color] duration-200 hover:bg-sunink active:scale-[0.97]">
               Join the {p.name} waitlist
+            </Link>
+          ) : (
+            <Link to={`/apps/${p.key}`} className="inline-flex items-center rounded-full bg-night px-5 py-2.5 font-semibold text-white transition-[transform,background-color] duration-200 hover:bg-sunink active:scale-[0.97]">
+              More about {p.name}
             </Link>
           )}
         </div>
@@ -51,8 +56,8 @@ export default function Products() {
       <section className="bg-white">
         <div className="max-w-7xl mx-auto px-6 pt-16 md:pt-24 pb-4">
           <Stagger className="max-w-3xl">
-            <Item as="h1" className="t-display lg:!text-[clamp(2.5rem,1.4rem+2.6vw,3.75rem)]">The eight core products of GUMA OS.</Item>
-            <Item as="p" className="mt-6 t-lead text-slate2">Each one solves one business job and is being built to work with the others. A business adopts only the products it needs.</Item>
+            <Item as="h1" className="t-display lg:!text-[clamp(2.5rem,1.4rem+2.6vw,3.75rem)]">The nine intelligent tools of GUMA OS.</Item>
+            <Item as="p" className="mt-6 t-lead text-slate2">Each tool does one business job, uses AI for the busywork and is being built to work with the others. The owner stays in charge, and adopts only the tools the business needs.</Item>
           </Stagger>
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 t-small text-slate2">
             {Object.values(STAGES).map((s) => <li key={s.label}><span className="font-semibold text-night">{s.label}:</span> {s.note}</li>)}
@@ -62,11 +67,15 @@ export default function Products() {
 
       <Section>
         <ul className="space-y-4 -mt-8">{PRODUCTS.map((p) => <ProductCard key={p.key} p={p} />)}</ul>
-        <p className="mt-6 t-small text-slate2 max-w-[70ch]">A public preview is a site anyone can open. It does not mean the product is generally available or used by paying customers.</p>
+        <p className="mt-6 t-small text-slate2 max-w-[70ch]">A public preview is a site anyone can open. It does not mean the tool is generally available or used by paying customers.</p>
+      </Section>
+
+      <Section id="household" eyebrow="Also built on GUMA OS" title="For households, not business owners.">
+        <ul className="space-y-4 mt-8">{HOUSEHOLD_APPS.map((p) => <ProductCard key={p.key} p={p} />)}</ul>
       </Section>
 
       <Section id="upcoming" tone="tone" eyebrow="Upcoming concepts" title="Ideas for later, not part of the core."
-        lead="The team has explored other products. They are not part of the eight-product plan and are not what the seed round funds.">
+        lead="The team has explored other products. They are not part of the nine-tool plan and are not what the seed round funds.">
         <ul className="mt-8 flex flex-wrap gap-2">
           {UPCOMING_APPS.map((a) => (
             <li key={a.key}><Link to={`/apps/${a.key}`} className="inline-flex rounded-full bg-white px-4 py-2 t-small font-semibold text-slate2 hover:text-night">{a.name}</Link></li>

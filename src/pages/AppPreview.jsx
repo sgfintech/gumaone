@@ -3,6 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { APPS, MARQUEE_LOGOS } from "@/lib/apps";
 import { productByKey, COMPANY } from "@/lib/company";
+import { WAITLIST } from "@/lib/waitlist";
 import { PageShell, StageBadge, InvestorCta } from "@/components/site/Kit";
 
 /* One product's page. Core products use the verified stage register; upcoming concepts are labelled as such. */
@@ -16,7 +17,7 @@ export default function AppPreview() {
       <PageShell>
         <div className="max-w-3xl mx-auto px-6 py-32 text-center">
           <h1 className="t-head">Product not found</h1>
-          <p className="mt-6"><Link to="/apps" className="font-semibold underline decoration-sun underline-offset-4">See the eight core products</Link></p>
+          <p className="mt-6"><Link to="/apps" className="font-semibold underline decoration-sun underline-offset-4">See the nine intelligent tools</Link></p>
         </div>
       </PageShell>
     );
@@ -27,13 +28,13 @@ export default function AppPreview() {
   return (
     <PageShell>
       <div className="max-w-5xl mx-auto px-6 pt-12 pb-20">
-        <Link to="/apps" className="inline-flex items-center gap-2 t-small font-semibold text-slate2 hover:text-night"><ArrowLeft size={16} /> All products</Link>
+        <Link to="/apps" className="inline-flex items-center gap-2 t-small font-semibold text-slate2 hover:text-night"><ArrowLeft size={16} /> All tools</Link>
         <div className="mt-12 grid md:grid-cols-2 gap-12 items-center">
           <div>
             {core ? (
               <StageBadge stage={core.stage} />
             ) : (
-              <span className="inline-flex rounded-full bg-white ring-1 ring-tone-3 px-3 py-1 text-[13px] font-semibold text-slate2">Upcoming concept · not part of the core eight</span>
+              <span className="inline-flex rounded-full bg-white ring-1 ring-tone-3 px-3 py-1 text-[13px] font-semibold text-slate2">Upcoming concept · not one of the nine tools</span>
             )}
             <h1 className="mt-6 t-display lg:!text-[clamp(2.5rem,1.6rem+2vw,3.5rem)]">{core?.name || app.name}</h1>
             <p className="mt-4 t-lead font-semibold">{core?.purpose || app.tagline}</p>
@@ -61,7 +62,7 @@ export default function AppPreview() {
               {core.stage === "live" ? `Open ${core.name}` : "Open the public preview"} <ArrowUpRight size={16} />
             </a>
           )}
-          {core && !core.preview && (
+          {core && !core.preview && WAITLIST[core.key] && (
             <Link to={`/waitlist/${core.key}`} className="inline-flex items-center rounded-full bg-sunink px-6 py-3 font-semibold text-white transition-[transform,background-color] duration-200 hover:bg-night active:scale-[0.97]">
               Join the {core.name} waitlist
             </Link>

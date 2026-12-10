@@ -135,11 +135,11 @@ export default function Waitlist() {
         </div>
       </section>
 
-      {/* 4. It joins apps that already work */}
+      {/* 4. It joins tools that already work */}
       <section className="bg-tone">
         <div className="max-w-7xl mx-auto px-6 py-20 md:py-28 grid lg:grid-cols-12 gap-10 items-center">
           <Stagger className="lg:col-span-5">
-            <Item as="h2" className="t-head">{COUNT[LIVE.length]} apps are live now.</Item>
+            <Item as="h2" className="t-head">{COUNT[LIVE.length]} tools are live now.</Item>
             <Item as="p" className="mt-5 t-lead text-slate2 max-w-[44ch]">
               {p.name} is being built to plug into them, so a business that uses it will not set up the same products, customers or orders twice.
             </Item>
@@ -215,7 +215,7 @@ export default function Waitlist() {
           <h2 className="t-head max-w-[14ch]">Be first in line for {p.name}.</h2>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
             <JoinButton>Save my place</JoinButton>
-            <Link to="/apps" className="font-semibold underline decoration-sun decoration-2 underline-offset-[6px] text-night hover:decoration-night">See all eight products</Link>
+            <Link to="/apps" className="font-semibold underline decoration-sun decoration-2 underline-offset-[6px] text-night hover:decoration-night">See all nine tools</Link>
           </div>
         </div>
       </section>

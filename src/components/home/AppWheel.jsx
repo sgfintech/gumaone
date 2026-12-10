@@ -4,9 +4,9 @@ import { APPS } from "@/lib/apps";
 import { WAITLIST as WAITLIST_PAGES } from "@/lib/waitlist";
 
 /*
-  The hero wheel. GUMA OS is the hub, the core apps sit at the ends of
-  the spokes, and the apps still on the waitlist ride the outer rim as faint
-  silhouettes. The wheel is a disc in 3D space: it tilts back in perspective,
+  The hero wheel. GUMA OS is the hub and the eight core apps sit at the ends of
+  the spokes. Apps on the waitlist are not shown here; they have their own
+  section further down the homepage. The wheel is a disc in 3D space: it tilts back in perspective,
   slowly rocks and spins, and leans toward the pointer. Every logo is a
   billboard: it counter-spins and undoes the tilt, so the real logos always
   face the viewer, while the far side of the wheel recedes in depth.
@@ -23,7 +23,6 @@ const CORE = [
   { key: "gumapulse", label: "GumaPulse", icon: "/logos/icon-gumapulse.svg" },
   { key: "gumaweb", label: "GumaWeb", icon: "/logos/icon-gumaweb.png" },
 ];
-const CORE_KEYS = new Set(CORE.map((c) => c.key));
 
 /* The floating-icon look: a 3 px stacked edge (the "thickness"), then a soft drop shadow. drop-shadow follows the icon's own shape. */
 const FLOAT_3D = [
@@ -32,29 +31,8 @@ const FLOAT_3D = [
   "drop-shadow(0 1px 0 rgba(15,47,81,0.16))",
   "drop-shadow(0 9px 10px rgba(15,47,81,0.28))",
 ].join(" ");
-const SILHOUETTES = new Set(["gumaprint", "rekta", "seafoodsgo", "farmmer", "abios", "gumadial", "gumalo", "rektafuel", "solarekta"]);
-const WAITLIST = APPS.filter((a) => !CORE_KEYS.has(a.key) && SILHOUETTES.has(a.key));
-
 const SPOKE_R = 37; // % of the wheel, from the centre to each core app
-const RIM_R = 51.5; // % of the wheel, the outer ring where the waitlist apps ride
-
-/*
-  Waitlist angles: each sits in a gap between two core apps, never on a spoke, so
-  no core app (or its label) covers it. Eight gaps for nine logos: one side gap
-  (where logos stack vertically, not side by side) takes two, 8 degrees either side
-  of the gap's centre. The rest sit at a gap's centre.
-*/
-const GAP = 360 / CORE.length;
-const WAITLIST_DEG = [
-  GAP * 0.5,
-  GAP * 1.5 - 8, GAP * 1.5 + 8,
-  GAP * 2.5,
-  GAP * 3.5,
-  GAP * 4.5,
-  GAP * 5.5,
-  GAP * 6.5,
-  GAP * 7.5,
-];
+const RIM_R = 51.5; // % of the wheel, a faint outer ring for depth
 const TURN = "120s";
 
 const at = (r, deg) => {
@@ -62,27 +40,16 @@ const at = (r, deg) => {
   return { left: `${50 + r * Math.sin(t)}%`, top: `${50 - r * Math.cos(t)}%` };
 };
 
-/* Phones: the second logo of the side pair is hidden and the rest sit at gap centres. */
-const NARROW_HIDE = new Set([2]);
-const NARROW_DEG = [GAP * 0.5, GAP * 1.5, null, GAP * 2.5, GAP * 3.5, GAP * 4.5, GAP * 5.5, GAP * 6.5, GAP * 7.5];
-
-function useNarrow() {
-  const q = "(max-width: 639px)";
-  const [narrow, setNarrow] = React.useState(() => typeof window !== "undefined" && window.matchMedia(q).matches);
-  React.useEffect(() => {
-    const m = window.matchMedia(q);
-    const on = () => setNarrow(m.matches);
-    m.addEventListener("change", on);
-    return () => m.removeEventListener("change", on);
-  }, []);
-  return narrow;
-}
-
-/* A core app links to its live site or its page here; an app missing from the registry is not a link. */
+/*
+  A core app links to its live site; a live app without a public link goes to its page here;
+  an app not yet live goes to its waitlist page. An app missing from the registry is not a link.
+*/
 const hrefFor = (key) => {
   const app = APPS.find((a) => a.key === key);
   if (!app) return null;
-  return app.url || (WAITLIST_PAGES[key] ? `/waitlist/${key}` : `/apps/${key}`);
+  if (app.url) return app.url;
+  if (app.status === "live") return `/apps/${key}`;
+  return WAITLIST_PAGES[key] ? `/waitlist/${key}` : `/apps/${key}`;
 };
 
 /* The disc's tilt: a slow rock, plus a lean toward the pointer on mouse devices. */
@@ -126,7 +93,6 @@ export default function AppWheel() {
   const spin = reduce ? undefined : { animation: `g1-spin ${TURN} linear infinite` };
   const upright = reduce ? undefined : { animation: `g1-spin-rev ${TURN} linear infinite` };
   const tilt = useTilt(reduce);
-  const narrow = useNarrow();
   const plane = useMotionTemplate`rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`;
   const p3d = { transformStyle: "preserve-3d" };
 
@@ -159,28 +125,6 @@ export default function AppWheel() {
             );
           })}
         </svg>
-
-        {/* waitlist apps: small silhouettes on the rim */}
-        {WAITLIST.map((a, i) => {
-          // On phones the core icons are relatively larger, so only one logo per gap is shown, at its centre.
-          if (narrow && NARROW_HIDE.has(i)) return null;
-          const deg = narrow ? NARROW_DEG.at(i) : WAITLIST_DEG.at(i) ?? (360 / WAITLIST.length) * i;
-          return (
-            <div key={a.key} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ ...at(narrow ? 50 : RIM_R, deg), ...p3d }}>
-              <div style={{ ...upright, ...p3d }}>
-               <Billboard lift={6}>
-                <img
-                  src={`/logos/silhouette-${a.key}.webp`}
-                  alt={`${a.name}, on the waitlist`}
-                  title={`${a.name} · waitlist`}
-                  className="h-3.5 sm:h-5 w-auto max-w-[32px] sm:max-w-[60px] object-contain opacity-[0.3] hover:opacity-60 transition-opacity"
-                  draggable={false}
-                />
-               </Billboard>
-              </div>
-            </div>
-          );
-        })}
 
         {/* core apps at the spoke ends */}
         {CORE.map((c, i) => {
@@ -241,7 +185,7 @@ export default function AppWheel() {
      </motion.div>
 
       <p className="sr-only">
-        GUMA OS at the centre, connecting {CORE.length} core apps: {CORE.map((c) => (c.note ? `${c.label} (${c.note})` : c.label)).join(", ")}. On the waitlist: {WAITLIST.map((a) => a.name).join(", ")}.
+        GUMA OS at the centre, connecting {CORE.length} core apps: {CORE.map((c) => (c.note ? `${c.label} (${c.note})` : c.label)).join(", ")}.
       </p>
     </div>
     </TiltContext.Provider>

@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="GUMA OS mark"><defs><linearGradient id="pwD" x1="20" y1="20" x2="108" y2="108" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2BA8E0"/><stop offset="0.55" stop-color="#2BC2AE"/><stop offset="1" stop-color="#8DC63F"/></linearGradient></defs>
+  <path d="M94.64 89.71 A40 40 0 1 1 94.64 38.29" fill="none" stroke="url(#pwD)" stroke-width="17" stroke-linecap="round"/>
+  <path d="M64 64 H112" stroke="#FFFFFF" stroke-width="17" stroke-linecap="round"/></svg>

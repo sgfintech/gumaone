@@ -18,18 +18,35 @@ function HomeHero() {
       <div aria-hidden="true" className="absolute inset-0 bg-white/60 lg:bg-transparent lg:bg-gradient-to-r lg:from-white lg:from-[30%] lg:via-white/70 lg:via-[48%] lg:to-transparent" />
       <div className="relative max-w-7xl mx-auto px-6 pt-10 lg:pt-16 pb-20 lg:pb-28 grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
         <div className="lg:col-span-6">
+          {/* The product is the headline; Guma One is the company that builds it. */}
           <motion.h1 {...fade(0.04)} className="t-display lg:!text-[clamp(2.75rem,1.2rem+3vw,4.25rem)] max-w-[16ch]">
-            One system for the whole business.
+            <span className="block font-spartan tracking-[-0.01em] text-sunink">GUMA OS.</span>
+            <span className="block">One platform to run the whole business.</span>
           </motion.h1>
-          <motion.p {...fade(0.16)} className="mt-7 t-lead text-night max-w-[44ch]">
-            Guma One is building GUMA OS: eight apps for getting found, selling, getting paid, printing, delivery and business insight, designed to work as one system for Philippine small businesses. A business starts with the app it needs and adds the rest as it grows.
+          <motion.p {...fade(0.12)} className="mt-5 font-spartan font-bold text-[clamp(1.25rem,1rem+1vw,1.75rem)] leading-tight tracking-[-0.01em]">
+            <span className="text-night whitespace-nowrap">All-in-one.</span> <span className="text-leaf whitespace-nowrap">AI-engineered.</span> <span className="text-[#1D6FA3] whitespace-nowrap">Human-led.</span>
           </motion.p>
-          <motion.div {...fade(0.24)} className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <motion.p {...fade(0.18)} className="mt-4 t-lead text-night max-w-[42ch]">
+            The business optimization platform for Philippine small businesses: eight apps, from getting found to getting paid and delivered, built to run as one system. AI does the busywork. People stay accountable.
+          </motion.p>
+          <motion.dl {...fade(0.24)} className="mt-7 grid grid-cols-3 max-w-[30rem] divide-x divide-tone-3 rounded-2xl bg-white/80 ring-1 ring-tone-3">
+            {[
+              [String(PRODUCTS.filter((p) => p.stage === "live").length), "apps live today"],
+              [String(PRODUCTS.length), "apps, one platform"],
+              ["1.1M", "MSMEs in our first market"],
+            ].map(([n, label]) => (
+              <div key={label} className="px-4 py-3 flex flex-col-reverse justify-end">
+                <dt className="mt-1 text-[13px] leading-snug text-slate2">{label}</dt>
+                <dd className="font-spartan font-bold text-[clamp(1.5rem,1.2rem+1vw,2rem)] leading-none text-night">{n}</dd>
+              </div>
+            ))}
+          </motion.dl>
+          <motion.div {...fade(0.3)} className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
             <PrimaryLink to="/investors">See the investor case</PrimaryLink>
             <SecondaryLink to="/ecosystem">How GUMA OS works</SecondaryLink>
           </motion.div>
-          <motion.p {...fade(0.32)} className="mt-8 t-small text-slate2">
-            Starting with micro and small businesses in {COMPANY.beachhead}, from Porac, Pampanga.
+          <motion.p {...fade(0.36)} className="mt-8 t-small text-slate2">
+            GUMA OS is built by {COMPANY.brand} in Porac, Pampanga, starting with micro and small businesses in {COMPANY.beachhead} (MSME count: <a href={DTI_URL} target="_blank" rel="noopener" className="underline underline-offset-4">DTI, 2022</a>).
           </motion.p>
         </div>
         <div className="lg:col-span-6 relative">

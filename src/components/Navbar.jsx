@@ -45,13 +45,14 @@ export default function Navbar() {
 
   return (
     <header className={`fixed top-0 inset-x-0 z-50 bg-white transition-shadow duration-300 ${scrolled ? "shadow-[0_1px_0_rgba(16,24,40,0.06),0_8px_24px_-12px_rgba(16,24,40,0.18)]" : ""}`}>
-      {/* Brand line, on every page: what Guma One is, in one glance. */}
+      {/* Product line, on every page: what GUMA OS is, in one glance. Guma One is the company that builds it. */}
       <div className="bg-night text-white">
         <p className="max-w-7xl mx-auto px-4 h-10 flex items-center justify-center gap-x-2 text-[13px] sm:text-[15px] leading-none whitespace-nowrap overflow-hidden">
-          <span className="hidden sm:inline font-spartan font-bold tracking-[0.01em]">Guma One:</span>
+          <span className="font-spartan font-bold tracking-[0.01em]">GUMA OS:</span>
+          <span className="font-semibold text-white">All-in-one.</span>
           <span className="font-semibold text-sun-2">AI-engineered.</span>
           <span className="font-semibold text-[#7FD0F2]">Human-led.</span>
-          <span className="text-haze"><span className="sm:hidden">Business-optimized.</span><span className="hidden sm:inline">Business-optimized platform.</span></span>
+          <span className="hidden md:inline text-haze">Business optimization platform.</span>
         </p>
       </div>
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-6">

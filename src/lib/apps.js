@@ -264,7 +264,7 @@ export const APPS = [
     description: "One record of every payment a merchant receives across GUMA apps: GCash, Maya, QR Ph, bank transfer and cash on delivery, with down payments and payouts. Money moves only through licensed payment partners; GUMA does not hold customer funds.",
     status: "building",
     url: null,
-    image: "/logos/icon-gumapay.webp",
+    image: "/logos/icon-gumapay.svg",
     alt: "GumaPay logo",
     credit: "",
     gradient: "from-orange-500 to-blue-900",
@@ -380,14 +380,14 @@ export const MARQUEE_LOGOS = {
   `roles` drives the "What do you do?" filter on the home page.
 */
 export const CORE_APPS = [
-  { key: "gumakart", name: "Guma Kart", role: "Social commerce", icon: "/logos/icon-gumakart.webp", roles: ["sell"] },
-  { key: "gumaweb", name: "GumaWeb", role: "Digital business presence", icon: "/logos/icon-gumaweb.webp", roles: ["sell"] },
+  { key: "gumakart", name: "Guma Kart", role: "Social commerce", icon: "/logos/icon-gumakart.png", roles: ["sell"] },
+  { key: "gumaweb", name: "GumaWeb", role: "Digital business presence", icon: "/logos/icon-gumaweb.png", roles: ["sell"] },
   { key: "aistudio", name: "GumaAds", role: "AI video ads and posts", icon: "/logos/icon-gumaads.svg", roles: ["sell", "behind"] },
-  { key: "kuyaeddie", name: "Kuya Eddie", role: "Errands and services at home", icon: "/logos/icon-kuyaeddie.webp", roles: ["family"] },
-  { key: "printair", name: "PrintAir", role: "On-demand printing", icon: "/logos/icon-printair.webp", roles: ["sell"] },
-  { key: "gumapay", name: "GumaPay", role: "Payments and verification", icon: "/logos/icon-gumapay.webp", roles: ["sell", "behind"] },
+  { key: "kuyaeddie", name: "Kuya Eddie", role: "Errands and services at home", icon: "/logos/icon-kuyaeddie.png", roles: ["family"] },
+  { key: "printair", name: "PrintAir", role: "On-demand printing", icon: "/logos/icon-printair.png", roles: ["sell"] },
+  { key: "gumapay", name: "GumaPay", role: "Payments and verification", icon: "/logos/icon-gumapay.svg", roles: ["sell", "behind"] },
   { key: "gumapulse", name: "GumaPulse", role: "Business insights", icon: "/logos/icon-gumapulse.svg", roles: ["sell", "behind"] },
-  { key: "bayango", name: "BayanGo", role: "Delivery and fulfillment", icon: "/logos/icon-bayango.webp", roles: ["road", "behind"] },
+  { key: "bayango", name: "BayanGo", role: "Delivery and fulfillment", icon: "/logos/icon-bayango.png", roles: ["road", "behind"] },
 ];
 export const CORE_KEYS = new Set(CORE_APPS.map((c) => c.key));
 export const UPCOMING_APPS = APPS.filter((a) => !CORE_KEYS.has(a.key));

@@ -14,16 +14,24 @@ import { WAITLIST as WAITLIST_PAGES } from "@/lib/waitlist";
 
 /* Clockwise from the top, in the order a sale moves: sell, get paid, produce, deliver, serve, then the intelligence. */
 const CORE = [
-  { key: "gumakart", label: "Guma Kart", icon: "/logos/icon-gumakart.webp" },
-  { key: "gumapay", label: "GumaPay", icon: "/logos/icon-gumapay.webp" },
-  { key: "printair", label: "PrintAir", icon: "/logos/icon-printair.webp" },
-  { key: "bayango", label: "BayanGo", icon: "/logos/icon-bayango.webp" },
-  { key: "kuyaeddie", label: "Kuya Eddie", icon: "/logos/icon-kuyaeddie.webp" },
+  { key: "gumakart", label: "Guma Kart", icon: "/logos/icon-gumakart.png" },
+  { key: "gumapay", label: "GumaPay", icon: "/logos/icon-gumapay.svg" },
+  { key: "printair", label: "PrintAir", icon: "/logos/icon-printair.png" },
+  { key: "bayango", label: "BayanGo", icon: "/logos/icon-bayango.png" },
+  { key: "kuyaeddie", label: "Kuya Eddie", icon: "/logos/icon-kuyaeddie.png" },
   { key: "aistudio", label: "GumaAds", icon: "/logos/icon-gumaads.svg" },
   { key: "gumapulse", label: "GumaPulse", icon: "/logos/icon-gumapulse.svg" },
-  { key: "gumaweb", label: "GumaWeb", icon: "/logos/icon-gumaweb.webp" },
+  { key: "gumaweb", label: "GumaWeb", icon: "/logos/icon-gumaweb.png" },
 ];
 const CORE_KEYS = new Set(CORE.map((c) => c.key));
+
+/* The floating-icon look: a 3 px stacked edge (the "thickness"), then a soft drop shadow. drop-shadow follows the icon's own shape. */
+const FLOAT_3D = [
+  "drop-shadow(0 1px 0 rgba(15,47,81,0.28))",
+  "drop-shadow(0 1px 0 rgba(15,47,81,0.22))",
+  "drop-shadow(0 1px 0 rgba(15,47,81,0.16))",
+  "drop-shadow(0 9px 10px rgba(15,47,81,0.28))",
+].join(" ");
 const SILHOUETTES = new Set(["gumaprint", "rekta", "seafoodsgo", "farmmer", "abios", "gumadial", "gumalo", "rektafuel", "solarekta"]);
 const WAITLIST = APPS.filter((a) => !CORE_KEYS.has(a.key) && SILHOUETTES.has(a.key));
 
@@ -191,8 +199,16 @@ export default function AppWheel() {
                   transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1], delay: 0.4 + i * 0.05 }}
                   className="group flex flex-col items-center gap-1.5"
                 >
-                  <span className="ui-card flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white ring-1 ring-tone-2 transition-transform duration-200 group-hover:scale-[1.06] group-active:scale-[0.97]">
-                    <img src={c.icon} alt="" className="w-8 h-8 sm:w-11 sm:h-11 object-contain" draggable={false} />
+                  {/* Floating 3D icon: no tile. A stacked edge gives depth, a soft shadow lifts it, and it bobs over its own ground shadow. */}
+                  <span className="relative flex flex-col items-center transition-transform duration-200 group-hover:scale-[1.08] group-active:scale-[0.97]">
+                    <img
+                      src={c.icon}
+                      alt=""
+                      className="g1-bob w-12 h-12 sm:w-[68px] sm:h-[68px] object-contain"
+                      style={{ filter: FLOAT_3D, animationDelay: `${-i * 0.55}s` }}
+                      draggable={false}
+                    />
+                    <span aria-hidden="true" className="g1-bob-shadow -mt-0.5 h-1.5 w-7 sm:w-10 rounded-[50%] bg-night/25 blur-[3px]" style={{ animationDelay: `${-i * 0.55}s` }} />
                   </span>
                   <span className="hidden sm:block whitespace-nowrap rounded-full bg-white/90 px-2.5 py-0.5 text-[13px] font-semibold text-night">{c.label}</span>
                   {c.note && <span className="hidden sm:block -mt-0.5 whitespace-nowrap rounded-full bg-night px-2 py-px text-[10px] font-semibold tracking-[0.02em] text-[#D9F0B8]">{c.note}</span>}
@@ -215,9 +231,10 @@ export default function AppWheel() {
           className="relative flex flex-col items-center justify-center w-[104px] h-[104px] sm:w-[136px] sm:h-[136px] rounded-full bg-night text-white ring-4 ring-white"
         >
           {!reduce && <span className="absolute inset-0 rounded-full ring-2 ring-sun-2/60 g1-ripple" aria-hidden="true" />}
-          <span className="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white"><img src="/icon-192.png" alt="" className="w-6 h-6 sm:w-8 sm:h-8" /></span>
-          <span className="mt-1.5 font-spartan font-bold tracking-[0.02em] text-[15px] sm:text-[19px] leading-none">GUMA OS</span>
-          <span className="mt-1 text-[11px] sm:text-[13px] text-[#D9F0B8]">by Guma One</span>
+          {/* GUMA OS mark (Connected G) and the custom wordmark, versions drawn for dark backgrounds */}
+          <img src="/logos/guma-os-mark-dark.svg" alt="" className="w-9 h-9 sm:w-12 sm:h-12" draggable={false} />
+          <img src="/logos/guma-os-wordmark-dark.svg" alt="GUMA OS" className="mt-1.5 h-[11px] sm:h-[15px] w-auto" draggable={false} />
+          <span className="mt-1 text-[10px] sm:text-[12px] text-[#D9F0B8]">by Guma One</span>
         </motion.div>
        </Billboard>
       </div>

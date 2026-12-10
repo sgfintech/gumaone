@@ -300,8 +300,13 @@ html:has(.g1) { scrollbar-color: #B5CBDD #F2F7FA; }
 .g1-marquee { animation: g1-marquee 60s linear infinite; }
 .g1-marquee-wrap:hover .g1-marquee { animation-play-state: paused; }
 .g1-pulse::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; background: currentColor; animation: g1-pulse-ring 2.4s ease-out infinite; }
+/* Floating app icons in the hero wheel: a gentle bob, with the ground shadow shrinking as the icon rises. */
+@keyframes g1-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes g1-bob-shadow { 0%, 100% { transform: scaleX(1); opacity: 0.6; } 50% { transform: scaleX(0.78); opacity: 0.35; } }
+.g1-bob { animation: g1-bob 4.2s ease-in-out infinite; }
+.g1-bob-shadow { animation: g1-bob-shadow 4.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .g1-spin, .g1-spin-rev, .g1-float, .g1-marquee, .g1-pulse::after { animation: none; }
+  .g1-spin, .g1-spin-rev, .g1-float, .g1-marquee, .g1-pulse::after, .g1-bob, .g1-bob-shadow { animation: none; }
 }
 /* ---- Curiosity layer: dot field, flow lines, ripples, loop steps ---- */
 .g1-dotfield-base {

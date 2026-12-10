@@ -54,7 +54,7 @@ export const PRODUCTS = [
   {
     key: "gumaweb",
     name: "GumaWeb",
-    icon: "/logos/icon-gumaweb.webp",
+    icon: "/logos/icon-gumaweb.png",
     function: "Get found",
     purpose: "Digital business presence and customer acquisition.",
     customer: "Offline and under-digitised businesses with no website.",
@@ -66,7 +66,7 @@ export const PRODUCTS = [
   {
     key: "gumakart",
     name: "Guma Kart",
-    icon: "/logos/icon-gumakart.webp",
+    icon: "/logos/icon-gumakart.png",
     function: "Sell",
     purpose: "Social commerce and digital storefronts.",
     customer: "Social sellers and small merchants who take orders in Messenger, Viber and Facebook.",
@@ -78,7 +78,7 @@ export const PRODUCTS = [
   {
     key: "gumapay",
     name: "GumaPay",
-    icon: "/logos/icon-gumapay.webp",
+    icon: "/logos/icon-gumapay.svg",
     function: "Get paid",
     purpose: "Payments, verification and payouts.",
     customer: "Merchants paid by GCash, Maya, QR Ph, bank transfer and cash on delivery.",
@@ -90,7 +90,7 @@ export const PRODUCTS = [
   {
     key: "printair",
     name: "PrintAir",
-    icon: "/logos/icon-printair.webp",
+    icon: "/logos/icon-printair.png",
     function: "Produce",
     purpose: "On-demand printing commerce.",
     customer: "Businesses and organisations that need printing, and the print suppliers who serve them.",
@@ -102,7 +102,7 @@ export const PRODUCTS = [
   {
     key: "bayango",
     name: "BayanGo",
-    icon: "/logos/icon-bayango.webp",
+    icon: "/logos/icon-bayango.png",
     function: "Deliver",
     purpose: "Fulfillment and delivery coordination.",
     customer: "Merchants, riders and buyers outside the big-city delivery networks.",
@@ -114,7 +114,7 @@ export const PRODUCTS = [
   {
     key: "kuyaeddie",
     name: "Kuya Eddie",
-    icon: "/logos/icon-kuyaeddie.webp",
+    icon: "/logos/icon-kuyaeddie.png",
     function: "Bring in demand",
     purpose: "Pasuyo and Pabili: errands and purchases done for households.",
     customer: "Households who need errands, purchases and local services handled.",

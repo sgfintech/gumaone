@@ -41,6 +41,7 @@ export const FOUNDER = {
 export const STAGES = {
   market: { label: "In market", tone: "bg-leaf-soft text-leaf", note: "Publicly available and used by people outside the team." },
   live: { label: "Live · payments pending", tone: "bg-leaf-soft text-leaf", note: "Publicly usable today. Payments through a licensed gateway and business registration are being completed, so it is not yet earning revenue." },
+  mvp: { label: "MVP stage", tone: "bg-[#E1ECFB] text-night", note: "A working first version is built and being tested before public launch." },
   pilot: { label: "In pilot", tone: "bg-leaf-soft text-leaf", note: "Running with a limited, named pilot group." },
   development: { label: "In development", tone: "bg-tone-2 text-night", note: "Being built. Not yet generally usable." },
   planned: { label: "Planned", tone: "bg-white text-slate2 ring-1 ring-tone-3", note: "Designed, not yet built." },
@@ -60,7 +61,7 @@ export const PRODUCTS = [
     customer: "Offline and under-digitised businesses with no website.",
     problem: "Many small businesses cannot be found or trusted online, and building a site costs time and money they do not have.",
     osRole: "The acquisition wedge: a free business website that brings the owner into GUMA OS.",
-    stage: "development",
+    stage: "mvp",
     preview: null,
   },
   {
@@ -84,7 +85,7 @@ export const PRODUCTS = [
     customer: "Merchants paid by GCash, Maya, QR Ph, bank transfer and cash on delivery.",
     problem: "Payments are checked screenshot by screenshot, down payments are tracked by hand and cash on delivery is hard to reconcile.",
     osRole: "The money record of the ecosystem: every payment in one place. Money moves only through licensed payment partners; GUMA does not hold customer funds.",
-    stage: "development",
+    stage: "mvp",
     preview: null,
   },
   {
@@ -108,7 +109,7 @@ export const PRODUCTS = [
     customer: "Merchants, riders and buyers outside the big-city delivery networks.",
     problem: "Provincial deliveries are arranged by text with no tracking, quote or proof of delivery.",
     osRole: "Fulfillment: takes an order from any GUMA app to the buyer's door.",
-    stage: "development",
+    stage: "live",
     preview: "https://bayango.vercel.app",
   },
   {
@@ -132,7 +133,7 @@ export const PRODUCTS = [
     customer: "Owners who need ads and posts every week but cannot hire a marketer or a videographer.",
     problem: "One video ad means paying a videographer and an editor, so most small businesses post a few photos when they have time, or nothing.",
     osRole: "The marketing engine of GUMA OS: it builds ads from the products, prices and photos already in Guma Kart and GumaWeb, and it is the shared AI the other apps are designed to call on.",
-    stage: "development",
+    stage: "live",
     preview: null,
   },
   {
@@ -144,7 +145,7 @@ export const PRODUCTS = [
     customer: "Owners who want to know how the business is doing today without opening five apps.",
     problem: "Each tool keeps its own numbers, so the owner rarely sees the whole picture until it is too late.",
     osRole: "The owner's view of GUMA OS: reads sales, stock, payments and customers and flags what needs attention.",
-    stage: "development",
+    stage: "mvp",
     preview: null,
   },
 ];
@@ -154,14 +155,14 @@ export const productByKey = Object.fromEntries(PRODUCTS.map((p) => [p.key, p]));
 /* What exists today versus what the seed round is for. Used on /investors and the homepage. */
 export const STATUS_TODAY = {
   built: [
-    "Guma Kart, PrintAir and Kuya Eddie are live and publicly usable. Payments through a licensed gateway and business registration are being completed.",
-    "GumaWeb, GumaPay, BayanGo, GumaAds and GumaPulse in development.",
+    "Guma Kart, PrintAir, Kuya Eddie, BayanGo and GumaAds are live and publicly usable. Payments through a licensed gateway and business registration are being completed.",
+    "GumaWeb, GumaPay and GumaPulse are in the MVP stage: a working first version, being tested before public launch.",
     "A founder team with twelve years of print and online-selling operations in Pampanga.",
   ],
   notYet: [
     "One shared GUMA account across the apps.",
     "A shared wallet or payment system. Any payment or remittance feature will run through licensed partners.",
-    "Public launch of the five products still in development.",
+    "Public launch of the three products in the MVP stage.",
     "Verified revenue, merchant counts or pilot results to publish.",
   ],
 };

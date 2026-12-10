@@ -1,16 +1,18 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, ArrowUpRight, BellRing } from "lucide-react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { ArrowRight, ArrowUpRight, BellRing, Pause, Play } from "lucide-react";
+import { PRODUCTS } from "@/lib/company";
 
 /*
-  "One order's day": a scroll story that follows one ordinary order through GUMA OS.
+  "One order's day": an autoplaying story that follows one ordinary order through GUMA OS.
+  It plays by itself while on screen (see useAutoplay); the rail and dots let visitors jump.
 
-  Desktop: a pinned stage whose whole field changes colour with each step. The phone starts
+  Desktop: a stage whose whole field changes colour with each step. The phone starts
   in chat chaos (bubbles wobble, notifications pop, the unread count climbs), then one order
   card fills in as each app stamps its row. A route draws itself for the rider. A playful
   "owner's headache" meter drains as the work is handled, and a rail on the right fills with
-  the scroll. The story ends on the business model: one order, five apps, five revenue lines.
+  the story. The story ends on the business model: one order, five apps, five revenue lines.
   Phones: the same steps as coloured cards. Reduced motion: fades only, no travel or loops.
   It is an illustration of how GUMA OS is designed to work, and says so under the stage.
 */
@@ -260,17 +262,19 @@ function Finale({ reduce }) {
   );
 }
 
-function Rail({ stage, progress, dark }) {
-  const fill = useTransform(progress, [0, 1], [0, 1]);
+/* The step rail. Every step is a button, so the story can be jumped to any point. */
+function Rail({ stage, onPick, dark }) {
   return (
     <div className="relative h-[70%] max-h-[460px]">
       <span className={`absolute left-[7px] top-0 h-full w-0.5 rounded ${dark ? "bg-white/20" : "bg-white"}`} />
-      <motion.span className="absolute left-[7px] top-0 h-full w-0.5 origin-top rounded bg-sunink" style={{ scaleY: fill }} />
+      <motion.span className="absolute left-[7px] top-0 h-full w-0.5 origin-top rounded bg-sunink" initial={false} animate={{ scaleY: stage / (STEPS.length - 1) }} transition={{ duration: 0.5, ease: EASE }} />
       <ol className="relative flex h-full flex-col justify-between">
         {STEPS.map((s, i) => (
-          <li key={s.key} className="flex items-center gap-3" aria-current={i === stage ? "step" : undefined}>
-            <span className={`size-4 shrink-0 rounded-full transition-colors duration-300 ${i <= stage ? "bg-sunink" : dark ? "bg-night-2" : "bg-white"}`} />
-            <span className={`whitespace-nowrap text-[13px] font-semibold transition-colors duration-300 ${i === stage ? (dark ? "text-white" : "text-night") : dark ? "text-haze" : "text-slate2"}`}>{s.label}</span>
+          <li key={s.key}>
+            <button type="button" onClick={() => onPick(i)} aria-current={i === stage ? "step" : undefined} className="group flex items-center gap-3 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sunink">
+              <span className={`size-4 shrink-0 rounded-full transition-[background-color,transform] duration-300 group-hover:scale-125 ${i <= stage ? "bg-sunink" : dark ? "bg-night-2" : "bg-white"}`} />
+              <span className={`whitespace-nowrap text-[13px] font-semibold transition-colors duration-300 ${i === stage ? (dark ? "text-white" : "text-night") : dark ? "text-haze group-hover:text-white" : "text-slate2 group-hover:text-night"}`}>{s.label}</span>
+            </button>
           </li>
         ))}
       </ol>
@@ -278,23 +282,83 @@ function Rail({ stage, progress, dark }) {
   );
 }
 
+/* How long each step stays before the story moves on (ms). The opening chaos and the revenue finale get longer. */
+const HOLD = { chaos: 5200, payoff: 8500 };
+const holdFor = (key) => HOLD[key] ?? 4400;
+
+/*
+  Autoplay: the story plays by itself while it is on screen, and pauses when it scrolls away,
+  while the visitor hovers or tabs into it, or when they press pause. Reduced motion: no autoplay;
+  the visitor steps through it. Any manual pick restarts that step's timer.
+*/
+function useAutoplay(ref, reduce) {
+  const [stage, setStage] = useState(0);
+  const [held, setHeld] = useState(false); // hover or keyboard focus inside
+  const [paused, setPaused] = useState(false); // the pause button
+  const inView = useInView(ref, { amount: 0.35 });
+  const playing = !reduce && inView && !held && !paused;
+  useEffect(() => {
+    if (!playing) return undefined;
+    const id = setTimeout(() => setStage((s) => (s + 1) % STEPS.length), holdFor(STEPS[stage].key));
+    return () => clearTimeout(id);
+  }, [stage, playing]);
+  // start from the top each time the story comes back on screen
+  const wasInView = useRef(false);
+  useEffect(() => {
+    if (inView && !wasInView.current) setStage(0);
+    wasInView.current = inView;
+  }, [inView]);
+  const holdProps = {
+    onMouseEnter: () => setHeld(true),
+    onMouseLeave: () => setHeld(false),
+    onFocus: () => setHeld(true),
+    onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHeld(false); },
+  };
+  return { stage, setStage, playing, paused, setPaused, holdProps };
+}
+
+/* The thin bar that fills while a step is showing, so visitors can see the story is moving. */
+function StepTimer({ stage, playing, dark }) {
+  return (
+    <div className={`h-1 overflow-hidden rounded-full ${dark ? "bg-white/15" : "bg-white/70"}`} aria-hidden="true">
+      {playing && (
+        <motion.div key={stage} className="h-full origin-left rounded-full bg-sunink" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: holdFor(STEPS[stage].key) / 1000, ease: "linear" }} />
+      )}
+    </div>
+  );
+}
+
+function PlayPause({ paused, setPaused, reduce, dark }) {
+  if (reduce) return null;
+  const Icon = paused ? Play : Pause;
+  return (
+    <button type="button" onClick={() => setPaused((p) => !p)} aria-label={paused ? "Play the order story" : "Pause the order story"}
+      className={`inline-flex size-9 shrink-0 items-center justify-center rounded-full transition-colors duration-200 ${dark ? "bg-white/15 text-white hover:bg-white/25" : "bg-white text-night hover:bg-night hover:text-white"}`}>
+      <Icon size={16} aria-hidden="true" />
+    </button>
+  );
+}
+
+/* The small print: built from the product register, so it always matches the stages shown elsewhere. */
+function listNames(names) {
+  return names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+}
+
 export default function OrderStory() {
   const ref = useRef(null);
   const reduce = useReducedMotion();
-  const [stage, setStage] = useState(0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  useMotionValueEvent(scrollYProgress, "change", (v) => {
-    setStage(Math.max(0, Math.min(STEPS.length - 1, Math.floor(v * STEPS.length * 0.999))));
-  });
+  const { stage, setStage, playing, paused, setPaused, holdProps } = useAutoplay(ref, reduce);
   const step = STEPS[stage];
   const dark = step.key === "payoff";
+  const live = PRODUCTS.filter((p) => p.stage === "live").map((p) => p.name);
+  const mvp = PRODUCTS.filter((p) => p.stage === "mvp").map((p) => p.name);
 
   return (
-    <>
-      {/* Desktop: a pinned stage driven by scroll */}
-      <div ref={ref} className="relative mt-12 hidden lg:block" style={{ height: `${STEPS.length * 75}vh` }}>
+    <div ref={ref} {...holdProps}>
+      {/* Desktop: a stage that plays the order through by itself */}
+      <div className="relative mt-12 hidden lg:block">
         <motion.div
-          className="sticky top-[140px] grid h-[calc(100vh-170px)] min-h-[600px] grid-cols-12 items-center gap-8 overflow-hidden rounded-[36px] px-10"
+          className="relative grid h-[660px] grid-cols-12 items-center gap-8 overflow-hidden rounded-[36px] px-10 pt-6 pb-16"
           initial={false}
           animate={{ backgroundColor: step.bg }}
           transition={{ duration: 0.5, ease: EASE }}
@@ -319,58 +383,84 @@ export default function OrderStory() {
                 <h3 className="mt-4 font-spartan font-bold tracking-[-0.025em] leading-[1.02] text-[clamp(2.5rem,1.2rem+2.8vw,4.25rem)] max-w-[15ch]">{step.title}</h3>
                 <p className={`mt-5 t-lead max-w-[42ch] ${dark ? "text-haze" : "text-night/80"}`}>{step.body}</p>
                 {dark && <Finale reduce={reduce} />}
-                {step.key === "chaos" && <p className="mt-6 font-semibold">Scroll, and watch GUMA OS sort it out.</p>}
+                {step.key === "chaos" && <p className="mt-6 font-semibold">Watch GUMA OS sort it out.</p>}
               </motion.div>
             </AnimatePresence>
             {!dark && <div className="mt-10"><Headache value={step.headache} /></div>}
           </div>
           <div className="col-span-1 flex h-full items-center">
-            <Rail stage={stage} progress={scrollYProgress} dark={dark} />
+            <Rail stage={stage} onPick={setStage} dark={dark} />
+          </div>
+          {/* controls along the bottom edge of the stage */}
+          <div className="absolute inset-x-10 bottom-6 flex items-center gap-4">
+            <PlayPause paused={paused} setPaused={setPaused} reduce={reduce} dark={dark} />
+            <div className="flex-1"><StepTimer stage={stage} playing={playing} dark={dark} /></div>
+            <span className={`t-small tabular-nums ${dark ? "text-haze" : "text-night/70"}`}>{stage + 1} / {STEPS.length}</span>
           </div>
         </motion.div>
       </div>
 
-      {/* Phones and tablets: the same story as coloured cards */}
-      <ol className="mt-10 space-y-4 lg:hidden">
-        {STEPS.map((s, i) => (
-          <motion.li
-            key={s.key}
-            className={`rounded-[28px] p-6 ${s.key === "payoff" ? "text-white" : "text-night"}`}
-            style={{ backgroundColor: s.bg }}
-            initial={reduce ? false : { opacity: 0, transform: "translateY(28px) scale(0.98)" }}
-            whileInView={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5, ease: EASE }}
-          >
-            {s.key === "chaos" && (
-              <div className="mb-5 space-y-2" aria-hidden="true">
-                {CHATS.slice(0, 4).map((c, j) => (
-                  <motion.div key={j} style={{ rotate: c.r / 2 }} animate={reduce ? undefined : { rotate: [c.r / 2, c.r / 2 + 2, c.r / 2] }} transition={{ duration: 1.8 + j * 0.2, repeat: Infinity, ease: "easeInOut" }}>
-                    <Bubble c={c} />
-                  </motion.div>
+      {/* Phones and tablets: the same story, one card at a time, playing by itself */}
+      <div className="mt-10 lg:hidden">
+        <motion.div
+          // fixed to the tallest step (the revenue finale) so the page below never jumps as the story plays
+          className={`relative min-h-[720px] sm:min-h-[680px] overflow-hidden rounded-[28px] p-6 pb-24 ${dark ? "text-white" : "text-night"}`}
+          initial={false}
+          animate={{ backgroundColor: step.bg }}
+          transition={{ duration: 0.5, ease: EASE }}
+        >
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={step.key}
+              initial={reduce ? { opacity: 0 } : { opacity: 0, transform: "translateX(24px)" }}
+              animate={{ opacity: 1, transform: "translateX(0px)" }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, transform: "translateX(-24px)" }}
+              transition={{ duration: 0.3, ease: EASE }}
+            >
+              {step.key === "chaos" && (
+                <div className="mb-5 space-y-2" aria-hidden="true">
+                  {CHATS.slice(0, 4).map((c, j) => (
+                    <motion.div key={j} style={{ rotate: c.r / 2 }} animate={reduce ? undefined : { rotate: [c.r / 2, c.r / 2 + 2, c.r / 2] }} transition={{ duration: 1.8 + j * 0.2, repeat: Infinity, ease: "easeInOut" }}>
+                      <Bubble c={c} />
+                    </motion.div>
+                  ))}
+                </div>
+              )}
+              {step.app && (
+                <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 font-spartan font-bold text-night">
+                  <img src={step.icon} alt="" width={22} height={22} className="size-[22px] object-contain" />{step.app}
+                </p>
+              )}
+              <h3 className="mt-3 font-spartan font-bold text-[1.85rem] leading-tight">{step.title}</h3>
+              <p className={`mt-2 ${dark ? "text-haze" : "text-night/80"}`}>{step.body}</p>
+              {step.row && (
+                <p className="mt-4 inline-flex rounded-full bg-white px-3 py-1.5 text-[14px] font-semibold text-night">{step.row[0]}: {step.row[1]}</p>
+              )}
+              {!dark && <div className="mt-5"><Headache value={step.headache} /></div>}
+              {dark && <Finale reduce={reduce} />}
+            </motion.div>
+          </AnimatePresence>
+          {/* step dots, timer and pause */}
+          <div className="absolute inset-x-6 bottom-5 space-y-3">
+            <StepTimer stage={stage} playing={playing} dark={dark} />
+            <div className="flex items-center justify-between gap-3">
+              <ol className="flex items-center gap-1.5">
+                {STEPS.map((s, i) => (
+                  <li key={s.key}>
+                    <button type="button" onClick={() => setStage(i)} aria-label={`Step ${i + 1}: ${s.label}`} aria-current={i === stage ? "step" : undefined}
+                      className={`block h-2.5 rounded-full transition-[width,background-color] duration-300 ${i === stage ? "w-6 bg-sunink" : dark ? "w-2.5 bg-white/30" : "w-2.5 bg-white"}`} />
+                  </li>
                 ))}
-              </div>
-            )}
-            {s.app && (
-              <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 font-spartan font-bold text-night">
-                <img src={s.icon} alt="" width={22} height={22} className="size-[22px] object-contain" />{s.app}
-              </p>
-            )}
-            <h3 className="mt-3 font-spartan font-bold text-[1.85rem] leading-tight">{s.title}</h3>
-            <p className={`mt-2 ${s.key === "payoff" ? "text-haze" : "text-night/80"}`}>{s.body}</p>
-            {s.row && (
-              <p className="mt-4 inline-flex rounded-full bg-white px-3 py-1.5 text-[14px] font-semibold text-night">{s.row[0]}: {s.row[1]}</p>
-            )}
-            {s.key !== "payoff" && <div className="mt-5"><Headache value={s.headache} /></div>}
-            {s.key === "payoff" && <Finale reduce={reduce} />}
-            {i === 0 && <p className="mt-4 font-semibold">Keep scrolling.</p>}
-          </motion.li>
-        ))}
-      </ol>
+              </ol>
+              <PlayPause paused={paused} setPaused={setPaused} reduce={reduce} dark={dark} />
+            </div>
+          </div>
+        </motion.div>
+      </div>
 
       <p className="mt-6 t-small text-slate2 max-w-[70ch]">
-        An illustration of how GUMA OS is designed to work, with a sample order. Guma Kart, PrintAir and Kuya Eddie are live today; GumaPay, BayanGo and GumaPulse are in development, and the connections between the apps are being built.
+        An illustration of how GUMA OS is designed to work, with a sample order. {listNames(live)} {live.length === 1 ? "is" : "are"} live today; {listNames(mvp)} {mvp.length === 1 ? "is" : "are"} in the MVP stage, and the connections between the apps are being built.
       </p>
-    </>
+    </div>
   );
 }

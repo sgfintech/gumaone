@@ -132,7 +132,7 @@ export const APPS = [
     tagline: "Local delivery infrastructure beyond big cities.",
     description: "Affordable local delivery for merchants, riders and households outside the big cities, so a seller in Porac can reach a buyer in the next town.",
 
-    status: "building",
+    status: "live",
     url: "https://bayango.vercel.app", // bayango.guma.one has no DNS record yet (checked 9 Dec 2026)
     image: "/logos/bayango-logo-lockup.png",
     alt: "Delivery rider passing a flower shop in Manila",
@@ -246,7 +246,7 @@ export const APPS = [
     tagline: "Video ads and posts from one prompt.",
     description: "Type one line about what you want to sell. GumaAds is built to turn it into a short video ad and a week of posts, made from your own products, prices and photos. You approve everything before it goes out.",
 
-    status: "building",
+    status: "live",
     url: null,
     image: "/logos/aistudio.png",
     alt: "Glowing blue optical fibres",

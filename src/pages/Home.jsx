@@ -8,6 +8,7 @@ import { PageShell, Section, StageBadge, PrimaryLink, SecondaryLink, InvestorCta
 import EcosystemFlow from "@/components/site/EcosystemFlow";
 import OrderStory from "@/components/home/OrderStory";
 import { COMPANY, PRODUCTS, STATUS_TODAY, DTI_URL } from "@/lib/company";
+import { APPS, MARQUEE_LOGOS, STATUS as APP_STATUS } from "@/lib/apps";
 
 const EASE = [0.23, 1, 0.32, 1];
 const fade = (d) => ({ initial: { opacity: 0, transform: "translateY(12px)" }, animate: { opacity: 1, transform: "translateY(0px)" }, transition: { delay: d * 0.75, duration: 0.6, ease: EASE } });
@@ -32,7 +33,7 @@ function HomeHero() {
           <motion.dl {...fade(0.24)} className="mt-7 grid grid-cols-3 max-w-[30rem] divide-x divide-tone-3 rounded-2xl bg-white/80 ring-1 ring-tone-3">
             {[
               [String(PRODUCTS.filter((p) => p.stage === "live").length), "apps live today"],
-              [String(PRODUCTS.length), "apps, one platform"],
+              [String(PRODUCTS.filter((p) => p.stage === "mvp").length), "apps in MVP stage"],
               ["1.1M", "MSMEs in our first market"],
             ].map(([n, label]) => (
               <div key={label} className="px-4 py-3 flex flex-col-reverse justify-end">
@@ -212,9 +213,47 @@ function Status() {
       </div>
       <ul className="mt-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {PRODUCTS.map((p) => (
-          <li key={p.key} className="flex items-center justify-between gap-3 rounded-2xl ring-1 ring-tone-3 px-4 py-3">
-            <span className="flex items-center gap-3 font-semibold"><img src={p.icon} alt="" className="w-8 h-8 rounded-lg" loading="lazy" />{p.name}</span>
+          <li key={p.key} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-2xl ring-1 ring-tone-3 px-4 py-3">
+            <span className="flex items-center gap-3 font-semibold whitespace-nowrap"><img src={p.icon} alt="" className="w-8 h-8 object-contain" loading="lazy" />{p.name}</span>
             <StageBadge stage={p.stage} className="!text-[13px] !px-2" />
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+/* Apps planned to plug into GUMA OS after the eight core apps. Shown here, not on the hero wheel. */
+const NEXT_KEYS = ["gumaprint", "gumadial", "abios", "rektafuel", "solarekta", "rekta", "seafoodsgo", "farmmer", "gumalo"];
+
+function NextApps() {
+  const next = NEXT_KEYS.map((k) => APPS.find((a) => a.key === k)).filter(Boolean);
+  return (
+    <Section
+      id="next"
+      eyebrow="On the waitlist"
+      title="Next on GUMA OS."
+      lead={`${next.length} more apps are designed to plug into GUMA OS once the core is proven. They are in development or planned, not yet available.`}
+    >
+      <ul className="mt-12 grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-3 gap-3">
+        {next.map((a) => (
+          <li key={a.key}>
+            <Link
+              to={`/apps/${a.key}`}
+              className="group flex h-full flex-col gap-4 rounded-[20px] bg-tone p-5 ring-1 ring-tone-3 transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-14px_rgba(15,47,81,0.35)]"
+            >
+              <span className="flex h-10 items-center">
+                {MARQUEE_LOGOS[a.key] ? (
+                  <img src={MARQUEE_LOGOS[a.key]} alt={a.name} loading="lazy" className="max-h-10 w-auto max-w-[180px] object-contain object-left" />
+                ) : (
+                  <span className="font-semibold">{a.name}</span>
+                )}
+              </span>
+              <span className="mt-auto flex flex-wrap items-center justify-between gap-2">
+                <span className="t-small text-slate2">{a.categoryLabel}</span>
+                <span className="rounded-full bg-white px-2.5 py-0.5 text-[12px] font-semibold text-night">{APP_STATUS[a.status]?.label}</span>
+              </span>
+            </Link>
           </li>
         ))}
       </ul>
@@ -280,6 +319,7 @@ export default function Home() {
       <Ecosystem />
       <Opportunity />
       <Status />
+      <NextApps />
       <Founder />
       <InvestorCta />
       <Merchants />

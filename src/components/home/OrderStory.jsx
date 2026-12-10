@@ -1,48 +1,70 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, BellRing, Pause, Play, RotateCcw } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BellRing, Check, Pause, Play, RotateCcw, Send } from "lucide-react";
 import { PRODUCTS } from "@/lib/company";
+import { APPS, STATUS as APP_STATUS } from "@/lib/apps";
 
 /*
   "Liza's day": an autoplaying story that follows a small shop owner's day and business cycle
-  through GUMA OS: check the business, promote, sell, get paid, deliver right away, restock
-  supplies when they run low, learn what worked, and go again. Products are made and packed
-  before they sell; PrintAir supplies printed cups, labels and boxes in bulk, never per order.
+  through GUMA OS: the morning briefing, counter sales, an ad, an online order paid and sent out
+  right away, a sell-out handled, what the week taught her, and the customers brought back.
+  Products are made and packed before they sell; PrintAir supplies printed cups in bulk, never per order.
+  Veyron POS (counter) and Guma Kart (online) write to one customer record and one stock count.
+  GumaChat is the one inbox, and its AI agent drafts the follow-ups that Liza approves before they go.
   It plays by itself while on screen (see useAutoplay); the rail and dots let visitors jump.
 
-  Desktop: a stage whose whole field changes colour with each step. The phone starts
-  in chat chaos (bubbles wobble, notifications pop, the unread count climbs), then the shop's
-  "today" card stamps a row as each app does its job. A route draws itself for the rider. A playful
-  "owner's headache" meter drains as the work is handled, and a rail on the right fills with
-  the cycle. The story ends on the business model: one shop, six apps, six revenue lines.
-  Phones: the same steps as coloured cards. Reduced motion: fades only, no travel or loops.
-  It is an illustration of how GUMA OS is designed to work, and says so under the stage.
+  Desktop: a stage whose whole field changes colour with each step. The phone starts in chat chaos
+  (bubbles wobble, notifications pop, the unread count climbs), then the shop's "today" card shows
+  Veyron's stock count falling with every sale and stamps a row as each app does its job. A route draws
+  itself for the rider; the agent's drafts are sent with one tap. A playful "owner's headache" meter drains
+  as the work is handled, and a rail on the right fills with the cycle. The story ends on the business
+  model: one shop, seven revenue lines. Phones: the same steps as coloured cards. Reduced motion: fades
+  only, no travel or loops. It is an illustration of how GUMA OS is designed to work, and says so under the stage.
 */
 const EASE = [0.23, 1, 0.32, 1];
 const POP = { type: "spring", stiffness: 420, damping: 22 };
 
+const ICON = {
+  pulse: "/logos/icon-gumapulse.svg", veyron: "/logos/icon-veyron.png", ads: "/logos/icon-gumaads.svg",
+  kart: "/logos/icon-gumakart.png", pay: "/logos/icon-gumapay.svg", bayango: "/logos/icon-bayango.png",
+  printair: "/logos/icon-printair.png", chat: "/logos/icon-gumachat.svg",
+};
+
+/* `stock` is Veyron's count after the step: printed cups, pearls (kg) and wintermelon (cups' worth). */
 const STEPS = [
-  { key: "chaos", label: "Today", bg: "#FCE4DF", title: "This is a normal day.", body: "Orders arrive by chat, payments by screenshot, riders by text. Cups and labels run out without warning. Liza keeps the rest in her head.", headache: 100 },
-  { key: "morning", label: "Morning", bg: "#E4EEF8", app: "GumaPulse", icon: "/logos/icon-gumapulse.svg", title: "Start the day knowing.", body: "Before the shop opens, GumaPulse shows yesterday's sales, today's orders and what is running low.", row: ["Today", "3 orders waiting · cups low"], pill: "Opening", headache: 85 },
-  { key: "gumaads", label: "Promote", bg: "#FFF0D4", app: "GumaAds", icon: "/logos/icon-gumaads.svg", title: "One prompt, a payday ad.", body: "“Buy 2, payday weekend” becomes a short video for Facebook and TikTok, made from the menu already in Guma Kart.", row: ["Ad", "Payday promo posted"], pill: "Promo live", headache: 72 },
-  { key: "gumakart", label: "Ordered", bg: "#DDF0EC", app: "Guma Kart", icon: "/logos/icon-gumakart.png", title: "Ana orders from the ad.", body: "Guma Kart turns her chat into an order: what, how many and where.", row: ["Order", "2 milk tea, large"], pill: "New order", headache: 58 },
-  { key: "gumapay", label: "Paid", bg: "#E1ECFB", app: "GumaPay", icon: "/logos/icon-gumapay.svg", title: "Paid, and matched.", body: "GumaPay links the GCash payment to the order. Nobody scrolls back for the screenshot.", row: ["Paid", "₱240 by GCash"], pill: "Paid", headache: 45 },
-  { key: "bayango", label: "Delivered", bg: "#E6F2D6", app: "BayanGo", icon: "/logos/icon-bayango.png", title: "Out the door right away.", body: "The milk tea is already made and sealed. Once it is paid, BayanGo books a local rider, and Ana can watch it come down the road.", row: ["Delivery", "Rider booked · Porac"], pill: "On the way", headache: 32 },
-  { key: "printair", label: "Restock", bg: "#FBE3EE", app: "PrintAir", icon: "/logos/icon-printair.png", title: "Running low? Reorder.", body: "Printed cups, labels and boxes are bought in bulk, not per order. When they run low, Liza reorders on PrintAir before the weekend rush.", row: ["Supplies", "500 printed cups ordered"], pill: "Restocking", headache: 20 },
-  { key: "learn", label: "Learn", bg: "#D9F1EE", app: "GumaPulse", icon: "/logos/icon-gumapulse.svg", title: "See what worked. Go again.", body: "GumaPulse shows the payday ad brought in 38 orders and that Ana reorders on Fridays. Liza knows when to restock and when to advertise next.", row: ["Insight", "Payday ad, 38 orders"], pill: "Week review", headache: 8 },
-  { key: "payoff", label: "Revenue", bg: "#0F2F51", title: "One shop. Six revenue lines.", body: "Every turn of the cycle earns for GUMA OS, and every new app adds another line.", headache: 0 },
+  { key: "chaos", label: "Today", bg: "#FCE4DF", title: "This is a normal day.", body: "Orders arrive by chat, payments by screenshot, riders by text. Stock runs out without warning, and who bought what lives in Liza's head.", headache: 100 },
+  { key: "morning", label: "Morning", bg: "#E4EEF8", app: "GumaPulse", icon: ICON.pulse, title: "Start the day knowing.", body: "Before the shop opens, a GumaPulse briefing lands in GumaChat: yesterday's sales, today's orders, what is running low and which regulars have gone quiet.", rows: [["Briefing", "3 orders · 31 regulars quiet"]], pill: "Opening", headache: 88, stock: [120, 3, 18] },
+  { key: "counter", label: "Counter", bg: "#E9E6F7", app: "Veyron POS", icon: ICON.veyron, title: "Counter or online, one count.", body: "A walk-in pays at the stall. Veyron POS rings it up, takes it off the stock count and saves the sale to her customer card by phone number.", rows: [["Sale", "Walk-in ₱130 · card saved"]], pill: "Counter open", headache: 76, stock: [112, 2.8, 12] },
+  { key: "gumaads", label: "Promote", bg: "#FFF0D4", app: "GumaAds", icon: ICON.ads, title: "One prompt, a payday ad.", body: "“Buy 2, payday weekend” becomes a short video for Facebook and TikTok, made from the menu already in Guma Kart. It brings in new customers.", rows: [["Ad", "Payday promo posted"]], pill: "Promo live", headache: 66, stock: [112, 2.8, 12] },
+  { key: "order", label: "Ordered", bg: "#DDF0EC", app: "Guma Kart", icon: ICON.kart, also: ["GumaPay", ICON.pay], title: "Ana orders, and pays.", body: "Ana orders from the ad. She has bought six times, so Guma Kart already knows her usual: wintermelon, less sugar. GumaPay matches her GCash payment to the order.", rows: [["Order", "Ana's usual ×2"], ["Paid", "₱240 GCash · matched", "GumaPay", ICON.pay]], pill: "Paid", headache: 54, stock: [110, 2.7, 10] },
+  { key: "bayango", label: "Delivered", bg: "#E6F2D6", app: "BayanGo", icon: ICON.bayango, title: "Out the door right away.", body: "It is already made and sealed, so it goes straight out. The rider's “Saan po pick-up?” lands in GumaChat, not in another app, and Ana watches it come down the road.", rows: [["Delivery", "Rider booked · Porac"]], pill: "On the way", headache: 42, stock: [110, 2.7, 10] },
+  { key: "soldout", label: "Sold out", bg: "#FBE3EE", app: "Veyron POS", icon: ICON.veyron, also: ["PrintAir", ICON.printair], title: "Sold out, nobody let down.", body: "Wintermelon runs out at 3 pm. Veyron hides it from the shop so nobody orders what Liza cannot make, and 9 customers tap “notify me”. Printed cups are low too, so she reorders 500 in bulk on PrintAir.", rows: [["Stock", "Wintermelon sold out · 9 waiting"], ["Supplies", "500 printed cups ordered", "PrintAir", ICON.printair]], pill: "Sold out", headache: 30, stock: [24, 1.6, 0] },
+  { key: "learn", label: "Learn", bg: "#D9F1EE", app: "GumaPulse", icon: ICON.pulse, title: "See what worked.", body: "The payday ad brought in 38 orders. Wintermelon sold out by 3 pm three days running, so Veyron's reorder list asks her supplier for more. And 31 regulars have not ordered in two weeks.", rows: [["Insight", "Ad: 38 orders · make more wintermelon"]], pill: "Week review", headache: 18, stock: [24, 1.6, 0] },
+  { key: "reconnect", label: "Reconnect", bg: "#DCEBFA", app: "GumaChat", icon: ICON.chat, title: "Bring them back.", body: "The GumaChat agent reads each customer's history and drafts the follow-ups. Liza checks them and taps Send once. Only customers who opted in get them, and the replies land in the same chat.", rows: [["Sent", "3 messages · 6 replies so far"]], pill: "Replies coming in", headache: 6, stock: [524, 4, 30] },
+  { key: "payoff", label: "Revenue", bg: "#0F2F51", title: "One shop. Seven revenue lines.", body: "Every turn of the cycle earns for GUMA OS. GumaAds brings new customers, GumaChat brings them back, and every new app adds another line.", headache: 0 },
 ];
 const APP_STEPS = STEPS.filter((s) => s.app);
 const DELIVERY = STEPS.findIndex((s) => s.key === "bayango");
+const RECONNECT = STEPS.findIndex((s) => s.key === "reconnect");
 /* The finale: one tile per app, in the order the money comes in over a cycle. */
 const REVENUE = [
-  ["gumakart", "Store plan"], ["gumapay", "Payment fee"], ["bayango", "Delivery fee"],
-  ["printair", "Supply orders"], ["gumaads", "Ads plan"], ["learn", "Insights plan"],
-].map(([key, label]) => ({ ...STEPS.find((s) => s.key === key), label }));
-/* The phone card shows the latest rows only (fewer while the rider's route is drawn), so it never runs off the screen. */
+  ["Store plan", "Guma Kart", ICON.kart], ["POS plan", "Veyron POS", ICON.veyron], ["Payment fee", "GumaPay", ICON.pay],
+  ["Delivery fee", "BayanGo", ICON.bayango], ["Supply orders", "PrintAir", ICON.printair], ["Ads plan", "GumaAds", ICON.ads],
+  ["Chat + insights", "GumaChat", ICON.chat],
+].map(([label, app, icon]) => ({ label, app, icon }));
+/* The phone card shows the latest rows only (fewer while the route or the drafts show), so it never runs off the screen. */
 const CARD_ROWS = 4;
 const CARD_ROWS_WITH_ROUTE = 3;
+const CARD_ROWS_WITH_DRAFTS = 1;
+/* The agent's drafts on the reconnect step: the message, and who gets it. */
+const DRAFTS = [
+  ["“Wintermelon's back!”", "9 who asked"],
+  ["“Payday: buy 2, save ₱30”", "40 payday regulars"],
+  ["“Miss you! Free pearls on us”", "31 quiet regulars"],
+];
+/* Every row the card can show, in story order, with the app that stamped it. */
+const ALL_ROWS = APP_STEPS.flatMap((s) => s.rows.map(([label, text, app, icon], i) => ({ id: `${s.key}-${i}`, step: s.key, label, text, app: app ?? s.app, icon: icon ?? s.icon })));
 
 const CHATS = [
   { who: "Ana", text: "Ate, 2 milk tea po, large", x: "5%", y: "16%", r: -4 },
@@ -93,6 +115,39 @@ function useTicker(active, reduce, every, max) {
   return n;
 }
 
+/* Veyron's live stock count on the card: it falls with every sale, counter or online, and fills on restock. */
+const STOCK_ITEMS = [
+  { name: "Cups", max: 160, show: (v) => `${v}` },
+  { name: "Pearls", max: 4, show: (v) => `${v.toFixed(1)} kg` },
+  { name: "Wintermelon", max: 30, show: (v) => (v ? `${v}` : "Sold out") },
+];
+function Stock({ values }) {
+  return (
+    <div className="mt-3 rounded-2xl bg-tone px-3 py-2.5">
+      <p className="flex items-center gap-1.5 text-[11px] font-bold text-slate2">
+        <img src={ICON.veyron} alt="" width={14} height={14} className="size-3.5 object-contain" />Stock · Veyron POS
+      </p>
+      <div className="mt-1.5 grid grid-cols-[0.8fr_1fr_1.35fr] gap-2">
+        {STOCK_ITEMS.map((it, i) => {
+          const v = values[i];
+          const out = v === 0;
+          return (
+            <div key={it.name} className="min-w-0">
+              <p className="truncate text-[10.5px] font-semibold text-slate2">{it.name}</p>
+              <p className={`text-[13px] font-bold tabular-nums leading-tight ${out ? "text-[#C8343A]" : "text-night"}`}>{it.show(v)}</p>
+              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white">
+                <motion.div className="h-full w-full origin-left rounded-full" initial={false}
+                  animate={{ scaleX: Math.min(1, v / it.max), backgroundColor: v / it.max < 0.25 ? "#E5484D" : "#016F65" }}
+                  transition={{ duration: 0.7, ease: EASE }} />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 /* Shown on the delivery step only: the rider sets off from the shop and arrives at Ana's. */
 function Route({ reduce }) {
   const d = "M18 52 C 70 52, 70 14, 130 18 S 200 50, 262 26";
@@ -132,12 +187,49 @@ function Scooter() {
   );
 }
 
+/* Shown on the reconnect step only: the agent's drafts appear, then Liza taps Send once. */
+function Drafts({ reduce }) {
+  const [sent, setSent] = useState(!!reduce);
+  useEffect(() => {
+    if (reduce) return undefined;
+    const id = setTimeout(() => setSent(true), 2600);
+    return () => clearTimeout(id);
+  }, [reduce]);
+  return (
+    <div className="mt-3 rounded-2xl bg-[#E6EFF5] p-3">
+      <p className="flex items-center gap-1.5 text-[11px] font-bold text-slate2">
+        <img src={ICON.chat} alt="" width={14} height={14} className="size-3.5 object-contain" />Drafted by the GumaChat agent
+      </p>
+      <ul className="mt-2 space-y-1.5">
+        {DRAFTS.map(([msg, who], i) => (
+          <motion.li key={msg} className="rounded-xl bg-white px-2.5 py-1.5 leading-tight"
+            initial={reduce ? false : { opacity: 0, transform: "translateY(8px)" }} animate={{ opacity: 1, transform: "translateY(0px)" }}
+            transition={{ duration: 0.35, ease: EASE, delay: reduce ? 0 : 0.3 + i * 0.35 }}>
+            <span className="block text-[12.5px] font-semibold text-night">{msg}</span>
+            <span className="block text-[11px] text-slate2">to {who}</span>
+          </motion.li>
+        ))}
+      </ul>
+      <motion.div
+        className={`mt-2 flex items-center justify-center gap-1.5 rounded-full py-2 text-[13px] font-bold ${sent ? "bg-leaf-soft text-leaf" : "bg-sunink text-white"}`}
+        initial={false} animate={reduce ? undefined : { scale: sent ? [0.94, 1] : 1 }} transition={{ duration: 0.25 }}
+      >
+        {sent ? <><Check size={15} aria-hidden="true" />Sent · replies coming in</> : <><Send size={14} aria-hidden="true" />Send to opted-in customers</>}
+      </motion.div>
+    </div>
+  );
+}
+
 /* The phone: chaos first, then the shop's "today" card stamping a row per job. `stage` is the step index. */
 function Phone({ stage, reduce }) {
   const chaos = stage === 0;
-  const done = APP_STEPS.filter((_, i) => stage >= i + 1);
-  const rows = done.slice(-(stage === DELIVERY ? CARD_ROWS_WITH_ROUTE : CARD_ROWS));
-  const pill = done.at(-1)?.pill ?? "Opening";
+  const reached = new Set(APP_STEPS.filter((_, i) => stage >= i + 1).map((s) => s.key));
+  // on the reconnect step the drafts panel tells it; the "Sent" row joins the list afterwards
+  const done = ALL_ROWS.filter((r) => reached.has(r.step) && !(stage === RECONNECT && r.step === "reconnect"));
+  const keep = stage === RECONNECT ? CARD_ROWS_WITH_DRAFTS : stage === DELIVERY ? CARD_ROWS_WITH_ROUTE : CARD_ROWS;
+  const rows = done.slice(-keep);
+  const last = APP_STEPS.filter((s) => reached.has(s.key)).at(-1);
+  const pill = last?.pill ?? "Opening";
   const unread = useTicker(chaos, reduce, 600, 9);
   const ping = useTicker(chaos, reduce, 1400, PINGS.length - 1);
   return (
@@ -198,29 +290,31 @@ function Phone({ stage, reduce }) {
                   </motion.span>
                 </div>
               </div>
-              <ul className="mt-4 space-y-2">
+              {last?.stock && <Stock values={last.stock} />}
+              <ul className="mt-3 space-y-2">
                 <AnimatePresence initial={false} mode="popLayout">
-                  {rows.map((s) => (
+                  {rows.map((r) => (
                     <motion.li
-                      key={s.key}
+                      key={r.id}
                       layout={!reduce}
-                      className="flex items-center gap-3 rounded-2xl bg-tone px-3 py-2.5"
+                      className="flex items-center gap-3 rounded-2xl bg-tone px-3 py-2"
                       initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.12 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, transition: { duration: 0.2 } }}
                       transition={reduce ? { duration: 0.2 } : POP}
                     >
-                      <motion.img src={s.icon} alt="" width={30} height={30} className="size-[30px] shrink-0 object-contain"
+                      <motion.img src={r.icon} alt="" width={28} height={28} className="size-7 shrink-0 object-contain"
                         initial={reduce ? false : { rotate: -25, scale: 1.6 }} animate={{ rotate: 0, scale: 1 }} transition={POP} />
                       <span className="min-w-0 leading-tight">
-                        <span className="block text-[12px] font-bold text-slate2">{s.row[0]} · {s.app}</span>
-                        <span className="block text-[14px] font-semibold text-night">{s.row[1]}</span>
+                        <span className="block text-[11.5px] font-bold text-slate2">{r.label} · {r.app}</span>
+                        <span className="block text-[13.5px] font-semibold text-night">{r.text}</span>
                       </span>
                     </motion.li>
                   ))}
                 </AnimatePresence>
               </ul>
               {stage === DELIVERY && <Route reduce={reduce} />}
+              {stage === RECONNECT && <Drafts reduce={reduce} />}
             </motion.div>
           )}
         </AnimatePresence>
@@ -247,13 +341,27 @@ function Headache({ value }) {
   );
 }
 
-/* The investor finale: coins stack into six labelled revenue lanes. */
+/* The app chips above a step's headline: the app doing the job, and any app helping it. */
+function AppChips({ step }) {
+  const chips = [[step.app, step.icon], ...(step.also ? [step.also] : [])];
+  return (
+    <p className="flex flex-wrap items-center gap-2">
+      {chips.map(([name, icon], i) => (
+        <span key={name} className={`inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 font-spartan font-bold text-night ${i ? "opacity-80" : ""}`}>
+          <img src={icon} alt="" width={22} height={22} className="size-[22px] object-contain" />{name}
+        </span>
+      ))}
+    </p>
+  );
+}
+
+/* The investor finale: coins stack into seven labelled revenue lanes. */
 function Finale({ reduce }) {
   return (
     <div className="mt-6">
-      <div className="grid grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-6 sm:gap-3" aria-label="Six revenue lines from one shop">
+      <div className="grid grid-cols-4 gap-x-2 gap-y-4 sm:grid-cols-7 sm:gap-2.5" aria-label="Seven revenue lines from one shop">
         {REVENUE.map((s, i) => (
-          <div key={s.key} className="flex flex-col items-center text-center">
+          <div key={s.label} className="flex flex-col items-center text-center">
             <div className="flex h-20 sm:h-24 w-full flex-col-reverse items-center gap-1 overflow-hidden rounded-2xl bg-white/10 p-2">
               {[0, 1, 2].map((k) => (
                 <motion.span key={k} className="block h-4 w-[80%] max-w-12 rounded-full bg-sun-2"
@@ -262,8 +370,8 @@ function Finale({ reduce }) {
               ))}
             </div>
             <img src={s.icon} alt="" width={30} height={30} className="mt-3 size-[30px] rounded-full bg-white object-contain p-0.5" />
-            <span className="mt-1.5 text-[13px] font-bold leading-tight text-white">{s.label}</span>
-            <span className="text-[12px] text-haze">{s.app}</span>
+            <span className="mt-1.5 text-[12.5px] font-bold leading-tight text-white">{s.label}</span>
+            <span className="text-[11.5px] text-haze">{s.app}</span>
           </div>
         ))}
       </div>
@@ -282,7 +390,7 @@ function Finale({ reduce }) {
 /* The step rail. Every step is a button, so the story can be jumped to any point. */
 function Rail({ stage, onPick, dark }) {
   return (
-    <div className="relative h-[64%] max-h-[430px]">
+    <div className="relative h-[66%] max-h-[450px]">
       <span className={`absolute left-[7px] top-0 h-full w-0.5 rounded ${dark ? "bg-white/20" : "bg-white"}`} />
       <motion.span className="absolute left-[7px] top-0 h-full w-0.5 origin-top rounded bg-sunink" initial={false} animate={{ scaleY: stage / (STEPS.length - 1) }} transition={{ duration: 0.5, ease: EASE }} />
       <ol className="relative flex h-full flex-col justify-between">
@@ -303,9 +411,9 @@ function Rail({ stage, onPick, dark }) {
   );
 }
 
-/* How long each step stays before the story moves on (ms). The opening chaos and the revenue finale get longer. */
-const HOLD = { chaos: 5200, payoff: 9000 };
-const holdFor = (key) => HOLD[key] ?? 4400;
+/* How long each step stays before the story moves on (ms). The opening chaos, the send and the revenue finale get longer. */
+const HOLD = { chaos: 5200, reconnect: 6400, payoff: 9000 };
+const holdFor = (key) => HOLD[key] ?? 4600;
 
 /*
   Autoplay: the story plays by itself while it is on screen, and pauses when it scrolls away,
@@ -360,10 +468,13 @@ function PlayPause({ paused, setPaused, reduce, dark }) {
   );
 }
 
-/* The small print: built from the product register, so it always matches the stages shown elsewhere. */
+/* The small print: built from the product register and the app list, so it always matches the stages shown elsewhere. */
 function listNames(names) {
   return names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 }
+const STAGE_PHRASE = { live: "live", beta: "in beta", mvp: "in the MVP stage", building: "in development", soon: "coming soon" };
+/* Apps in the story that are not in the eight-product register. */
+const EXTRA = ["veyron", "gumachat"].map((k) => APPS.find((a) => a.key === k)).filter(Boolean);
 
 export default function OrderStory() {
   const ref = useRef(null);
@@ -373,18 +484,19 @@ export default function OrderStory() {
   const dark = step.key === "payoff";
   const live = PRODUCTS.filter((p) => p.stage === "live").map((p) => p.name);
   const mvp = PRODUCTS.filter((p) => p.stage === "mvp").map((p) => p.name);
+  const extra = EXTRA.map((a) => `${a.name} is ${STAGE_PHRASE[a.status] ?? APP_STATUS[a.status]?.label.toLowerCase()}`);
 
   return (
     <div ref={ref} {...holdProps}>
-      {/* Desktop: a stage that plays the order through by itself */}
+      {/* Desktop: a stage that plays the day through by itself */}
       <div className="relative mt-12 hidden lg:block">
         <motion.div
-          className="relative grid h-[680px] grid-cols-12 items-center gap-8 overflow-hidden rounded-[36px] px-10 pt-6 pb-20"
+          className="relative grid h-[760px] grid-cols-12 items-center gap-8 overflow-hidden rounded-[36px] px-10 pt-6 pb-20"
           initial={false}
           animate={{ backgroundColor: step.bg }}
           transition={{ duration: 0.5, ease: EASE }}
         >
-          <div className="col-span-5 flex h-[88%] items-center justify-center">
+          <div className="col-span-5 flex h-[94%] items-center justify-center">
             <Phone stage={stage} reduce={reduce} />
           </div>
           <div className={`col-span-6 ${dark ? "text-white" : "text-night"}`}>
@@ -396,13 +508,9 @@ export default function OrderStory() {
                 exit={reduce ? { opacity: 0 } : { opacity: 0, transform: "translateY(-12px)" }}
                 transition={{ duration: 0.32, ease: EASE }}
               >
-                {step.app && (
-                  <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 font-spartan font-bold text-night">
-                    <img src={step.icon} alt="" width={22} height={22} className="size-[22px] object-contain" />{step.app}
-                  </p>
-                )}
+                {step.app && <AppChips step={step} />}
                 <h3 className="mt-4 font-spartan font-bold tracking-[-0.025em] leading-[1.02] text-[clamp(2.5rem,1.2rem+2.8vw,4.25rem)] max-w-[15ch]">{step.title}</h3>
-                <p className={`mt-5 t-lead max-w-[42ch] ${dark ? "text-haze" : "text-night/80"}`}>{step.body}</p>
+                <p className={`mt-5 t-lead max-w-[44ch] ${dark ? "text-haze" : "text-night/80"}`}>{step.body}</p>
                 {dark && <Finale reduce={reduce} />}
                 {step.key === "chaos" && <p className="mt-6 font-semibold">Watch GUMA OS sort it out.</p>}
               </motion.div>
@@ -424,8 +532,8 @@ export default function OrderStory() {
       {/* Phones and tablets: the same story, one card at a time, playing by itself */}
       <div className="mt-10 lg:hidden">
         <motion.div
-          // fixed to the tallest step (the revenue finale) so the page below never jumps as the story plays
-          className={`relative min-h-[800px] sm:min-h-[680px] overflow-hidden rounded-[28px] p-6 pb-24 ${dark ? "text-white" : "text-night"}`}
+          // fixed to the tallest step so the page below never jumps as the story plays
+          className={`relative min-h-[860px] sm:min-h-[700px] overflow-hidden rounded-[28px] p-6 pb-24 ${dark ? "text-white" : "text-night"}`}
           initial={false}
           animate={{ backgroundColor: step.bg }}
           transition={{ duration: 0.5, ease: EASE }}
@@ -447,15 +555,24 @@ export default function OrderStory() {
                   ))}
                 </div>
               )}
-              {step.app && (
-                <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 font-spartan font-bold text-night">
-                  <img src={step.icon} alt="" width={22} height={22} className="size-[22px] object-contain" />{step.app}
-                </p>
-              )}
+              {step.app && <AppChips step={step} />}
               <h3 className="mt-3 font-spartan font-bold text-[1.85rem] leading-tight">{step.title}</h3>
               <p className={`mt-2 ${dark ? "text-haze" : "text-night/80"}`}>{step.body}</p>
-              {step.row && (
-                <p className="mt-4 inline-flex rounded-full bg-white px-3 py-1.5 text-[14px] font-semibold text-night">{step.row[0]}: {step.row[1]}</p>
+              {step.key === "reconnect" ? (
+                <ul className="mt-4 space-y-1.5">
+                  {DRAFTS.map(([msg, who]) => (
+                    <li key={msg} className="rounded-2xl bg-white px-3 py-2 text-[14px] leading-tight text-night">
+                      <span className="block font-semibold">{msg}</span>
+                      <span className="block text-[12.5px] text-slate2">to {who}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : step.rows && (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {step.rows.map(([label, text]) => (
+                    <p key={label} className="inline-flex rounded-full bg-white px-3 py-1.5 text-[14px] font-semibold text-night">{label}: {text}</p>
+                  ))}
+                </div>
               )}
               {!dark && <div className="mt-5"><Headache value={step.headache} /></div>}
               {dark && <Finale reduce={reduce} />}
@@ -480,7 +597,7 @@ export default function OrderStory() {
       </div>
 
       <p className="mt-6 t-small text-slate2 max-w-[70ch]">
-        An illustration of how GUMA OS is designed to work, with a sample shop and sample figures. {listNames(live)} {live.length === 1 ? "is" : "are"} live today; {listNames(mvp)} {mvp.length === 1 ? "is" : "are"} in the MVP stage, and the connections between the apps are being built.
+        An illustration of how GUMA OS is designed to work, with a sample shop and sample figures. {listNames(live)} {live.length === 1 ? "is" : "are"} live today; {listNames(mvp)} {mvp.length === 1 ? "is" : "are"} in the MVP stage{extra.length ? `; ${listNames(extra)}` : ""}. The connections between the apps are being built, and customers get messages only if they opted in.
       </p>
     </div>
   );

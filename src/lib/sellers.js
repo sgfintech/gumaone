@@ -1,12 +1,12 @@
 /*
-  Merchant-facing pages (the future seller site), PREVIEW ONLY: reachable at /sellers, not linked from
-  the investor site's navigation. Copy source: docs/TOOL_PAGES_COPY.md in the GumaOne_3.1 workspace.
+  Merchant-facing pages: the homepage (/) and one page per tool (/sellers/:key). Investors have their own
+  /investors page. Copy source: docs/TOOL_PAGES_COPY.md in the GumaOne_3.1 workspace.
 
   Rules: register names only (PrintAir, GumaAds, GumaChat; GumaWeb paused; Kuya Eddie is the household
   app), every feature carries a status, and only claims GUMA can back. Money moves only through licensed
   partners; GUMA does not hold customer funds.
 
-  status: "live" | "mvp" | "coming". confirm: true shows a visible "To confirm" chip until Sam checks it.
+  status: "live" | "mvp" | "coming". Planned paid add-ons (built after the seed round) are "coming".
 */
 
 export const FEATURE_STATUS = {
@@ -22,7 +22,7 @@ export const SELLER_TOOLS = {
     headline: "Turn Facebook comments and Messenger chats into orders.",
     sub: "Stop answering “HM?” by hand at 2 AM. Guma Kart turns a chat into an order with a checkout link, so the buyer sees the price, pays and gives the address in one go.",
     cta: { label: "Open Guma Kart, free", href: "https://kart.guma.one" },
-    small: { text: "Free to start · No coding · Works on your phone", confirm: true },
+    small: { text: "Free to start · No coding · Works on your phone" },
     problemTitle: "Selling on social media shouldn't feel like a 24-hour typing job.",
     problems: [
       ["Sales go cold in the inbox", "Buyers ask “how much?” and leave before you finish typing the details."],
@@ -31,9 +31,9 @@ export const SELLER_TOOLS = {
     ],
     featuresTitle: "What Guma Kart does",
     features: [
-      ["A checkout link for every order", "Price, variants, address and payment in one link.", "live", true],
-      ["Your customer list, kept", "Every buyer saved to your customer record, so payday regulars aren't lost in the scroll.", "live", true],
-      ["Comment-to-checkout", "A comment like “MINE” sends the buyer a checkout link.", "coming", true],
+      ["A checkout link for every order", "Price, variants, address and payment in one link.", "live"],
+      ["Your customer list, kept", "Every buyer saved to your customer record, so payday regulars aren't lost in the scroll.", "coming"],
+      ["Comment-to-checkout", "A comment like “MINE” sends the buyer a checkout link.", "coming"],
       ["Payment matched by GumaPay", "Each payment matched to its order through licensed partners.", "coming"],
       ["One-tap rider booking with BayanGo", "Book the rider straight from the paid order.", "coming"],
     ],
@@ -47,7 +47,6 @@ export const SELLER_TOOLS = {
     headline: "Custom stickers, boxes and packaging, quoted fast and delivered.",
     sub: "Stop chasing print shops on Messenger. PrintAir shows the price, checks your file and follows your job until it is done.",
     cta: { label: "Get a quote", href: "https://printair.guma.one" },
-    small: { text: "Minimum order and delivery areas to be added", confirm: true },
     problemTitle: "Why does getting packaging printed still feel like a full-time job?",
     problems: [
       ["Days of back-and-forth", "Just to get a price for 100 stickers."],
@@ -56,9 +55,9 @@ export const SELLER_TOOLS = {
     ],
     featuresTitle: "What PrintAir does",
     features: [
-      ["Clear pricing", "Pick the product, size and finish and see the price.", "live", true],
-      ["File check before printing", "Resolution and bleed checked, with a proof to approve.", "live", true],
-      ["Job tracking", "Follow each job from order to finished print.", "live", true],
+      ["Clear pricing", "Pick the product, size and finish and see the price.", "live"],
+      ["File check before printing", "Resolution and bleed checked, with a proof to approve.", "coming"],
+      ["Job tracking", "Follow each job from order to finished print.", "coming"],
       ["Restock reminders from GumaPulse", "GumaPulse sees your boxes and labels running low and lines up the PrintAir reorder for you to approve.", "coming"],
       ["Delivery by BayanGo", "Finished prints delivered to your door.", "coming"],
     ],
@@ -80,10 +79,10 @@ export const SELLER_TOOLS = {
     ],
     featuresTitle: "What BayanGo does",
     features: [
-      ["Local rider booking", "With tracking for the buyer.", "live", true],
-      ["Buyer updates", "SMS or Messenger when the rider is assigned and on the way.", "live", true],
+      ["Local rider booking", "With tracking for the buyer.", "live"],
+      ["Buyer updates", "SMS or Messenger when the rider is assigned and on the way.", "coming"],
       ["Faster COD remittance", "Through a licensed partner; GUMA does not hold customer funds.", "coming"],
-      ["Multi-drop routes", "Several deliveries batched into one run.", "coming", true],
+      ["Multi-drop routes", "Several deliveries batched into one run.", "coming"],
       ["Booking from a Guma Kart order", "Address, pin and notes filled in for you.", "coming"],
     ],
     extra: { title: "Delivery modes", items: ["Same-day local delivery", "Provincial relay (coming)"] },
@@ -105,9 +104,9 @@ export const SELLER_TOOLS = {
     featuresTitle: "What GumaPay is built to do",
     features: [
       ["A QR Ph code per order", "The order is marked Paid automatically when the money arrives.", "mvp"],
-      ["Down-payment and balance links", "For print, cakes and made-to-order goods.", "mvp", true],
+      ["Down-payment and balance links", "For print, cakes and made-to-order goods.", "mvp"],
       ["One daily view", "Cleared e-wallet payments and pending COD in one summary.", "coming"],
-      ["Supplier and rider payouts", "Only through the licensed partner's own payout product, once counsel confirms.", "coming", true],
+      ["Supplier and rider payouts", "Only through the licensed partner's own payout product.", "coming"],
     ],
     steps: ["Join the waitlist.", "Connect your payout account through the licensed partner.", "Share a QR Ph code with each order and let GumaPay mark it paid."],
     closing: { title: "Get paid without the screenshots.", label: "Join the GumaPay waitlist", to: "/waitlist/gumapay" },
@@ -118,7 +117,6 @@ export const SELLER_TOOLS = {
     headline: "One product photo in, a week of ads out.",
     sub: "Type what you want to sell. GumaAds is built to turn it into a short video ad and posts, made from your own products, prices and photos. You approve everything before it goes out.",
     cta: { label: "Ask about GumaAds", href: "mailto:info@sggwebs.com?subject=GumaAds" },
-    small: { text: "Live link or waitlist to be added", confirm: true },
     problemTitle: "Great products fail online when content moves too slowly.",
     problems: [
       ["Content costs too much", "Photographers and video editors eat the ad budget."],
@@ -126,10 +124,10 @@ export const SELLER_TOOLS = {
     ],
     featuresTitle: "What GumaAds does",
     features: [
-      ["Short video ads from one prompt", "Made from your own products and prices.", "live", true],
-      ["Cleaner product photos", "Background and lighting fixed.", "live", true],
-      ["A payday campaign in one click", "Posts, scripts and broadcast copy before the 15th and 30th.", "live", true],
-      ["Taglish voiceovers", "Ads that sound local.", "live", true],
+      ["Short video ads from one prompt", "Made from your own products and prices.", "live"],
+      ["Cleaner product photos", "Background and lighting fixed.", "coming"],
+      ["A payday campaign in one click", "Posts, scripts and broadcast copy before the 15th and 30th.", "coming"],
+      ["Taglish voiceovers", "Ads that sound local.", "coming"],
       ["Publish straight to Facebook and TikTok", "Needs platform approval.", "coming"],
     ],
     steps: ["Pick a product or type what you want to sell.", "Choose a video, photos or a payday campaign.", "Approve it and post."],
@@ -141,7 +139,6 @@ export const SELLER_TOOLS = {
     headline: "Answer every customer, even at 1 AM.",
     sub: "Customers browse between 9 PM and 1 AM; if nobody answers, they buy from the next shop. GumaChat puts customers, riders and suppliers in one inbox, and its AI agent drafts replies and follow-ups from your prices and each customer's history. You approve before anything is sent.",
     cta: { label: "Ask about GumaChat", href: "mailto:info@sggwebs.com?subject=GumaChat" },
-    small: { text: "Waitlist page to be added", confirm: true },
     problemTitle: "Late replies lose sales.",
     problems: [
       ["Chats in four apps", "Customers, riders and suppliers, each in a different place."],
@@ -151,7 +148,7 @@ export const SELLER_TOOLS = {
     featuresTitle: "What GumaChat is built to do",
     features: [
       ["One inbox", "Customer, rider and supplier chats in one place.", "mvp"],
-      ["Drafted replies in Taglish", "From your catalogue and FAQs, for you to approve.", "mvp", true],
+      ["Drafted replies in Taglish", "From your catalogue and FAQs, for you to approve.", "mvp"],
       ["Follow-ups that bring regulars back", "“Back in stock,” payday promos and “we miss you,” sent only to customers who opted in.", "coming"],
       ["Drops the Guma Kart checkout link", "When the buyer is ready.", "coming"],
     ],
@@ -164,7 +161,7 @@ export const SELLER_TOOLS = {
 export const SELLER_HOME = {
   headline: "One system that runs your whole business, from chat to doorstep.",
   sub: "Built in Pampanga for Philippine social sellers and small shops. Stop juggling chats, screenshots and delivery apps: GUMA OS turns a chat into an order, matches the payment, books the rider, and keeps your customer list yours.",
-  small: { text: "Free to start · Built for GCash, Maya and local delivery", confirm: true },
+  small: { text: "Free to start · Built for GCash, Maya and local delivery" },
   problems: [
     ["Missed chats", "Mean lost sales while you sleep."],
     ["Manual order tracking", "Slows fulfilment and causes costly mistakes."],
@@ -176,7 +173,7 @@ export const SELLER_HOME = {
     ["Customer chats", "Typed by hand, day and night", "GumaChat drafts the replies; you approve", "mvp"],
     ["Orders and payments", "Forms and GCash screenshots", "Guma Kart orders, GumaPay matching", "mvp"],
     ["Delivery and print", "Separate courier and supplier chats", "BayanGo and PrintAir, connected", "coming"],
-    ["Customer list", "Lives on a Facebook page", "Yours, in your GUMA customer record", "live", true],
+    ["Customer list", "Lives on a Facebook page", "Yours, in your GUMA customer record", "coming"],
   ],
   builtFor: [
     ["Phone first", "Orders, chats and payments from your phone."],

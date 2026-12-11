@@ -2,12 +2,13 @@ import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import { lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Navigate, Route, Routes } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
-import Home from './pages/Home';
+// The homepage is the merchant-facing seller page; investors have their own /investors page.
+import Sellers from './pages/Sellers';
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const TermsOfService = lazy(() => import('./pages/TermsOfService'));
 const RefundPolicy = lazy(() => import('./pages/RefundPolicy'));
@@ -17,8 +18,6 @@ const About = lazy(() => import('./pages/About'));
 const Ecosystem = lazy(() => import('./pages/Ecosystem'));
 const Products = lazy(() => import('./pages/Products'));
 const Waitlist = lazy(() => import('./pages/Waitlist'));
-// Preview of the seller site: reachable by URL only, not linked from the investor navigation.
-const Sellers = lazy(() => import('./pages/Sellers'));
 const SellerTool = lazy(() => import('./pages/SellerTool'));
 
 const AuthenticatedApp = () => {
@@ -49,14 +48,14 @@ const AuthenticatedApp = () => {
     <Suspense fallback={<div className="min-h-screen bg-white" />}>
     <Routes>
       {/* Add your page Route elements here */}
-      <Route path="/" element={<Home />} />
+      <Route path="/" element={<Sellers />} />
       <Route path="/investors" element={<Investors />} />
       <Route path="/about" element={<About />} />
       <Route path="/ecosystem" element={<Ecosystem />} />
       <Route path="/apps" element={<Products />} />
       <Route path="/apps/:key" element={<AppPreview />} />
       <Route path="/waitlist/:key" element={<Waitlist />} />
-      <Route path="/sellers" element={<Sellers />} />
+      <Route path="/sellers" element={<Navigate to="/" replace />} />
       <Route path="/sellers/:key" element={<SellerTool />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
       <Route path="/terms-of-service" element={<TermsOfService />} />

@@ -3,35 +3,12 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { FEATURE_STATUS } from "@/lib/sellers";
 
-/* Shared pieces for the preview seller pages (/sellers). */
-
-/* A thin strip at the very top: this is a preview, not part of the investor site. */
-export function PreviewStrip() {
-  // keep preview pages out of search results until they are approved
-  React.useEffect(() => {
-    const m = document.createElement("meta");
-    m.name = "robots";
-    m.content = "noindex, nofollow";
-    document.head.appendChild(m);
-    return () => m.remove();
-  }, []);
-  return (
-    <div className="bg-mango/20 text-night">
-      <p className="max-w-7xl mx-auto px-6 py-2 text-[13px] font-semibold">
-        Preview of the GUMA OS seller site. Not linked from guma.one yet. Items marked <ConfirmChip /> are still to be checked.
-      </p>
-    </div>
-  );
-}
+/* Shared pieces for the merchant pages: the homepage and /sellers/:key. */
 
 export function StatusBadge({ status }) {
   const s = FEATURE_STATUS[status];
   if (!s) return null;
   return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[12px] font-semibold whitespace-nowrap ${s.tone}`}>{s.label}</span>;
-}
-
-export function ConfirmChip() {
-  return <span className="inline-flex items-center rounded-md bg-mango/25 px-1.5 py-px text-[11px] font-bold text-[#0B6E9C] align-middle">To confirm</span>;
 }
 
 /* A button that goes to a page here (`to`) or out to a live tool (`href`). */

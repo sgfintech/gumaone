@@ -22,13 +22,20 @@ function HomeHero() {
           {/* The product is the headline; Guma One is the company that builds it. */}
           <motion.h1 {...fade(0.04)} className="t-display lg:!text-[clamp(2.75rem,1.2rem+3vw,4.25rem)] max-w-[16ch]">
             <span className="block font-spartan tracking-[-0.01em] text-sunink">GUMA OS.</span>
-            <span className="block">Nine intelligent tools. One owner in charge.</span>
+            <span className="block">Your whole business, working as one.</span>
           </motion.h1>
           <motion.p {...fade(0.12)} className="mt-5 font-spartan font-bold text-[clamp(1.25rem,1rem+1vw,1.75rem)] leading-tight tracking-[-0.01em]">
             <span className="text-night whitespace-nowrap">All-in-one.</span> <span className="text-leaf whitespace-nowrap">AI-powered.</span> <span className="text-[#1D6FA3] whitespace-nowrap">Human-led.</span>
           </motion.p>
-          <motion.p {...fade(0.18)} className="mt-4 t-lead text-night max-w-[44ch]">
-            The business optimization system for Philippine small businesses: smart tools for every job, from getting found to bringing customers back, built to work as one. AI does the busywork. You keep the business, and grow it.
+          {/*
+            The system carries the weight: one connected, intelligent whole that thinks ahead.
+            The owner keeps the decisions. The nine tools are the supporting line, not the headline.
+          */}
+          <motion.p {...fade(0.18)} className="mt-4 t-lead text-night max-w-[46ch]">
+            One intelligent system for Philippine small businesses. Selling, payments, delivery and every job around them share one customer record, so nothing is typed twice and nothing gets lost in the chats. GUMA OS handles the busywork and spots what needs attention. You make the calls.
+          </motion.p>
+          <motion.p {...fade(0.21)} className="mt-3 t-small font-semibold text-sunink">
+            One app, nine tools. Starting with sell, get paid, deliver.
           </motion.p>
           <motion.dl {...fade(0.24)} className="mt-7 grid grid-cols-3 max-w-[30rem] divide-x divide-tone-3 rounded-2xl bg-white/80 ring-1 ring-tone-3">
             {[

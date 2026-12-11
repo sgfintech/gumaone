@@ -32,7 +32,30 @@ const VALUES = [
   ["Earn each step", "A new tool or market starts only when the one before it shows real use."],
 ];
 
+/*
+  Search title and description for /about (SEO Option 1, adjusted to the brand rules: "Guma One", and
+  Guma One builds GUMA OS). Google reads these after the page runs; social share previews still use the
+  site-wide tags in index.html, because Facebook, LinkedIn and X do not run JavaScript.
+*/
+const ABOUT_TITLE = "About Guma One | Gateway to Unified Marketplace Automation";
+const ABOUT_DESCRIPTION = "Guma One builds GUMA OS, a Gateway to Unified Marketplace Automation for selling, payments, print and delivery. Built in Pampanga for Philippine MSMEs.";
+
+function useAboutMeta() {
+  React.useEffect(() => {
+    const beforeTitle = document.title;
+    document.title = ABOUT_TITLE;
+    const tag = document.querySelector("meta[name=\"description\"]");
+    const beforeDescription = tag?.getAttribute("content");
+    tag?.setAttribute("content", ABOUT_DESCRIPTION);
+    return () => {
+      document.title = beforeTitle;
+      if (tag && beforeDescription != null) tag.setAttribute("content", beforeDescription);
+    };
+  }, []);
+}
+
 export default function About() {
+  useAboutMeta();
   return (
     <PageShell>
       <section className="bg-white">

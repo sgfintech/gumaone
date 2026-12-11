@@ -6,7 +6,7 @@ import { PageShell, Section, StageBadge, Placeholder, PrimaryLink, SecondaryLink
 import EcosystemFlow from "@/components/site/EcosystemFlow";
 import InquiryForm from "@/components/site/InquiryForm";
 import MarketFunnel from "@/components/site/MarketFunnel";
-import { COMPANY, FOUNDER, PRODUCTS, STATUS_TODAY, DTI_URL } from "@/lib/company";
+import { COMPANY, FOUNDER, PRODUCTS, CORE_TOOLS, ADDON_TOOLS, STATUS_TODAY, DTI_URL } from "@/lib/company";
 
 /*
   The investor landing page, in the order an investor asks the questions.
@@ -171,21 +171,27 @@ export default function Investors() {
       <Section id="building" eyebrow="What GUMA is building" title="GUMA OS, an SMB Digital Operating Ecosystem."
         lead="GUMA OS is the AI layer that coordinates a set of intelligent business tools. Its job is SMB Ecosystem Orchestration: one business identity, one customer record and orders that move between tools, so the business runs as one system instead of nine apps. It is not one giant app; each tool stays focused and can be adopted on its own, and the owner approves anything important." />
 
-      <Section id="products" tone="tone" eyebrow="Nine intelligent tools" title="Nine tools, each with a clear job.">
-        <ul className="mt-12 grid md:grid-cols-2 gap-4">
-          {PRODUCTS.map((p) => (
-            <li key={p.key} className="rounded-[24px] bg-white p-6">
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex items-center gap-4">
-                  <img src={p.icon} alt="" className="w-12 h-12 rounded-xl" loading="lazy" />
-                  <div><h3 className="t-lead font-semibold leading-tight">{p.name}</h3><p className="t-small text-sunink font-semibold">{p.function}</p></div>
-                </div>
-                <StageBadge stage={p.stage} />
-              </div>
-              <p className="mt-4">{p.purpose} {p.osRole}</p>
-            </li>
-          ))}
-        </ul>
+      <Section id="products" tone="tone" eyebrow="Nine intelligent tools" title="Nine tools designed. One loop proven first."
+        lead="The seed round proves the core loop: sell on Guma Kart, get paid through GumaPay, deliver with BayanGo. The six add-on tools keep the business growing once the loop works.">
+        {[["The core loop", CORE_TOOLS], ["Add-on tools", ADDON_TOOLS]].map(([heading, tools]) => (
+          <div key={heading} className="mt-12 first:mt-12">
+            <h3 className="font-spartan font-bold text-[1.375rem] text-night">{heading}</h3>
+            <ul className="mt-4 grid md:grid-cols-2 gap-4">
+              {tools.map((p) => (
+                <li key={p.key} className="rounded-[24px] bg-white p-6">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex min-w-0 items-center gap-4">
+                      <img src={p.icon} alt="" className="w-12 h-12 shrink-0 rounded-xl" loading="lazy" />
+                      <div className="min-w-0"><h4 className="t-lead font-semibold leading-tight">{p.name}</h4><p className="t-small text-sunink font-semibold">{p.function}</p></div>
+                    </div>
+                    <StageBadge stage={p.stage} className="!whitespace-normal text-right" />
+                  </div>
+                  <p className="mt-4">{p.purpose} {p.osRole}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
         <p className="mt-6"><SecondaryLink to="/apps">Customer, problem and role for each tool</SecondaryLink></p>
       </Section>
 

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { Stagger, Item } from "@/components/home/Payong";
 import { PageShell, Section, StageBadge, InvestorCta } from "@/components/site/Kit";
-import { PRODUCTS, HOUSEHOLD_APPS, STAGES } from "@/lib/company";
+import { CORE_TOOLS, ADDON_TOOLS, HOUSEHOLD_APPS, STAGES } from "@/lib/company";
 import { UPCOMING_APPS } from "@/lib/apps";
 import { WAITLIST } from "@/lib/waitlist";
 
@@ -65,8 +65,14 @@ export default function Products() {
         </div>
       </section>
 
-      <Section>
-        <ul className="space-y-4 -mt-8">{PRODUCTS.map((p) => <ProductCard key={p.key} p={p} />)}</ul>
+      <Section id="core" eyebrow="The core loop" title="Sell, get paid, deliver."
+        lead="The three tools the seed round proves first. Together they take an order from a chat to the customer's door.">
+        <ul className="space-y-4 mt-10">{CORE_TOOLS.map((p) => <ProductCard key={p.key} p={p} />)}</ul>
+      </Section>
+
+      <Section id="addons" tone="tone" eyebrow="Add-on tools" title="Grow and automate when ready."
+        lead="Six tools a business adds once the loop is working: the counter, supplies, marketing, follow-ups, insights and getting found.">
+        <ul className="space-y-4 mt-10">{ADDON_TOOLS.map((p) => <ProductCard key={p.key} p={p} />)}</ul>
         <p className="mt-6 t-small text-slate2 max-w-[70ch]">A public preview is a site anyone can open. It does not mean the tool is generally available or used by paying customers.</p>
       </Section>
 

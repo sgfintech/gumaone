@@ -1,14 +1,13 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Check, Minus } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, Minus } from "lucide-react";
 import AppWheel from "@/components/home/AppWheel";
 import { Stagger, Item } from "@/components/home/Payong";
 import { PageShell, Section, StageBadge, PrimaryLink, SecondaryLink, InvestorCta } from "@/components/site/Kit";
 import EcosystemFlow from "@/components/site/EcosystemFlow";
 import OrderStory from "@/components/home/OrderStory";
-import { COMPANY, FOUNDER, PRODUCTS, STATUS_TODAY, DTI_URL } from "@/lib/company";
-import { APPS, MARQUEE_LOGOS, STATUS as APP_STATUS } from "@/lib/apps";
+import { COMPANY, FOUNDER, PRODUCTS, CORE_TOOLS, ADDON_TOOLS, STATUS_TODAY, DTI_URL } from "@/lib/company";
 import { WAITLIST } from "@/lib/waitlist";
 
 const EASE = [0.23, 1, 0.32, 1];
@@ -88,7 +87,7 @@ function Problem() {
       tone="tone"
       eyebrow="The problem"
       title="Meet Liza's milk tea shop."
-      lead="Today it runs on four chats, a notebook and Liza's memory. Follow her day, and the cycle around it, through GUMA OS instead."
+      lead="Today it runs on four chats, a notebook, Liza's memory and a Facebook page that could be suspended overnight, taking her customers with it. Follow her day, and the cycle around it, through GUMA OS instead."
     >
       <OrderStory />
       <details className="mt-10 group/all">
@@ -151,8 +150,8 @@ function Ecosystem() {
 }
 
 const MODEL = [
-  { title: "Enter free", body: "A free business website through GumaWeb, or a free Guma Kart store. No upfront cost for the merchant." },
-  { title: "Adopt more", body: "As the business grows it adds payments, printing, delivery, AI and insights, each easier to start because the business is already set up." },
+  { title: "Enter with the loop", body: "A free Guma Kart store, with GumaPay and BayanGo completing the sale. No upfront cost for the merchant." },
+  { title: "Add tools as it grows", body: "Add-on tools for the counter, supplies, marketing, follow-ups and insights, each easier to start because the business is already set up." },
   { title: "Earn across the ecosystem", body: "Subscriptions for software, small fees on orders, print jobs and deliveries, and usage-based AI. One merchant, several revenue lines." },
 ];
 
@@ -229,54 +228,145 @@ function Status() {
   );
 }
 
-/* Apps planned to plug into GUMA OS after the nine tools. Shown here, not in the hero picture. */
-const NEXT_KEYS = ["gumaprint", "gumadial", "abios", "rektafuel", "solarekta", "rekta", "seafoodsgo", "farmmer", "gumalo"];
+/*
+  The focus: the founder's decision to prove one loop first (Guma Kart + GumaPay + BayanGo), with the other
+  six tools as add-ons. This answers the investor's first worry about an all-in-one platform: scope.
+*/
+const SEED_PROVES = [
+  ["Merchants who pay", "Merchants paying to use the loop, not just signing up."],
+  ["Orders that complete the loop", "Orders that are sold, paid and delivered through GUMA, end to end."],
+  ["A second tool adopted", "Loop merchants adding their first add-on tool: the land-and-expand model at work."],
+];
 
-function NextApps() {
-  const next = NEXT_KEYS.map((k) => APPS.find((a) => a.key === k)).filter(Boolean);
+function ToolCard({ p, compact }) {
+  return (
+    <div className={`flex h-full min-w-0 flex-col rounded-2xl bg-tone ring-1 ring-tone-3 ${compact ? "p-4" : "p-5"}`}>
+      <div className="flex items-center gap-3">
+        <img src={p.icon} alt="" className={`${compact ? "size-9" : "size-11"} shrink-0 rounded-xl object-contain`} loading="lazy" />
+        <div className="min-w-0 leading-tight">
+          <p className="font-semibold text-night">{p.name}</p>
+          <p className="t-small font-semibold text-sunink">{p.job}</p>
+        </div>
+      </div>
+      {!compact && <p className="mt-3 t-small text-slate2">{p.purpose}</p>}
+      <StageBadge stage={p.stage} className={`${compact ? "mt-3" : "mt-auto"} self-start !whitespace-normal !text-[12px] !leading-snug !px-2 !py-0.5`} />
+    </div>
+  );
+}
+
+function Focus() {
   return (
     <Section
-      id="next"
-      eyebrow="On the waitlist"
-      title="Next on GUMA OS."
-      lead={`${next.length} more apps are designed to plug into GUMA OS once the core is proven. They are in development or planned, not yet available.`}
+      id="focus"
+      tone="tone"
+      eyebrow="The focus"
+      title="Nine tools designed. One loop proven first."
+      lead="The seed round proves one loop before anything else: a merchant sells on Guma Kart, gets paid through GumaPay and delivers with BayanGo. The other six tools are add-ons that keep the business growing and automate more of the work, adopted once the loop is working."
     >
-      <ul className="mt-12 grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-3 gap-3">
-        {next.map((a) => (
-          <li key={a.key}>
-            <Link
-              to={`/apps/${a.key}`}
-              className="group flex h-full flex-col gap-4 rounded-[20px] bg-tone p-5 ring-1 ring-tone-3 transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-14px_rgba(15,47,81,0.35)]"
-            >
-              <span className="flex h-10 items-center">
-                {MARQUEE_LOGOS[a.key] ? (
-                  <img src={MARQUEE_LOGOS[a.key]} alt={a.name} loading="lazy" className="max-h-10 w-auto max-w-[180px] object-contain object-left" />
-                ) : (
-                  <span className="font-semibold">{a.name}</span>
-                )}
-              </span>
-              <span className="mt-auto flex flex-wrap items-center justify-between gap-2">
-                <span className="t-small text-slate2">{a.categoryLabel}</span>
-                <span className="rounded-full bg-white px-2.5 py-0.5 text-[12px] font-semibold text-night">{APP_STATUS[a.status]?.label}</span>
-              </span>
-            </Link>
-          </li>
+      <div className="mt-12 rounded-[24px] bg-white p-4 sm:p-6">
+        <p className="font-spartan font-bold text-night">The core loop</p>
+        <ol className="mt-4 grid gap-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-2 items-stretch">
+          {CORE_TOOLS.map((p, i) => (
+            <React.Fragment key={p.key}>
+              <li className="min-w-0"><ToolCard p={p} /></li>
+              {i < CORE_TOOLS.length - 1 && (
+                <li aria-hidden="true" className="flex items-center justify-center text-slate2">
+                  <ArrowRight size={18} className="hidden md:block" />
+                  <ArrowDown size={18} className="md:hidden" />
+                </li>
+              )}
+            </React.Fragment>
+          ))}
+        </ol>
+        <p className="mt-3 t-small text-slate2">GumaPay runs through licensed payment partners; GUMA does not hold customer funds.</p>
+      </div>
+
+      <div className="mt-4 rounded-[24px] bg-white p-4 sm:p-6">
+        <p className="font-spartan font-bold text-night">Add-on tools <span className="font-sans font-normal text-slate2">· grow and automate when ready</span></p>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {ADDON_TOOLS.map((p) => <li key={p.key} className="min-w-0"><ToolCard p={p} compact /></li>)}
+        </ul>
+      </div>
+
+      <div className="mt-4 rounded-[24px] bg-night p-6 sm:p-8 text-white">
+        <p className="t-lead font-semibold">What the seed round proves</p>
+        <dl className="mt-5 grid gap-5 md:grid-cols-3">
+          {SEED_PROVES.map(([k, v]) => (
+            <div key={k}>
+              <dt className="font-spartan font-bold text-sun-2">{k}</dt>
+              <dd className="mt-1.5 text-haze">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-6 t-small text-haze">No revenue is reported yet. These are the numbers the pilot is built to produce, and the ones we will report.</p>
+      </div>
+    </Section>
+  );
+}
+
+/* Why GUMA can win: who else serves Philippine micro sellers, what they do well, and where GUMA is different. */
+const RIVALS = [
+  ["Global business suites", "Shopify, Zoho", "Complete, proven software.", "Built for businesses with the time and budget to set it up. GUMA starts free, inside the chat apps provincial sellers already use."],
+  ["Philippine chat and POS apps", "Peddlr, ChatGenie, Prosperna", "Turn chats into orders, run a simple POS or online store.", "GUMA connects what happens after the order: the payment matched, a local rider booked and the customer brought back, in one system."],
+  ["Payment and delivery networks", "GCash, Maya, Lalamove", "Rails that millions already use.", "GUMA works with licensed payment partners rather than replacing them, and adds provincial delivery where national networks are thin."],
+  ["Well-funded merchant super apps", "Southeast Asia, 2019–2023", "Raised heavily and grew fast.", "Several grew faster than their revenue. GUMA proves one paying loop before adding tools, and every tool is designed to earn per transaction."],
+];
+
+function Competition() {
+  return (
+    <Section
+      id="competition"
+      tone="tone"
+      eyebrow="The competition"
+      title="Why GUMA can win where others didn't."
+      lead="GUMA is not inventing a category. It is built for the part of the market the big platforms serve least: provincial micro sellers who run their business through chat."
+    >
+      <div className="mt-12 overflow-hidden rounded-[24px] bg-white ring-1 ring-tone-3">
+        <div className="hidden md:grid grid-cols-[1.1fr_1fr_1.6fr] gap-4 px-6 py-3 bg-tone-2 t-small font-bold text-night">
+          <span>Who</span><span>What they do well</span><span>Where GUMA is different</span>
+        </div>
+        <ul>
+          {RIVALS.map(([who, names, well, diff]) => (
+            <li key={who} className="grid md:grid-cols-[1.1fr_1fr_1.6fr] gap-1 md:gap-4 px-6 py-4 even:bg-tone">
+              <span><span className="block font-semibold">{who}</span><span className="t-small text-slate2">{names}</span></span>
+              <span className="text-slate2">{well}</span>
+              <span>{diff}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="mt-4 grid md:grid-cols-3 gap-4">
+        {[
+          ["Provincial first", "Central Luzon before Metro Manila: where sellers are least served and riders are hardest to find."],
+          ["Built by an operator", "Twelve years running a print shop and selling on Facebook. The founder has lived every step of the loop."],
+          ["The loop, not one feature", "Selling, payment and delivery as one flow is harder to copy than any single app."],
+        ].map(([t, b]) => (
+          <div key={t} className="rounded-[24px] bg-white p-6 ring-1 ring-tone-3">
+            <h3 className="t-lead font-semibold">{t}</h3>
+            <p className="mt-2 text-slate2">{b}</p>
+          </div>
         ))}
-      </ul>
+      </div>
     </Section>
   );
 }
 
 function Founder() {
   return (
-    <Section id="founder" tone="tone">
+    <Section id="founder">
       <div className="grid lg:grid-cols-12 gap-10 items-center">
         <Stagger className="lg:col-span-7">
-          <Item as="h2" className="t-head max-w-[18ch]">Built by someone who ran the business first.</Item>
+          <Item className="flex items-center gap-4">
+            {!FOUNDER.photo.placeholder && (
+              <img src={FOUNDER.photo.value} alt={`${FOUNDER.name.value}, ${FOUNDER.role.value}`} width={72} height={72} loading="lazy" className="size-[72px] shrink-0 rounded-full object-cover object-top ring-4 ring-white" />
+            )}
+            <p className="leading-tight"><span className="block font-semibold text-night">{FOUNDER.name.value}</span><span className="t-small text-slate2">{FOUNDER.role.value}</span></p>
+          </Item>
+          <Item as="h2" className="mt-6 t-head max-w-[18ch]">Built by someone who ran the business first.</Item>
           <Item as="p" className="mt-5 t-lead text-slate2 max-w-[48ch]">{FOUNDER.short}</Item>
           <Item className="mt-8"><SecondaryLink to="/about">Read the founder's story</SecondaryLink></Item>
         </Stagger>
-        <div className="lg:col-span-5 rounded-[24px] bg-white p-6 sm:p-8">
+        <div className="lg:col-span-5 rounded-[24px] bg-tone p-6 sm:p-8">
           <dl className="space-y-4">
             {[
               ["Founder", `${FOUNDER.name.value}, ${FOUNDER.role.value}`],
@@ -321,11 +411,12 @@ export default function Home() {
     <PageShell>
       <HomeHero />
       <Problem />
+      <Founder />
+      <Focus />
       <Ecosystem />
+      <Competition />
       <Opportunity />
       <Status />
-      <NextApps />
-      <Founder />
       <InvestorCta />
       <Merchants />
     </PageShell>

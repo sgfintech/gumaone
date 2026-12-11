@@ -199,8 +199,15 @@ const JOBS = {
   gumaweb: "Get found", gumakart: "Sell online", veyron: "Sell at the counter", gumapay: "Get paid", bayango: "Deliver",
   printair: "Restock supplies", aistudio: "Market", gumachat: "Bring them back", gumapulse: "Read the business",
 };
-/* The nine intelligent tools of GUMA OS, in the order of a business day. */
-export const PRODUCTS = Object.keys(JOBS).map((k) => ({ ...REGISTER.find((p) => p.key === k), job: JOBS[k] }));
+/*
+  The core loop the seed round proves first (founder's decision, 11 Dec 2026): sell, get paid, deliver.
+  The other six tools are add-ons that keep the business growing, adopted once the loop works.
+*/
+export const CORE_LOOP = ["gumakart", "gumapay", "bayango"];
+/* The nine intelligent tools of GUMA OS, in the order of a business day. `tier` is "core" or "addon". */
+export const PRODUCTS = Object.keys(JOBS).map((k) => ({ ...REGISTER.find((p) => p.key === k), job: JOBS[k], tier: CORE_LOOP.includes(k) ? "core" : "addon" }));
+export const CORE_TOOLS = CORE_LOOP.map((k) => PRODUCTS.find((p) => p.key === k));
+export const ADDON_TOOLS = PRODUCTS.filter((p) => p.tier === "addon");
 /* Built on GUMA OS, but for households rather than the business owner. */
 export const HOUSEHOLD_APPS = REGISTER.filter((p) => !JOBS[p.key]);
 

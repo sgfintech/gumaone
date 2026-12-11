@@ -17,6 +17,9 @@ const About = lazy(() => import('./pages/About'));
 const Ecosystem = lazy(() => import('./pages/Ecosystem'));
 const Products = lazy(() => import('./pages/Products'));
 const Waitlist = lazy(() => import('./pages/Waitlist'));
+// Preview of the seller site: reachable by URL only, not linked from the investor navigation.
+const Sellers = lazy(() => import('./pages/Sellers'));
+const SellerTool = lazy(() => import('./pages/SellerTool'));
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -53,6 +56,8 @@ const AuthenticatedApp = () => {
       <Route path="/apps" element={<Products />} />
       <Route path="/apps/:key" element={<AppPreview />} />
       <Route path="/waitlist/:key" element={<Waitlist />} />
+      <Route path="/sellers" element={<Sellers />} />
+      <Route path="/sellers/:key" element={<SellerTool />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
       <Route path="/terms-of-service" element={<TermsOfService />} />
       <Route path="/refund-policy" element={<RefundPolicy />} />

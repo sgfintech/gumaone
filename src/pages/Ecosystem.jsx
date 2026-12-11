@@ -2,6 +2,7 @@ import React from "react";
 import { Stagger, Item } from "@/components/home/Payong";
 import { PageShell, Section, StageBadge, InvestorCta, SecondaryLink } from "@/components/site/Kit";
 import EcosystemFlow from "@/components/site/EcosystemFlow";
+import HeroFlowVisual from "@/components/site/HeroFlowVisual";
 
 /* How GUMA OS is intended to work. Every cross-product connection here is planned, and labelled so. */
 
@@ -27,18 +28,21 @@ export default function Ecosystem() {
   return (
     <PageShell>
       <section className="bg-white">
-        <div className="max-w-7xl mx-auto px-6 pt-16 md:pt-24 pb-6">
+        <div className="max-w-7xl mx-auto px-6 pt-16 md:pt-24 pb-10 md:pb-16 grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <Stagger className="max-w-3xl">
             <Item as="h1" className="t-display lg:!text-[clamp(2.5rem,1.4rem+2.6vw,3.75rem)]">How GUMA OS is designed to work.</Item>
             <Item as="p" className="mt-6 t-lead text-slate2">
               A small business has the same jobs every day: sell online and at the counter, get paid, deliver, restock, keep up with marketing, bring customers back and keep supply in step with demand. GUMA OS connects them into one automated system, so the business runs as one and the owner stays in charge. The tools are being built first; the connections are what comes next.
             </Item>
           </Stagger>
+          <div className="w-full max-w-[420px] mx-auto lg:max-w-[440px]">
+            <HeroFlowVisual />
+          </div>
         </div>
       </section>
 
       <Section id="flow" eyebrow="The business loop" title="From first customer to repeat customer.">
-        <EcosystemFlow />
+        <EcosystemFlow showArt />
       </Section>
 
       <Section id="layers" tone="tone" eyebrow="What sits underneath" title="Four layers, in plain terms."

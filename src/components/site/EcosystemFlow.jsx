@@ -1,5 +1,6 @@
 import React from "react";
 import { ArrowRight, ArrowDown, RotateCcw } from "lucide-react";
+import GumaArt from "@/components/site/GumaArt";
 import { productByKey } from "@/lib/company";
 import { StageBadge } from "./Kit";
 
@@ -15,6 +16,14 @@ const STEPS = [
   { step: "Restock", keys: ["printair"], note: "Printed cups, labels and packaging in bulk." },
 ];
 
+/* One illustration per step, so the loop reads as a real shop rather than a diagram. */
+const STEP_ART = {
+  Sell: "shop",
+  "Get paid": "payment",
+  Deliver: "rider",
+  Restock: "print",
+};
+
 /* A tool: icon and name on one line, its stage on the line below, so a long stage ("Live · payments pending") never widens the card. */
 function ProductChip({ k, showStage }) {
   const p = productByKey[k];
@@ -29,7 +38,7 @@ function ProductChip({ k, showStage }) {
   );
 }
 
-export default function EcosystemFlow({ showStage = true }) {
+export default function EcosystemFlow({ showStage = true, showArt = false }) {
   return (
     <div className="mt-12">
       <div className="rounded-[24px] bg-tone p-4 sm:p-6">
@@ -39,26 +48,31 @@ export default function EcosystemFlow({ showStage = true }) {
           card shrink to its share of the row instead of pushing the last one off the edge.
         */}
         <ol className="grid gap-3 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] xl:gap-2 items-stretch">
-          {STEPS.map((s, i) => (
-            <React.Fragment key={s.step}>
-              <li className="flex min-w-0 flex-col rounded-2xl bg-white p-4 ring-1 ring-tone-3">
-                <p className="flex items-center gap-2 font-spartan font-bold text-sunink">
-                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-sunink text-[13px] text-white">{i + 1}</span>
-                  {s.step}
-                </p>
-                <div className="mt-3 space-y-3">
-                  {s.keys.map((k) => <ProductChip key={k} k={k} showStage={showStage} />)}
-                </div>
-                <p className="mt-auto pt-3 t-small text-slate2">{s.note}</p>
-              </li>
-              {i < STEPS.length - 1 && (
-                <li aria-hidden="true" className="flex items-center justify-center text-slate2 md:hidden xl:flex">
-                  <ArrowRight size={18} className="hidden xl:block" />
-                  <ArrowDown size={18} className="xl:hidden" />
+          {STEPS.map((s, i) => {
+            return (
+              <React.Fragment key={s.step}>
+                <li className="flex min-w-0 flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-tone-3">
+                  {showArt && <GumaArt scene={STEP_ART[s.step]} className="aspect-[16/9]" />}
+                  <div className="flex flex-1 flex-col p-4">
+                    <p className="flex items-center gap-2 font-spartan font-bold text-sunink">
+                      <span className="grid size-6 shrink-0 place-items-center rounded-full bg-sunink text-[13px] text-white">{i + 1}</span>
+                      {s.step}
+                    </p>
+                    <div className="mt-3 space-y-3">
+                      {s.keys.map((k) => <ProductChip key={k} k={k} showStage={showStage} />)}
+                    </div>
+                    <p className="mt-auto pt-3 t-small text-slate2">{s.note}</p>
+                  </div>
                 </li>
-              )}
-            </React.Fragment>
-          ))}
+                {i < STEPS.length - 1 && (
+                  <li aria-hidden="true" className="flex items-center justify-center text-slate2 md:hidden xl:flex">
+                    <ArrowRight size={18} className="hidden xl:block" />
+                    <ArrowDown size={18} className="xl:hidden" />
+                  </li>
+                )}
+              </React.Fragment>
+            );
+          })}
         </ol>
 
         <div className="mt-3 flex items-center justify-center gap-2 t-small font-semibold text-night" aria-hidden="true">

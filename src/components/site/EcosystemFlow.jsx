@@ -4,8 +4,8 @@ import { productByKey } from "@/lib/company";
 import { StageBadge } from "./Kit";
 
 /*
-  How a merchant moves through GUMA OS: sell, get paid, deliver, restock, sell again. GumaAds, GumaChat and GumaPulse run under every step; Kuya Eddie,
-  the household app, brings household demand in.
+  How a merchant moves through GUMA OS: sell, get paid, deliver, restock, sell again.
+  GumaAds, GumaChat and GumaPulse run under every step.
   Every connection between tools is PLANNED, and labelled so.
 */
 const STEPS = [
@@ -33,12 +33,6 @@ export default function EcosystemFlow({ showStage = true }) {
   return (
     <div className="mt-12">
       <div className="rounded-[24px] bg-tone p-4 sm:p-6">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3 rounded-2xl bg-white px-4 py-3 ring-1 ring-tone-3">
-          <ProductChip k="kuyaeddie" showStage={showStage} />
-          <p className="t-small text-slate2 sm:ml-2">A household app built on GUMA OS: it brings household demand to local merchants.</p>
-        </div>
-        <div className="flex justify-center py-2 text-slate2" aria-hidden="true"><ArrowDown size={18} /></div>
-
         {/*
           Phones: one column with down arrows. Tablets and small laptops: numbered cards in two or three
           columns, no arrows. Wide screens: the five steps in a row with arrows. minmax(0,1fr) lets every

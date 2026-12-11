@@ -78,8 +78,8 @@ export const WAITLIST = {
   },
   gumapulse: {
     key: "gumapulse",
-    title: "See your business in one screen.",
-    sub: "GumaPulse brings sales, stock, payments and customers from every GUMA app into one view, and tells you each morning what needs attention.",
+    title: "Never run out on your busiest day.",
+    sub: "GumaPulse connects supply and demand: it reads what you sell and what you have, sees what will run out before it does, and lines up the reorder with your supplier for you to approve.",
     before: [
       "Sales added up at the end of the month, if at all.",
       "Stock runs out before anyone notices.",
@@ -91,13 +91,13 @@ export const WAITLIST = {
       "Your returning customers, by name.",
     ],
     features: [
-      ["One view of everything", "Orders from Guma Kart, jobs from PrintAir and household orders from Kuya Eddie, read together."],
-      ["A short list each morning", "Low stock, unpaid orders and customers who have gone quiet, in plain words."],
-      ["Better with every app", "Each GUMA app you add gives GumaPulse more to read, so the picture gets sharper as you grow."],
+      ["Demand, read live", "Orders from Guma Kart and counter sales from Veyron POS, read together as they happen."],
+      ["Supply, lined up", "Low stock spotted early and a reorder drafted with your supplier or on PrintAir, ready for you to approve."],
+      ["Sharper as you grow", "Every GUMA tool you add gives GumaPulse more to read, so the forecast gets better with time."],
     ],
     connects: ["gumakart", "printair", "kuyaeddie"],
     cost: "GumaPulse is planned as part of the paid GUMA plans. Prices will be published before launch.",
-    investor: "GumaPulse is the reason to stay: once a business sees its whole day in one screen, every app feeding that screen becomes harder to leave.",
+    investor: "GumaPulse connects the merchant to its suppliers. Once restocking runs on GUMA's data, the whole supply chain around the shop is on the platform, and that is hard to leave.",
   },
 };
 

@@ -51,7 +51,7 @@ export const FOUNDER = {
     "In 2013 he founded PSure, Inc., a network marketing company. He paid IT professionals close to a million pesos to build its system. It was never delivered, and the company never took off. That loss changed how he works: he taught himself to code, built his own website and systems, and made sure he would never again depend on someone else to ship.",
     "The question behind GUMA came from the palengke. Every time he bought daily needs, it nagged at him: “Bakit ang mahal ng sibuyas at bawang sa palengke, samantalang hindi naman kumikita nang maayos ang mga magsasaka?” Why are onions and garlic so expensive at the market, when the farmers who grow them barely earn? His answer was a direct-to-consumer model: help farmers earn more, and let customers pay less.",
     "He tested that model on his own business, D2C Printing, which found its customers through a Facebook page. That is where he met the problem GUMA solves. Orders get lost in the chat scroll. Payments are screenshots checked one by one. Regular customers drift away. And if the page is suspended, the business goes with it overnight. Small businesses are not designed to grow by default. They are designed to survive the day.",
-    "GUMA, from his family name Gumata, is his answer: GUMA OS, one app with nine intelligent tools. AI does the busywork. The owner stays in charge, owns her customer list, and can take her data with her.",
+    "GUMA, from his family name Gumata, is his answer: GUMA OS, one system that runs the whole business. AI does the busywork. The owner stays in charge, owns her customer list, and can take her data with her.",
     "GUMA is thirteen years in the making, from a question at the palengke in 2013 to a system built at 51. The goal is the one he had in Biology: help the people who need it most. Today that means Filipino sellers and farmers.",
   ],
 };
@@ -68,8 +68,9 @@ export const STAGES = {
 /*
   The product register. `preview` = a public site that loads today
   (checked 9 Dec 2026). A public preview alone does not make a product "In market".
-  PRODUCTS (below) are the nine intelligent tools of GUMA OS; Kuya Eddie is kept here
-  too, as a household app built on GUMA OS rather than a tool for the business owner.
+  PRODUCTS (below) are the intelligent tools of GUMA OS. Kuya Eddie is kept here too, as a household
+  app built on GUMA OS rather than a tool for the business owner. GumaWeb stays in the register but is
+  paused from the site for now (founder's decision, 11 Dec 2026): it is not in JOBS, so it is not shown.
 */
 const REGISTER = [
   {
@@ -152,7 +153,7 @@ const REGISTER = [
     purpose: "AI video ads and posts, made from one prompt.",
     customer: "Owners who need ads and posts every week but cannot hire a marketer or a videographer.",
     problem: "One video ad means paying a videographer and an editor, so most small businesses post a few photos when they have time, or nothing.",
-    osRole: "The marketing engine of GUMA OS: it builds ads from the products, prices and photos already in Guma Kart and GumaWeb, and it is the shared AI the other apps are designed to call on.",
+    osRole: "The marketing engine of GUMA OS: it builds ads from the products, prices and photos already in Guma Kart, and it is the shared AI the other apps are designed to call on.",
     stage: "live",
     preview: null,
   },
@@ -160,11 +161,11 @@ const REGISTER = [
     key: "gumapulse",
     name: "GumaPulse",
     icon: "/logos/icon-gumapulse.svg",
-    function: "Read the business",
-    purpose: "Business insights across every GUMA app.",
-    customer: "Owners who want to know how the business is doing today without opening five apps.",
-    problem: "Each tool keeps its own numbers, so the owner rarely sees the whole picture until it is too late.",
-    osRole: "The owner's view of GUMA OS: reads sales, stock, payments and customers and flags what needs attention.",
+    function: "Match supply and demand",
+    purpose: "Supply and demand automation: stock, suppliers and demand, connected.",
+    customer: "Owners who restock by guesswork and phone calls, and the suppliers who serve them.",
+    problem: "Stock runs out on the busiest day, suppliers hear about it last, and orders to suppliers are placed by feel.",
+    osRole: "The supply side of GUMA OS: reads sales and stock from every tool, sees what will run out before it does, and connects the owner to suppliers to reorder on time. The owner approves every order.",
     stage: "mvp",
     preview: null,
   },
@@ -196,20 +197,20 @@ const REGISTER = [
 
 /* The job each tool does, as the hero picture labels it. */
 const JOBS = {
-  gumaweb: "Get found", gumakart: "Sell online", veyron: "Sell at the counter", gumapay: "Get paid", bayango: "Deliver",
-  printair: "Restock supplies", aistudio: "Market", gumachat: "Bring them back", gumapulse: "Read the business",
+  gumakart: "Sell online", veyron: "Sell at the counter", gumapay: "Get paid", bayango: "Deliver",
+  printair: "Restock supplies", aistudio: "Market", gumachat: "Bring them back", gumapulse: "Match supply and demand",
 };
 /*
   The core loop the seed round proves first (founder's decision, 11 Dec 2026): sell, get paid, deliver.
   The other six tools are add-ons that keep the business growing, adopted once the loop works.
 */
 export const CORE_LOOP = ["gumakart", "gumapay", "bayango"];
-/* The nine intelligent tools of GUMA OS, in the order of a business day. `tier` is "core" or "addon". */
+/* The intelligent tools of GUMA OS, in the order of a business day. `tier` is "core" or "addon". */
 export const PRODUCTS = Object.keys(JOBS).map((k) => ({ ...REGISTER.find((p) => p.key === k), job: JOBS[k], tier: CORE_LOOP.includes(k) ? "core" : "addon" }));
 export const CORE_TOOLS = CORE_LOOP.map((k) => PRODUCTS.find((p) => p.key === k));
 export const ADDON_TOOLS = PRODUCTS.filter((p) => p.tier === "addon");
 /* Built on GUMA OS, but for households rather than the business owner. */
-export const HOUSEHOLD_APPS = REGISTER.filter((p) => !JOBS[p.key]);
+export const HOUSEHOLD_APPS = REGISTER.filter((p) => p.key === "kuyaeddie");
 
 export const productByKey = Object.fromEntries([...PRODUCTS, ...HOUSEHOLD_APPS].map((p) => [p.key, p]));
 
@@ -217,13 +218,13 @@ export const productByKey = Object.fromEntries([...PRODUCTS, ...HOUSEHOLD_APPS].
 export const STATUS_TODAY = {
   built: [
     "Guma Kart, PrintAir, BayanGo and GumaAds are live and publicly usable, and so is Kuya Eddie, the household app built on GUMA OS. Payments through a licensed gateway and business registration are being completed.",
-    "GumaWeb, GumaPay, GumaPulse and GumaChat are in the MVP stage: a working first version, being tested before public launch. Veyron POS is in development.",
+    "GumaPay, GumaPulse and GumaChat are in the MVP stage: a working first version, being tested before public launch. Veyron POS is in development.",
     "A founder team with twelve years of print and online-selling operations in Pampanga.",
   ],
   notYet: [
     "One shared GUMA account across the tools.",
     "A shared wallet or payment system. Any payment or remittance feature will run through licensed partners.",
-    "Public launch of the four tools in the MVP stage, and of Veyron POS.",
+    "Public launch of the three tools in the MVP stage, and of Veyron POS.",
     "Verified revenue, merchant counts or pilot results to publish.",
   ],
 };

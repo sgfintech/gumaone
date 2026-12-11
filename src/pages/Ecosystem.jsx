@@ -2,19 +2,17 @@ import React from "react";
 import { Stagger, Item } from "@/components/home/Payong";
 import { PageShell, Section, StageBadge, InvestorCta, SecondaryLink } from "@/components/site/Kit";
 import EcosystemFlow from "@/components/site/EcosystemFlow";
-import { productByKey } from "@/lib/company";
 
 /* How GUMA OS is intended to work. Every cross-product connection here is planned, and labelled so. */
 
 const LAYERS = [
   ["One business identity", "The business signs up once. Its name, location, products and customers are shared by every GUMA tool it uses."],
-  ["Shared intelligence", "GumaAds writes for every tool, GumaChat's agents follow up with customers, and GumaPulse turns the data into what the owner should do next. A person approves anything important."],
-  ["The tools", "Nine intelligent tools, each useful alone: GumaWeb, Guma Kart, Veyron POS, GumaPay, BayanGo, PrintAir, GumaAds, GumaChat and GumaPulse. Kuya Eddie, a household app, is built on the same system."],
+  ["Shared intelligence", "GumaAds writes for every tool, GumaChat's agents follow up with customers, and GumaPulse matches supply with demand and lines up supplier reorders. A person approves anything important."],
+  ["The tools", "Intelligent tools, each useful alone: Guma Kart, Veyron POS, GumaPay, BayanGo, PrintAir, GumaAds, GumaChat and GumaPulse. Kuya Eddie, a household app, is built on the same system."],
   ["Shared transactions", "Orders, payments through licensed partners, print jobs and deliveries move between tools without retyping."],
 ];
 
 const CONNECTIONS = [
-  ["GumaWeb → Guma Kart", "A claimed website gets a store, so the business can take orders the day it is found."],
   ["Guma Kart → GumaPay", "Each order's payment is checked, matched and recorded once, whichever way the buyer paid."],
   ["Guma Kart + Veyron POS → one record", "Online and counter sales come off one stock count and land on one customer record."],
   ["Guma Kart → BayanGo", "A paid order books a local delivery with tracking for the buyer."],
@@ -22,16 +20,7 @@ const CONNECTIONS = [
   ["GumaAds → all tools", "Video ads and posts made from the merchant's own products and prices."],
   ["Customer record → GumaChat", "Reminders, back-in-stock notes and promos drafted from purchase history, sent only after the owner approves, and only to customers who opted in."],
   ["Kuya Eddie → local merchants", "Household errands and purchases routed to merchants in the ecosystem."],
-  ["All tools → GumaPulse", "Sales, stock, payments and deliveries in one view for the owner."],
-];
-
-const FREE = ["A ready-made website for the business", "Basic business profile and contact details", "A link to start selling with Guma Kart"];
-const PAID = ["A custom domain", "Advanced templates and content updates", "Online booking and selling features", "AI-written content and priority support"];
-const SAFEGUARDS = [
-  "Only public business information is used, with its source recorded.",
-  "No website is published as the business's own until the owner verifies and claims it.",
-  "Owners can correct details, opt out or have a site taken down at any time.",
-  "Businesses that ask not to be contacted are suppressed from the programme.",
+  ["All tools → GumaPulse → suppliers", "Sales and stock from every tool forecast what will run out; a supplier reorder is drafted for the owner to approve."],
 ];
 
 export default function Ecosystem() {
@@ -42,7 +31,7 @@ export default function Ecosystem() {
           <Stagger className="max-w-3xl">
             <Item as="h1" className="t-display lg:!text-[clamp(2.5rem,1.4rem+2.6vw,3.75rem)]">How GUMA OS is designed to work.</Item>
             <Item as="p" className="mt-6 t-lead text-slate2">
-              A small business has the same jobs every day: get found, sell online and at the counter, get paid, deliver, restock, keep up with marketing, bring customers back and know how it is doing. GUMA OS gives each job an intelligent tool and connects them, so the business runs as one system and the owner stays in charge. The tools are being built first; the connections are what comes next.
+              A small business has the same jobs every day: sell online and at the counter, get paid, deliver, restock, keep up with marketing, bring customers back and keep supply in step with demand. GUMA OS connects them into one automated system, so the business runs as one and the owner stays in charge. The tools are being built first; the connections are what comes next.
             </Item>
           </Stagger>
         </div>
@@ -84,36 +73,8 @@ export default function Ecosystem() {
         </div>
       </Section>
 
-      <Section id="gumaweb" tone="night" eyebrow="The acquisition wedge · In development" title="&ldquo;We created and prepared your website. Claim it absolutely free.&rdquo;">
-        <div className="mt-8 grid lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-5">
-            <div className="flex items-center gap-4">
-              <img src={productByKey.gumaweb.icon} alt="" className="w-12 h-12 rounded-xl" />
-              <StageBadge stage="development" />
-            </div>
-            <p className="mt-6 text-haze">
-              GumaWeb is planned to prepare a simple website for businesses that have none, then invite the owner to claim it free. Claiming brings the business into GUMA OS, where it can start selling with Guma Kart and add other products later. No sites have been created or claimed yet; the programme launches with the safeguards on the right.
-            </p>
-          </div>
-          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
-            <div className="rounded-[24px] bg-night-2 p-6 ring-1 ring-white/10">
-              <h3 className="font-semibold">Free</h3>
-              <ul className="mt-3 space-y-2 text-haze">{FREE.map((f) => <li key={f}>{f}</li>)}</ul>
-            </div>
-            <div className="rounded-[24px] bg-night-2 p-6 ring-1 ring-white/10">
-              <h3 className="font-semibold">Paid, optional</h3>
-              <ul className="mt-3 space-y-2 text-haze">{PAID.map((f) => <li key={f}>{f}</li>)}</ul>
-            </div>
-            <div className="sm:col-span-2 rounded-[24px] bg-night-2 p-6 ring-1 ring-white/10">
-              <h3 className="font-semibold">Safeguards before launch</h3>
-              <ul className="mt-3 space-y-2 text-haze list-disc pl-5">{SAFEGUARDS.map((f) => <li key={f}>{f}</li>)}</ul>
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      <Section eyebrow="Next" title="See each tool in detail.">
-        <p className="mt-6"><SecondaryLink to="/apps">The nine intelligent tools</SecondaryLink></p>
+      <Section tone="tone" eyebrow="Next" title="See each tool in detail.">
+        <p className="mt-6"><SecondaryLink to="/apps">The intelligent tools</SecondaryLink></p>
       </Section>
 
       <InvestorCta />

@@ -215,7 +215,7 @@ export default function Waitlist() {
           <h2 className="t-head max-w-[14ch]">Be first in line for {p.name}.</h2>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
             <JoinButton>Save my place</JoinButton>
-            <Link to="/apps" className="font-semibold underline decoration-sun decoration-2 underline-offset-[6px] text-night hover:decoration-night">See all nine tools</Link>
+            <Link to="/apps" className="font-semibold underline decoration-sun decoration-2 underline-offset-[6px] text-night hover:decoration-night">See all the tools</Link>
           </div>
         </div>
       </section>

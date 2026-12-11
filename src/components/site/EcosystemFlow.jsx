@@ -4,13 +4,11 @@ import { productByKey } from "@/lib/company";
 import { StageBadge } from "./Kit";
 
 /*
-  How a merchant moves through GUMA OS with the nine intelligent tools: get found, sell, get paid,
-  deliver, restock, sell again. GumaAds, GumaChat and GumaPulse run under every step; Kuya Eddie,
+  How a merchant moves through GUMA OS: sell, get paid, deliver, restock, sell again. GumaAds, GumaChat and GumaPulse run under every step; Kuya Eddie,
   the household app, brings household demand in.
   Every connection between tools is PLANNED, and labelled so.
 */
 const STEPS = [
-  { step: "Get found", keys: ["gumaweb"], note: "A free business website brings the owner in." },
   { step: "Sell", keys: ["gumakart", "veyron"], note: "Chats become orders; counter sales come off one stock count." },
   { step: "Get paid", keys: ["gumapay"], note: "Every payment checked and recorded." },
   { step: "Deliver", keys: ["bayango"], note: "The order reaches the buyer." },
@@ -46,7 +44,7 @@ export default function EcosystemFlow({ showStage = true }) {
           columns, no arrows. Wide screens: the five steps in a row with arrows. minmax(0,1fr) lets every
           card shrink to its share of the row instead of pushing the last one off the edge.
         */}
-        <ol className="grid gap-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] xl:gap-2 items-stretch">
+        <ol className="grid gap-3 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] xl:gap-2 items-stretch">
           {STEPS.map((s, i) => (
             <React.Fragment key={s.step}>
               <li className="flex min-w-0 flex-col rounded-2xl bg-white p-4 ring-1 ring-tone-3">
@@ -84,7 +82,7 @@ export default function EcosystemFlow({ showStage = true }) {
           </div>
           <div className="flex flex-col gap-2">
             <ProductChip k="gumapulse" showStage={showStage} />
-            <p className="t-small text-slate2">Reads every step and shows the owner what needs attention today.</p>
+            <p className="t-small text-slate2">Matches supply with demand: sees what will run out and lines up the supplier reorder for the owner to approve.</p>
           </div>
         </div>
       </div>

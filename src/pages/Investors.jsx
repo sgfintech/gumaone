@@ -46,14 +46,14 @@ const COMPARE = [
 
 const EDGES = [
   ["One ecosystem, not one tool", "A merchant can start anywhere and grow into the rest without starting over. Competitors sell one function."],
-  ["A free way in", "GumaWeb's free business website and a free Guma Kart store lower the cost of acquiring a merchant to near zero."],
+  ["A free way in", "A free Guma Kart store lowers the cost of acquiring a merchant to near zero."],
   ["Built for provincial Philippine businesses", "Filipino and Taglish workflows, local payment habits and delivery outside the big cities."],
   ["Founders from the customer's world", "Twelve years running a print shop and selling online. The products come from lived problems."],
 ];
 
 const REVENUE = [
-  ["Free entry", "Business website, basic store, quotes.", "Acquisition. Brings merchants in at no cost.", "Planned"],
-  ["Software subscriptions", "Premium store and website tools, GumaAds and GumaPulse plans.", "Recurring revenue that grows with each product adopted.", "Proposed"],
+  ["Free entry", "Basic store, quotes.", "Acquisition. Brings merchants in at no cost.", "Planned"],
+  ["Software subscriptions", "Premium store tools, GumaAds and GumaPulse plans.", "Recurring revenue that grows with each product adopted.", "Proposed"],
   ["Transaction fees", "A small share of orders, print jobs, deliveries and payments processed through GumaPay's licensed partners.", "Revenue that grows with merchant sales volume.", "Proposed"],
   ["Usage-based AI", "Credits for AI video ads, posts and automation above a plan's allowance.", "High-margin usage revenue.", "Proposed"],
   ["Services and partners", "Setup and onboarding; payment and remittance revenue only through licensed partners.", "Higher-touch and partner revenue.", "Proposed"],
@@ -67,7 +67,6 @@ const EXPANSION = [
 
 const MILESTONES = [
   ["Prove the first business loop", "Pilot merchants in Central Luzon sell, get paid and deliver through GUMA products, with real transactions."],
-  ["Launch the GumaWeb free-website programme", "With business verification, consent, correction and takedown built in before any site is published."],
   ["Connect the first two products", "One GUMA account and one customer record shared by two products, starting with Guma Kart."],
   ["Report the numbers that matter", "Active merchants, products per merchant, order volume, repeat purchases and contribution margin."],
 ];
@@ -75,7 +74,7 @@ const MILESTONES = [
 const USE_OF_FUNDS = ["Product and engineering", "Merchant acquisition and onboarding", "Compliance, legal and partnerships", "Operations and support"];
 
 const RISKS = [
-  ["Focus", "Nine tools is a lot for an early team.", "Prove one loop with two or three tools first; the rest follow evidence."],
+  ["Focus", "Eight tools is a lot for an early team.", "Prove one loop with two or three tools first; the rest follow evidence."],
   ["Regulation", "Payments, stored value and remittance are regulated.", "GUMA will offer these only through licensed partners and claims no regulatory approval it does not hold."],
   ["Data and consent", "Pre-built business websites use public business data.", "Verification, consent, correction, suppression and takedown before launch."],
   ["Competition", "Large platforms could copy single features.", "Compete on the connected ecosystem and provincial reach, not on one feature."],
@@ -91,7 +90,7 @@ function Proposition() {
             The investor case for GUMA OS.
           </Item>
           <Item as="p" className="mt-6 t-lead text-haze max-w-[50ch]">
-            Guma One is building GUMA OS, an AI-powered, human-led business optimization system: nine intelligent tools, designed to work together, that let a micro or small business get found, sell, get paid, deliver, restock, market and bring customers back from one place, with the owner in charge. Merchants enter free with one tool and adopt more as they grow. Each tool adopted is another revenue line from the same customer.
+            Guma One is building GUMA OS, an AI-powered, human-led business optimization system: one system, with intelligent tools that work together, that lets a micro or small business sell, get paid, deliver, restock, market and bring customers back from one place, with the owner in charge. Merchants enter free with one tool and adopt more as they grow. Each tool adopted is another revenue line from the same customer.
           </Item>
           <Item className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
             <PrimaryLink href="#contact" onDark>Request the investor brief</PrimaryLink>
@@ -169,10 +168,10 @@ export default function Investors() {
       </Section>
 
       <Section id="building" eyebrow="What GUMA is building" title="GUMA OS, an SMB Digital Operating Ecosystem."
-        lead="GUMA OS is the AI layer that coordinates a set of intelligent business tools. Its job is SMB Ecosystem Orchestration: one business identity, one customer record and orders that move between tools, so the business runs as one system instead of nine apps. It is not one giant app; each tool stays focused and can be adopted on its own, and the owner approves anything important." />
+        lead="GUMA OS is the AI layer that coordinates a set of intelligent business tools. Its job is SMB Ecosystem Orchestration: one business identity, one customer record and orders that move between tools, so the business runs as one system instead of a pile of apps. It is not one giant app; each tool stays focused and can be adopted on its own, and the owner approves anything important." />
 
-      <Section id="products" tone="tone" eyebrow="Nine intelligent tools" title="Nine tools designed. One loop proven first."
-        lead="The seed round proves the core loop: sell on Guma Kart, get paid through GumaPay, deliver with BayanGo. The six add-on tools keep the business growing once the loop works.">
+      <Section id="products" tone="tone" eyebrow="Intelligent tools" title="One system designed. One loop proven first."
+        lead="The seed round proves the core loop: sell on Guma Kart, get paid through GumaPay, deliver with BayanGo. The add-on tools keep the business growing once the loop works.">
         {[["The core loop", CORE_TOOLS], ["Add-on tools", ADDON_TOOLS]].map(([heading, tools]) => (
           <div key={heading} className="mt-12 first:mt-12">
             <h3 className="font-spartan font-bold text-[1.375rem] text-night">{heading}</h3>

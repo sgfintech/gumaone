@@ -7,7 +7,7 @@ import { CORE_TOOLS, ADDON_TOOLS, HOUSEHOLD_APPS, STAGES } from "@/lib/company";
 import { UPCOMING_APPS } from "@/lib/apps";
 import { WAITLIST } from "@/lib/waitlist";
 
-/* The nine intelligent tools, then the household app and the upcoming concepts, kept clearly apart. */
+/* The intelligent tools (core loop, then add-ons), then the household app and the upcoming concepts, kept clearly apart. */
 
 function ProductCard({ p }) {
   return (
@@ -56,7 +56,7 @@ export default function Products() {
       <section className="bg-white">
         <div className="max-w-7xl mx-auto px-6 pt-16 md:pt-24 pb-4">
           <Stagger className="max-w-3xl">
-            <Item as="h1" className="t-display lg:!text-[clamp(2.5rem,1.4rem+2.6vw,3.75rem)]">The nine intelligent tools of GUMA OS.</Item>
+            <Item as="h1" className="t-display lg:!text-[clamp(2.5rem,1.4rem+2.6vw,3.75rem)]">The intelligent tools of GUMA OS.</Item>
             <Item as="p" className="mt-6 t-lead text-slate2">Each tool does one business job, uses AI for the busywork and is being built to work with the others. The owner stays in charge, and adopts only the tools the business needs.</Item>
           </Stagger>
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 t-small text-slate2">
@@ -71,7 +71,7 @@ export default function Products() {
       </Section>
 
       <Section id="addons" tone="tone" eyebrow="Add-on tools" title="Grow and automate when ready."
-        lead="Six tools a business adds once the loop is working: the counter, supplies, marketing, follow-ups, insights and getting found.">
+        lead="Tools a business adds once the loop is working: the counter, supplies, marketing, follow-ups, and supply and demand.">
         <ul className="space-y-4 mt-10">{ADDON_TOOLS.map((p) => <ProductCard key={p.key} p={p} />)}</ul>
         <p className="mt-6 t-small text-slate2 max-w-[70ch]">A public preview is a site anyone can open. It does not mean the tool is generally available or used by paying customers.</p>
       </Section>
@@ -81,7 +81,7 @@ export default function Products() {
       </Section>
 
       <Section id="upcoming" tone="tone" eyebrow="Upcoming concepts" title="Ideas for later, not part of the core."
-        lead="The team has explored other products. They are not part of the nine-tool plan and are not what the seed round funds.">
+        lead="The team has explored other products. They are not part of the GUMA OS plan and are not what the seed round funds.">
         <ul className="mt-8 flex flex-wrap gap-2">
           {UPCOMING_APPS.map((a) => (
             <li key={a.key}><Link to={`/apps/${a.key}`} className="inline-flex rounded-full bg-white px-4 py-2 t-small font-semibold text-slate2 hover:text-night">{a.name}</Link></li>

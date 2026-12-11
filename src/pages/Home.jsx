@@ -22,20 +22,20 @@ function HomeHero() {
           {/* The product is the headline; Guma One is the company that builds it. */}
           <motion.h1 {...fade(0.04)} className="t-display lg:!text-[clamp(2.75rem,1.2rem+3vw,4.25rem)] max-w-[16ch]">
             <span className="block font-spartan tracking-[-0.01em] text-sunink">GUMA OS.</span>
-            <span className="block">Your whole business, working as one.</span>
+            <span className="block">One system that runs the whole business.</span>
           </motion.h1>
           <motion.p {...fade(0.12)} className="mt-5 font-spartan font-bold text-[clamp(1.25rem,1rem+1vw,1.75rem)] leading-tight tracking-[-0.01em]">
             <span className="text-night whitespace-nowrap">All-in-one.</span> <span className="text-leaf whitespace-nowrap">AI-powered.</span> <span className="text-[#1D6FA3] whitespace-nowrap">Human-led.</span>
           </motion.p>
           {/*
-            The system carries the weight: one connected, intelligent whole that thinks ahead.
-            The owner keeps the decisions. The nine tools are the supporting line, not the headline.
+            GUMA OS is the subject: one automated system at the centre of the shop. The tools are not named
+            here; the wheel beside it shows them lighting up as the system drives them. The owner keeps the calls.
           */}
           <motion.p {...fade(0.18)} className="mt-4 t-lead text-night max-w-[46ch]">
-            One intelligent system for Philippine small businesses. Selling, payments, delivery and every job around them share one customer record, so nothing is typed twice and nothing gets lost in the chats. GUMA OS handles the busywork and spots what needs attention. You make the calls.
+            GUMA OS sits at the centre of a Philippine small business and keeps it moving as one. A single order sets off the rest automatically: the payment is matched, a rider is booked, stock is counted, supplies are reordered and regulars are reminded. One record underneath, so nothing is typed twice. You make the calls.
           </motion.p>
           <motion.p {...fade(0.21)} className="mt-3 t-small font-semibold text-sunink">
-            One app, nine tools. Starting with sell, get paid, deliver.
+            Starting with the core loop: sell, get paid, deliver.
           </motion.p>
           <motion.dl {...fade(0.24)} className="mt-7 grid grid-cols-3 max-w-[30rem] divide-x divide-tone-3 rounded-2xl bg-white/80 ring-1 ring-tone-3">
             {[
@@ -76,7 +76,6 @@ function HomeHero() {
 // In the order of a business day (same order as the tools).
 // [business job, how it is done today, tool key, what the tool does in a line]
 const TOOLS = [
-  ["Getting found online", "None, or a page nobody can find", "gumaweb", "A free website for the business, ready to claim."],
   ["Taking orders", "Typed out from Messenger and Viber chats", "gumakart", "Chat orders land in one list, ready to pay and ship."],
   ["Selling at the counter", "A notebook, and stock counted by eye", "veyron", "Ring up sales, keep one stock count and save every sale to the customer's record."],
   ["Getting paid", "GCash screenshots checked one by one", "gumapay", "Every payment matched to its order, through licensed partners."],
@@ -84,7 +83,7 @@ const TOOLS = [
   ["Restocking supplies", "Phone calls to print shops", "printair", "Order printed cups, labels and packaging in bulk and follow the job."],
   ["Marketing and ads", "A few photos posted when there is time", "aistudio", "One prompt becomes a video ad and a week of posts."],
   ["Bringing customers back", "Hoping regulars remember you", "gumachat", "One inbox, and an AI agent that drafts reminders and promos for the owner to approve."],
-  ["Knowing how the business is doing", "Guesswork at the end of the month", "gumapulse", "Sales, stock and payments in one view, with what needs attention."],
+  ["Matching supply and demand", "Restocking by guesswork and phone calls", "gumapulse", "Sees what will run out before it does and lines up the supplier reorder for approval."],
 ];
 
 function Problem() {
@@ -99,7 +98,7 @@ function Problem() {
       <OrderStory />
       <details className="mt-10 group/all">
         <summary className="cursor-pointer list-none inline-flex items-center gap-2 font-semibold text-night underline decoration-sun decoration-2 underline-offset-[6px]">
-          See all nine business jobs and the tool for each
+          See every business job and the tool for each
           <span aria-hidden="true" className="text-sunink transition-transform duration-200 group-open/all:rotate-45">+</span>
         </summary>
       <div className="mt-6 overflow-hidden rounded-[24px] bg-white ring-1 ring-tone-3">
@@ -149,7 +148,7 @@ function Ecosystem() {
     >
       <EcosystemFlow />
       <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-        <PrimaryLink to="/apps">See all nine tools</PrimaryLink>
+        <PrimaryLink to="/apps">See all the tools</PrimaryLink>
         <SecondaryLink to="/ecosystem">How the ecosystem works</SecondaryLink>
       </div>
     </Section>
@@ -267,7 +266,7 @@ function Focus() {
       id="focus"
       tone="tone"
       eyebrow="The focus"
-      title="Nine tools designed. One loop proven first."
+      title="One system designed. One loop proven first."
       lead="Liza's loop comes first: she sells on Guma Kart, gets paid through GumaPay, and BayanGo delivers. The seed round proves that loop with paying merchants before anything else. The other six tools are add-ons that keep the business growing and automate more of the work, adopted once the loop is working."
     >
       <div className="mt-12 rounded-[24px] bg-white p-4 sm:p-6">

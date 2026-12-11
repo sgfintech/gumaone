@@ -1,21 +1,34 @@
 import React from "react";
-import { motion, useReducedMotion, useMotionValue, useSpring, useTransform, useMotionTemplate, animate } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, useMotionValue, useSpring, useTransform, useMotionTemplate, animate } from "framer-motion";
 import { APPS } from "@/lib/apps";
 import { PRODUCTS } from "@/lib/company";
 import { WAITLIST as WAITLIST_PAGES } from "@/lib/waitlist";
 
 /*
-  The hero wheel. GUMA OS is the hub and the nine intelligent tools sit at the ends of
-  the spokes, each with its job under its name. Apps on the waitlist are not shown here; they have their own
-  section further down the homepage. The wheel is a disc in 3D space: it tilts back in perspective,
-  slowly rocks and spins, and leans toward the pointer. Every logo is a
-  billboard: it counter-spins and undoes the tilt, so the real logos always
-  face the viewer, while the far side of the wheel recedes in depth.
+  The hero wheel: GUMA OS at the centre, running the business as one automated system.
+  The hub is the star. The tools are small, unlabelled icons on the rim, and an automation cycle lights
+  them up one at a time, in the order one order flows through the business (order, payment, delivery,
+  stock, supply, restock, marketing, follow-up), while a caption says what GUMA OS just did.
+  The motion is unchanged from before: the disc tilts back in perspective, slowly rocks and spins, and
+  leans toward the pointer; every icon is a billboard that faces the viewer and bobs over its shadow.
+  Reduced motion: no spin, no cycle, one still caption.
 */
 
 /* Clockwise from the top, in the order of a business day (the order of the register in company.js). */
-/* The core loop (Guma Kart, GumaPay, BayanGo) gets a yellow job label; the add-ons keep the dark one. */
-const CORE = PRODUCTS.map((p) => ({ key: p.key, label: p.name, icon: p.icon, job: p.job, core: p.tier === "core" }));
+const CORE = PRODUCTS.map((p) => ({ key: p.key, label: p.name, icon: p.icon, job: p.job }));
+
+/* One order setting the whole system moving: what GUMA OS does at each step, and which tool does it. */
+const AUTOMATION = [
+  ["gumakart", "New order from a chat, logged"],
+  ["gumapay", "Payment matched to the order"],
+  ["bayango", "Rider booked for delivery"],
+  ["veyron", "Stock count updated"],
+  ["gumapulse", "Low stock spotted, supplier reorder lined up"],
+  ["printair", "Printed cups restocked in bulk"],
+  ["aistudio", "Payday ad drafted from the menu"],
+  ["gumachat", "Regulars reminded, replies coming in"],
+].filter(([k]) => CORE.some((c) => c.key === k));
+const STEP_MS = 2400;
 
 /* The floating-icon look: a 3 px stacked edge (the "thickness"), then a soft drop shadow. drop-shadow follows the icon's own shape. */
 const FLOAT_3D = [
@@ -24,7 +37,7 @@ const FLOAT_3D = [
   "drop-shadow(0 1px 0 rgba(15,47,81,0.16))",
   "drop-shadow(0 9px 10px rgba(15,47,81,0.28))",
 ].join(" ");
-const SPOKE_R = 37; // % of the wheel, from the centre to each core app
+const SPOKE_R = 37; // % of the wheel, from the centre to each tool
 const RIM_R = 51.5; // % of the wheel, a faint outer ring for depth
 const TURN = "120s";
 
@@ -34,8 +47,8 @@ const at = (r, deg) => {
 };
 
 /*
-  A core app links to its live site; a live app without a public link goes to its page here;
-  an app not yet live goes to its waitlist page. An app missing from the registry is not a link.
+  A tool links to its live site; a live tool without a public link goes to its page here;
+  a tool not yet live goes to its waitlist page. A tool missing from the registry is not a link.
 */
 const hrefFor = (key) => {
   const app = APPS.find((a) => a.key === key);
@@ -70,6 +83,17 @@ function useTilt(reduce) {
   return { rx, ry };
 }
 
+/* Steps through the automation cycle while motion is allowed. */
+function useCycle(reduce) {
+  const [step, setStep] = React.useState(0);
+  React.useEffect(() => {
+    if (reduce) return undefined;
+    const id = setInterval(() => setStep((s) => (s + 1) % AUTOMATION.length), STEP_MS);
+    return () => clearInterval(id);
+  }, [reduce]);
+  return reduce ? null : AUTOMATION[step];
+}
+
 const TiltContext = React.createContext(null);
 
 /* Undo the disc's tilt so its children face the viewer, lifted off the disc by `lift` px. */
@@ -88,12 +112,14 @@ export default function AppWheel() {
   const tilt = useTilt(reduce);
   const plane = useMotionTemplate`rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`;
   const p3d = { transformStyle: "preserve-3d" };
+  const current = useCycle(reduce);
+  const activeKey = current?.[0];
+  const activeTool = CORE.find((c) => c.key === activeKey);
 
   return (
     <TiltContext.Provider value={tilt}>
     <div className="relative mx-auto w-full max-w-[600px] aspect-square" style={{ perspective: "1400px" }}>
      <motion.div className="absolute inset-0" style={{ ...p3d, transform: plane }}>
-      {/* rim glow */}
 
       {/* the turning wheel */}
       <div className="absolute inset-0" style={{ ...spin, ...p3d }}>
@@ -105,13 +131,14 @@ export default function AppWheel() {
             const t = (deg * Math.PI) / 180;
             const x = 50 + SPOKE_R * Math.sin(t), y = 50 - SPOKE_R * Math.cos(t);
             const d = `M50 50 L${x} ${y}`;
-            const col = i % 2 ? "#2BA8E0" : "#6EAE1E";
+            const on = c.key === activeKey;
             return (
               <g key={c.key}>
-                <path d={d} stroke="#D6E4EE" strokeWidth="0.7" />
-                {!reduce && (
-                  <circle r="0.9" fill={col}>
-                    <animateMotion dur={`${2.4 + (i % 3) * 0.4}s`} begin={`${i * 0.35}s`} repeatCount="indefinite" path={d} keyPoints="1;0" keyTimes="0;1" calcMode="linear" />
+                <path d={d} stroke={on ? "#016F65" : "#D6E4EE"} strokeWidth={on ? 1.1 : 0.6} style={{ transition: "stroke 300ms, stroke-width 300ms" }} />
+                {/* GUMA OS acts: a pulse runs from the hub out to the tool it is driving right now */}
+                {on && (
+                  <circle key={`pulse-${c.key}`} r="1.3" fill="#F2A93B">
+                    <animateMotion dur="1.2s" repeatCount="indefinite" path={d} />
                   </circle>
                 )}
               </g>
@@ -119,11 +146,12 @@ export default function AppWheel() {
           })}
         </svg>
 
-        {/* core apps at the spoke ends */}
+        {/* the tools at the spoke ends: small and quiet, lit up only when GUMA OS drives them */}
         {CORE.map((c, i) => {
           const href = hrefFor(c.key);
           const ext = !!href && href.startsWith("http");
-          const Tag = href ? motion.a : motion.div;
+          const Tag = href ? "a" : "div";
+          const on = c.key === activeKey;
           return (
             <div key={c.key} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ ...at(SPOKE_R, (360 / CORE.length) * i), ...p3d }}>
               <div style={{ ...upright, ...p3d }}>
@@ -131,25 +159,26 @@ export default function AppWheel() {
                 <Tag
                   {...(href ? { href } : {})}
                   {...(ext ? { target: "_blank", rel: "noopener" } : {})}
-                  initial={reduce ? false : { opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1], delay: 0.4 + i * 0.05 }}
-                  className="group flex flex-col items-center gap-1.5"
+                  title={`${c.label}: ${c.job}`}
+                  className="group flex flex-col items-center"
                 >
-                  {/* Floating 3D icon: no tile. A stacked edge gives depth, a soft shadow lifts it, and it bobs over its own ground shadow. */}
-                  <span className="relative flex flex-col items-center transition-transform duration-200 group-hover:scale-[1.08] group-active:scale-[0.97]">
+                  <motion.span
+                    className="relative flex flex-col items-center"
+                    initial={reduce ? false : { opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: reduce || !activeKey || on ? 1 : 0.5, scale: on ? 1.22 : 1 }}
+                    transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
+                  >
+                    {on && <span aria-hidden="true" className="absolute -inset-2 rounded-full ring-2 ring-sun-2/70 g1-ripple" />}
                     <img
                       src={c.icon}
                       alt=""
-                      className="g1-bob w-12 h-12 sm:w-[68px] sm:h-[68px] object-contain"
+                      className="g1-bob w-9 h-9 sm:w-[50px] sm:h-[50px] object-contain transition-transform duration-200 group-hover:scale-110"
                       style={{ filter: FLOAT_3D, animationDelay: `${-i * 0.55}s` }}
                       draggable={false}
                     />
-                    <span aria-hidden="true" className="g1-bob-shadow -mt-0.5 h-1.5 w-7 sm:w-10 rounded-[50%] bg-night/25 blur-[3px]" style={{ animationDelay: `${-i * 0.55}s` }} />
-                  </span>
-                  <span className="hidden sm:block whitespace-nowrap rounded-full bg-white/90 px-2.5 py-0.5 text-[13px] font-semibold text-night">{c.label}</span>
-                  {c.job && <span className={`hidden sm:block -mt-0.5 whitespace-nowrap rounded-full px-2 py-px text-[10.5px] font-semibold tracking-[0.02em] ${c.core ? "bg-sun-2 text-night" : "bg-night text-[#D9F0B8]"}`}>{c.job}</span>}
-                  <span className="sr-only sm:hidden">{c.label}{c.job ? ` (${c.job}${c.core ? ", core loop" : ""})` : ""}</span>
+                    <span aria-hidden="true" className="g1-bob-shadow -mt-0.5 h-1.5 w-6 sm:w-8 rounded-[50%] bg-night/25 blur-[3px]" style={{ animationDelay: `${-i * 0.55}s` }} />
+                  </motion.span>
+                  <span className="sr-only">{c.label}: {c.job}{ext ? " (opens in a new tab)" : ""}</span>
                 </Tag>
                </Billboard>
               </div>
@@ -158,27 +187,47 @@ export default function AppWheel() {
         })}
       </div>
 
-      {/* the hub: lifted highest off the disc, always facing the viewer */}
+      {/* the hub: GUMA OS, lifted highest off the disc, always facing the viewer */}
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" style={p3d}>
        <Billboard lift={70}>
         <motion.div
           initial={reduce ? false : { opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1], delay: 0.2 }}
-          className="relative flex flex-col items-center justify-center w-[104px] h-[104px] sm:w-[136px] sm:h-[136px] rounded-full bg-night text-white ring-4 ring-white"
+          className="relative flex flex-col items-center justify-center w-[128px] h-[128px] sm:w-[176px] sm:h-[176px] rounded-full bg-night text-white ring-4 ring-white shadow-[0_24px_48px_-20px_rgba(15,47,81,0.6)]"
         >
           {!reduce && <span className="absolute inset-0 rounded-full ring-2 ring-sun-2/60 g1-ripple" aria-hidden="true" />}
+          {!reduce && <span className="absolute -inset-3 rounded-full ring-1 ring-sun-2/30 g1-ripple" style={{ animationDelay: "1.2s" }} aria-hidden="true" />}
           {/* GUMA OS mark (Connected G) and the custom wordmark, versions drawn for dark backgrounds */}
-          <img src="/logos/guma-os-mark-dark.svg" alt="" className="w-9 h-9 sm:w-12 sm:h-12" draggable={false} />
-          <img src="/logos/guma-os-wordmark-dark.svg" alt="GUMA OS" className="mt-1.5 h-[11px] sm:h-[15px] w-auto" draggable={false} />
+          <img src="/logos/guma-os-mark-dark.svg" alt="" className="w-11 h-11 sm:w-16 sm:h-16" draggable={false} />
+          <img src="/logos/guma-os-wordmark-dark.svg" alt="GUMA OS" className="mt-2 h-[13px] sm:h-[18px] w-auto" draggable={false} />
           <span className="mt-1 text-[10px] sm:text-[12px] text-[#D9F0B8]">by Guma One</span>
         </motion.div>
        </Billboard>
       </div>
      </motion.div>
 
+      {/* what GUMA OS just did: outside the tilting disc, so it always reads flat */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-[1%] flex justify-center px-4" aria-live="off">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.p
+            key={activeKey ?? "still"}
+            className="flex max-w-full items-center gap-2 rounded-2xl sm:rounded-full bg-white/95 px-3.5 py-2 leading-snug text-[13px] sm:text-[14px] font-semibold text-night shadow-[0_10px_24px_-12px_rgba(15,47,81,0.45)] ring-1 ring-tone-3"
+            initial={{ opacity: 0, transform: "translateY(6px)" }}
+            animate={{ opacity: 1, transform: "translateY(0px)" }}
+            exit={{ opacity: 0, transform: "translateY(-6px)" }}
+            transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
+          >
+            <span className="font-spartan font-bold text-sunink whitespace-nowrap">GUMA OS</span>
+            <span aria-hidden="true" className="text-slate2">·</span>
+            {activeTool && <img src={activeTool.icon} alt="" className="size-5 shrink-0 object-contain" />}
+            <span className="min-w-0 sm:truncate">{current ? current[1] : "One record. Every step automated."}</span>
+          </motion.p>
+        </AnimatePresence>
+      </div>
+
       <p className="sr-only">
-        GUMA OS at the centre, connecting {CORE.length} intelligent tools: {CORE.map((c) => (c.job ? `${c.label} (${c.job})` : c.label)).join(", ")}. The core loop is {CORE.filter((c) => c.core).map((c) => c.label).join(", ")}.
+        GUMA OS at the centre, running the business as one automated system: an order flows through {AUTOMATION.map(([k, t]) => `${CORE.find((c) => c.key === k)?.label} (${t.toLowerCase()})`).join(", ")}.
       </p>
     </div>
     </TiltContext.Provider>

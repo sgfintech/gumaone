@@ -16,6 +16,8 @@ const Investors = lazy(() => import('./pages/Investors'));
 const AppPreview = lazy(() => import('./pages/AppPreview'));
 const About = lazy(() => import('./pages/About'));
 const Ecosystem = lazy(() => import('./pages/Ecosystem'));
+const Pricing = lazy(() => import('./pages/Pricing'));
+const Partners = lazy(() => import('./pages/Partners'));
 const Products = lazy(() => import('./pages/Products'));
 const Waitlist = lazy(() => import('./pages/Waitlist'));
 const SellerTool = lazy(() => import('./pages/SellerTool'));
@@ -52,6 +54,8 @@ const AuthenticatedApp = () => {
       <Route path="/investors" element={<Investors />} />
       <Route path="/about" element={<About />} />
       <Route path="/ecosystem" element={<Ecosystem />} />
+      <Route path="/pricing" element={<Pricing />} />
+      <Route path="/partners" element={<Partners />} />
       <Route path="/apps" element={<Products />} />
       <Route path="/apps/:key" element={<AppPreview />} />
       <Route path="/waitlist/:key" element={<Waitlist />} />

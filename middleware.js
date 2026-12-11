@@ -49,7 +49,7 @@ export default async function middleware(request) {
   if (!res.ok) return undefined;
   let html = await res.text();
 
-  const canonical = `https://guma.one${path}`;
+  const canonical = `https://www.guma.one${path}`;
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeAttr(page.title)}</title>`);
   html = html.replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/, `$1${canonical}$2`);
   html = setMeta(html, "name", "description", page.description);

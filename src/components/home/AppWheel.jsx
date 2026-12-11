@@ -14,7 +14,8 @@ import { WAITLIST as WAITLIST_PAGES } from "@/lib/waitlist";
 */
 
 /* Clockwise from the top, in the order of a business day (the order of the register in company.js). */
-const CORE = PRODUCTS.map((p) => ({ key: p.key, label: p.name, icon: p.icon, job: p.job }));
+/* The core loop (Guma Kart, GumaPay, BayanGo) gets a yellow job label; the add-ons keep the dark one. */
+const CORE = PRODUCTS.map((p) => ({ key: p.key, label: p.name, icon: p.icon, job: p.job, core: p.tier === "core" }));
 
 /* The floating-icon look: a 3 px stacked edge (the "thickness"), then a soft drop shadow. drop-shadow follows the icon's own shape. */
 const FLOAT_3D = [
@@ -147,8 +148,8 @@ export default function AppWheel() {
                     <span aria-hidden="true" className="g1-bob-shadow -mt-0.5 h-1.5 w-7 sm:w-10 rounded-[50%] bg-night/25 blur-[3px]" style={{ animationDelay: `${-i * 0.55}s` }} />
                   </span>
                   <span className="hidden sm:block whitespace-nowrap rounded-full bg-white/90 px-2.5 py-0.5 text-[13px] font-semibold text-night">{c.label}</span>
-                  {c.job && <span className="hidden sm:block -mt-0.5 whitespace-nowrap rounded-full bg-night px-2 py-px text-[10.5px] font-semibold tracking-[0.02em] text-[#D9F0B8]">{c.job}</span>}
-                  <span className="sr-only sm:hidden">{c.label}{c.job ? ` (${c.job})` : ""}</span>
+                  {c.job && <span className={`hidden sm:block -mt-0.5 whitespace-nowrap rounded-full px-2 py-px text-[10.5px] font-semibold tracking-[0.02em] ${c.core ? "bg-sun-2 text-night" : "bg-night text-[#D9F0B8]"}`}>{c.job}</span>}
+                  <span className="sr-only sm:hidden">{c.label}{c.job ? ` (${c.job}${c.core ? ", core loop" : ""})` : ""}</span>
                 </Tag>
                </Billboard>
               </div>
@@ -177,7 +178,7 @@ export default function AppWheel() {
      </motion.div>
 
       <p className="sr-only">
-        GUMA OS at the centre, connecting {CORE.length} intelligent tools: {CORE.map((c) => (c.job ? `${c.label} (${c.job})` : c.label)).join(", ")}.
+        GUMA OS at the centre, connecting {CORE.length} intelligent tools: {CORE.map((c) => (c.job ? `${c.label} (${c.job})` : c.label)).join(", ")}. The core loop is {CORE.filter((c) => c.core).map((c) => c.label).join(", ")}.
       </p>
     </div>
     </TiltContext.Provider>

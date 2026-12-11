@@ -445,7 +445,7 @@ export default function Investors() {
             <ul className="mt-8 space-y-3 text-haze">
               <li><span className="font-semibold text-white">Investor brief.</span> A short written case: market, model, milestones and use of funds.</li>
               <li><span className="font-semibold text-white">A 20-minute call.</span> With the founder.</li>
-              <li><span className="font-semibold text-white">Data room, on request.</span> Investment memo, financial model and product demo, shared after a first conversation under a confidentiality agreement. <Placeholder>which materials are ready</Placeholder></li>
+              <li><span className="font-semibold text-white">Data room, on request.</span> Investment memo, financial model and product demo, shared after a first conversation under a confidentiality agreement.</li>
             </ul>
             <p className="mt-8 text-haze">Prefer email? <a href={`mailto:${COMPANY.investorEmail}`} className="font-semibold text-white underline decoration-sun underline-offset-4">{COMPANY.investorEmail}</a></p>
           </div>

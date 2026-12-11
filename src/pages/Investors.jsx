@@ -12,7 +12,7 @@ import { COMPANY, FOUNDER, PRODUCTS, CORE_TOOLS, ADDON_TOOLS, STATUS_TODAY, DTI_
   The investor landing page, in the order an investor asks the questions: proposition, problem, solution,
   go-to-market, tools, model, why now, expansion, status, team, seed round, risks, contact.
   Every number is cited public data, except the TAM/SAM/SOM revenue potential (labelled illustrative)
-  and the founder's 18-month targets (shown as "to be confirmed" until he confirms them).
+  and the founder's 18-month targets (confirmed by him for publication).
   No traction, revenue, valuation, raise amount, instrument or terms are published: a public page must
   not read as an offer of securities. Those go to investors one to one.
 */
@@ -66,7 +66,7 @@ const FUNDS = [
   [10, "Operations, legal and compliance", "Payments compliance readiness and a working capital reserve."],
 ];
 
-/* 18-month targets from the founder's plan. Shown with a "to be confirmed" chip until he confirms them for publication. */
+/* 18-month targets from the founder's plan, confirmed by him for publication (11 Dec 2026). */
 const TARGETS = [
   ["5,000+", "active merchants across Central Luzon and Metro Manila"],
   ["₱150M+", "annualised order value through Guma Kart and GumaPay"],
@@ -418,7 +418,7 @@ export default function Investors() {
               </div>
             ))}
           </dl>
-          <p className="mt-6 t-small text-haze"><Placeholder>these 18-month targets</Placeholder> Targets, not results: no revenue is reported yet.</p>
+          <p className="mt-6 t-small text-haze">Targets, not results: no revenue is reported yet.</p>
         </div>
       </Section>
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import Logo from "@/components/Logo";
 
@@ -65,9 +65,9 @@ export default function Navbar() {
           ))}
         </nav>
         <div className="hidden lg:flex items-center gap-2">
-          <Link to="/investors#contact" className="px-5 py-2.5 rounded-full text-[15px] font-semibold transition-[transform,background-color] duration-200 whitespace-nowrap bg-sunink text-white hover:bg-night hover:-translate-y-0.5 active:scale-[0.97]">
-            Investor inquiry
-          </Link>
+          <a href="https://kart.guma.one" target="_blank" rel="noopener" className="px-5 py-2.5 rounded-full text-[15px] font-semibold transition-[transform,background-color] duration-200 whitespace-nowrap bg-sunink text-white hover:bg-night hover:-translate-y-0.5 active:scale-[0.97]">
+            Start with Guma Kart<span className="sr-only"> (opens in a new tab)</span>
+          </a>
         </div>
         <button onClick={() => setOpen((v) => !v)} className="lg:hidden inline-flex items-center rounded-full bg-tone px-3 py-2 text-night transition-transform duration-150 active:scale-[0.94]" aria-label="Menu" aria-expanded={open}>
           {open ? <X size={18} /> : <Menu size={18} />}
@@ -82,9 +82,9 @@ export default function Navbar() {
                   {item.label}
                 </button>
               ))}
-              <Link to="/investors#contact" className="mt-4 text-center px-5 py-3 rounded-full bg-sunink text-white font-semibold transition-transform duration-150 active:scale-[0.97]">
-                Investor inquiry
-              </Link>
+              <a href="https://kart.guma.one" target="_blank" rel="noopener" className="mt-4 text-center px-5 py-3 rounded-full bg-sunink text-white font-semibold transition-transform duration-150 active:scale-[0.97]">
+                Start with Guma Kart<span className="sr-only"> (opens in a new tab)</span>
+              </a>
             </div>
           </motion.div>
         )}

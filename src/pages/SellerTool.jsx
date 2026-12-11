@@ -2,23 +2,22 @@ import React from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, Check } from "lucide-react";
 import { PageShell, Section } from "@/components/site/Kit";
-import { PreviewStrip, StatusBadge, ConfirmChip, SellerButton } from "@/components/site/SellerKit";
+import { StatusBadge, SellerButton } from "@/components/site/SellerKit";
 import { productByKey } from "@/lib/company";
 import { SELLER_TOOLS } from "@/lib/sellers";
 
-/* One tool's merchant page (preview): hero, the problem, what it does with a status per feature, how it works, closing. */
+/* One tool's merchant page: hero, the problem, what it does with a status per feature, how it works, closing. */
 export default function SellerTool() {
   const { key } = useParams();
   const page = SELLER_TOOLS[key];
   const tool = productByKey[key];
-  if (!page || !tool) return <Navigate to="/sellers" replace />;
+  if (!page || !tool) return <Navigate to="/" replace />;
 
   return (
     <PageShell>
-      <PreviewStrip />
       <section className="bg-white">
         <div className="max-w-7xl mx-auto px-6 pt-10 md:pt-16 pb-16 md:pb-20">
-          <Link to="/sellers" className="inline-flex items-center gap-2 t-small font-semibold text-slate2 hover:text-night"><ArrowLeft size={16} /> All of GUMA OS</Link>
+          <Link to="/" className="inline-flex items-center gap-2 t-small font-semibold text-slate2 hover:text-night"><ArrowLeft size={16} /> All of GUMA OS</Link>
           <div className="mt-8 flex items-center gap-4">
             <img src={tool.icon} alt="" className="size-14 rounded-2xl object-contain" />
             <div>
@@ -31,7 +30,7 @@ export default function SellerTool() {
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
             <SellerButton to={page.cta.to} href={page.cta.href}>{page.cta.label}</SellerButton>
           </div>
-          {page.small && <p className="mt-4 t-small text-slate2">{page.small.text} {page.small.confirm && <ConfirmChip />}</p>}
+          {page.small && <p className="mt-4 t-small text-slate2">{page.small.text}</p>}
         </div>
       </section>
 
@@ -48,11 +47,10 @@ export default function SellerTool() {
 
       <Section title={page.featuresTitle}>
         <ul className="mt-10 grid md:grid-cols-2 gap-4">
-          {page.features.map(([t, b, status, confirm]) => (
+          {page.features.map(([t, b, status]) => (
             <li key={t} className="flex flex-col rounded-[24px] bg-tone p-6">
               <div className="flex flex-wrap items-center gap-2">
                 <StatusBadge status={status} />
-                {confirm && <ConfirmChip />}
               </div>
               <h3 className="mt-3 t-lead font-semibold">{t}</h3>
               <p className="mt-2 text-slate2">{b}</p>

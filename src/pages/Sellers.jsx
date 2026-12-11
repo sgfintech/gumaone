@@ -2,11 +2,11 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { PageShell, Section } from "@/components/site/Kit";
-import { PreviewStrip, StatusBadge, ConfirmChip, SellerButton } from "@/components/site/SellerKit";
+import { StatusBadge, SellerButton } from "@/components/site/SellerKit";
 import { productByKey } from "@/lib/company";
 import { SELLER_HOME as H, SELLER_TOOLS } from "@/lib/sellers";
 
-/* The seller homepage (preview): one system from chat to doorstep, the core loop first, then add-ons. */
+/* The homepage, for merchants: one system from chat to doorstep, the core loop first, then add-ons. Investors: /investors. */
 
 /* A tool card: links to its seller page here if it has one, otherwise to its page on guma.one. */
 function ToolCard({ k, status }) {
@@ -33,7 +33,6 @@ function ToolCard({ k, status }) {
 export default function Sellers() {
   return (
     <PageShell>
-      <PreviewStrip />
       <section className="bg-white">
         <div className="max-w-7xl mx-auto px-6 pt-12 md:pt-20 pb-16 md:pb-24">
           <p className="font-spartan font-bold text-sunink">GUMA OS for sellers</p>
@@ -43,7 +42,7 @@ export default function Sellers() {
             <SellerButton href="https://kart.guma.one">Start with Guma Kart, free</SellerButton>
             <SellerButton href="#loop" quiet>See how it works</SellerButton>
           </div>
-          <p className="mt-4 t-small text-slate2">{H.small.text} {H.small.confirm && <ConfirmChip />}</p>
+          <p className="mt-4 t-small text-slate2">{H.small.text}</p>
         </div>
       </section>
 
@@ -76,11 +75,11 @@ export default function Sellers() {
             <span>Job</span><span>Before</span><span>With GUMA OS</span>
           </div>
           <ul>
-            {H.compare.map(([job, before, after, status, confirm]) => (
+            {H.compare.map(([job, before, after, status]) => (
               <li key={job} className="grid md:grid-cols-[1fr_1.2fr_1.6fr] gap-1 md:gap-4 px-6 py-4 even:bg-tone">
                 <span className="font-semibold">{job}</span>
                 <span className="text-slate2">{before}</span>
-                <span className="flex flex-wrap items-center gap-2">{after} <StatusBadge status={status} />{confirm && <ConfirmChip />}</span>
+                <span className="flex flex-wrap items-center gap-2">{after} <StatusBadge status={status} /></span>
               </li>
             ))}
           </ul>

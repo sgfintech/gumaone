@@ -6,13 +6,15 @@ import { PageShell, Section, StageBadge, Placeholder, PrimaryLink, SecondaryLink
 import EcosystemFlow from "@/components/site/EcosystemFlow";
 import InquiryForm from "@/components/site/InquiryForm";
 import MarketFunnel from "@/components/site/MarketFunnel";
-import { COMPANY, FOUNDER, PRODUCTS, CORE_TOOLS, ADDON_TOOLS, STATUS_TODAY, DTI_URL } from "@/lib/company";
+import { COMPANY, FOUNDER, PRODUCTS, CORE_TOOLS, ADDON_TOOLS, STATUS_TODAY, DTI_URL, productByKey } from "@/lib/company";
 
 /*
-  The investor landing page, in the order an investor asks the questions.
-  Every number is cited public data, except the TAM/SAM/SOM revenue potential, which is
-  labelled illustrative. No traction, revenue, valuation, raise amount
-  or terms are published: those go in the investor brief once the founders confirm them.
+  The investor landing page, in the order an investor asks the questions: proposition, problem, solution,
+  go-to-market, tools, model, why now, expansion, status, team, seed round, risks, contact.
+  Every number is cited public data, except the TAM/SAM/SOM revenue potential (labelled illustrative)
+  and the founder's 18-month targets (shown as "to be confirmed" until he confirms them).
+  No traction, revenue, valuation, raise amount, instrument or terms are published: a public page must
+  not read as an offer of securities. Those go to investors one to one.
 */
 
 /* Latest published MSME counts per market. Definitions and years differ by country. */
@@ -26,15 +28,56 @@ const MARKETS = [
 ];
 
 const NAV = [
-  ["proposition", "Proposition"], ["market", "Market"], ["why-now", "Why now"], ["building", "What we build"],
+  ["proposition", "Proposition"], ["market", "Problem"], ["why-now", "Why now"], ["building", "Solution"], ["gtm", "Go-to-market"],
   ["products", "Tools"], ["connect", "How they connect"], ["different", "Differentiation"], ["model", "Revenue model"],
-  ["expansion", "Expansion"], ["status", "Status"], ["team", "Team"], ["milestones", "Milestones"], ["risks", "Risks"], ["contact", "Contact"],
+  ["expansion", "Expansion"], ["status", "Status"], ["team", "Team"], ["milestones", "Seed round"], ["risks", "Risks"], ["contact", "Contact"],
+];
+
+/* The problem: the five tools a growing merchant stitches together every day. */
+const PROBLEM_STEPS = [
+  ["Chat", "Answering hundreds of Messenger and Viber inquiries by hand."],
+  ["Payments", "Checking GCash, Maya and bank transfer screenshots one by one."],
+  ["Packaging", "Chasing local printers and suppliers for boxes, stickers and labels."],
+  ["Delivery", "Pinning addresses and booking riders one delivery at a time."],
+  ["Bookkeeping", "Updating spreadsheets late at night, with no real-time view of cash."],
+];
+
+/* The solution: one connected gateway, carried by the tools in the register. */
+const PILLARS = [
+  ["Sell everywhere, one stock count", "Social-selling checkout links and a counter POS on one live inventory.", ["gumakart", "veyron"]],
+  ["Get paid without the checking", "QR Ph, e-wallet and down-payment matching, with cash on delivery reconciled, through licensed partners.", ["gumapay"]],
+  ["Print and restock on time", "Packaging, stickers and labels ordered as print jobs, with supply kept in step with demand.", ["printair", "gumapulse"]],
+  ["Deliver, market and follow up", "Local riders booked from the order, ads made from the menu, and customers answered and brought back, with the owner approving.", ["bayango", "aistudio", "gumachat"]],
+];
+
+/* Go-to-market: disciplined sequencing, land and expand. */
+const PHASES = [
+  ["1 · Land", "Guma Kart", "Chat inquiries become checkout links and orders.", "Free entry, then paid plans", "live"],
+  ["2 · Monetize", "GumaPay", "No more screenshot checking: each payment matched to its order.", "Payment fees, through licensed partners", "mvp"],
+  ["3 · Fulfil", "BayanGo, then PrintAir", "Riders booked from the order; packaging reordered before it runs out.", "Delivery and print margins", "live"],
+  ["4 · Grow", "Veyron POS, GumaPulse, GumaAds, GumaChat", "The counter, supply, marketing and follow-ups on the same system.", "Add-on plans and AI usage", "development"],
+];
+
+/* Use of funds, by share of the round (founder's plan). */
+const FUNDS = [
+  [45, "Product and AI infrastructure", "Core system stability, GumaPay partner integrations and the AI agent workflows."],
+  [30, "Merchant acquisition and field go-to-market", "Onboarding in Central Luzon, merchant partnerships and targeted campaigns."],
+  [15, "Print and delivery network", "Onboarding regional print partners and rider fleets."],
+  [10, "Operations, legal and compliance", "Payments compliance readiness and a working capital reserve."],
+];
+
+/* 18-month targets from the founder's plan. Shown with a "to be confirmed" chip until he confirms them for publication. */
+const TARGETS = [
+  ["5,000+", "active merchants across Central Luzon and Metro Manila"],
+  ["₱150M+", "annualised order value through Guma Kart and GumaPay"],
+  ["Positive", "unit economics at the cohort level, from subscriptions plus transaction revenue"],
 ];
 
 const WHY_NOW = [
-  ["Selling has already moved into chat", "Philippine small businesses already take orders in Messenger and accept e-wallet payments. The habit exists; the connected tools do not."],
-  ["AI has become affordable at micro-business prices", "Writing posts, answering customers and suggesting reorders used to need staff. AI makes it possible for a sari-sari store or a print shop."],
-  ["Provincial markets are underserved", "National platforms concentrate on big cities. Provincial merchants, riders and suppliers are the gap GUMA starts from."],
+  ["Selling has already moved into chat", "Philippine small businesses already take orders in Messenger and accept e-wallet payments. The habit exists; the connected system does not."],
+  ["QR Ph and AI have reached micro-business prices", "Nationwide QR Ph payments and affordable AI make end-to-end automation workable for a sari-sari store or a print shop for the first time."],
+  ["Central Luzon is underserved", "Pampanga, Bulacan, Nueva Ecija and Tarlac form a large commercial corridor that national platforms serve least. GUMA starts there."],
+  ["A lean base", "Building from Pampanga keeps costs low, so seed capital goes into product and merchants rather than overhead."],
 ];
 
 const COMPARE = [
@@ -62,7 +105,7 @@ const REVENUE = [
 const EXPANSION = [
   ["Now", "Central Luzon", "Prove one complete business loop with pilot merchants near our base in Porac, Pampanga."],
   ["Next", "The Philippines", "Repeat the loop in other provinces once unit economics are healthy."],
-  ["Later", "The rest of Southeast Asia", "Software that needs no local supply travels first. Expansion follows evidence, not ambition."],
+  ["Later", "The rest of Southeast Asia", "Software that needs no local supply travels first, and new tools plug into the same core. Expansion follows evidence, not ambition."],
 ];
 
 const MILESTONES = [
@@ -71,12 +114,12 @@ const MILESTONES = [
   ["Report the numbers that matter", "Active merchants, products per merchant, order volume, repeat purchases and contribution margin."],
 ];
 
-const USE_OF_FUNDS = ["Product and engineering", "Merchant acquisition and onboarding", "Compliance, legal and partnerships", "Operations and support"];
-
 const RISKS = [
   ["Focus", "Eight tools is a lot for an early team.", "Prove one loop with two or three tools first; the rest follow evidence."],
   ["Regulation", "Payments, stored value and remittance are regulated.", "GUMA will offer these only through licensed partners and claims no regulatory approval it does not hold."],
-  ["Data and consent", "Pre-built business websites use public business data.", "Verification, consent, correction, suppression and takedown before launch."],
+  ["Trust in payments", "GumaPay is in the MVP stage; merchants may hesitate to change how they get paid.", "Merchants keep paying into GCash and Maya directly; GumaPay only matches payments to orders, so there is nothing new to trust with the money."],
+  ["Support load", "Provincial micro-businesses need hands-on onboarding.", "Guided onboarding in Guma Kart, GumaChat's agents for routine questions, and local onboarding partners."],
+  ["Data and consent", "Customer messages and purchase history are personal data.", "Follow-ups only to customers who opted in, owner approval before sending, and export and deletion as product features."],
   ["Competition", "Large platforms could copy single features.", "Compete on the connected ecosystem and provincial reach, not on one feature."],
   ["Key person", "Execution depends heavily on the founder today.", "Seed funding builds the core team and documented processes."],
 ];
@@ -86,15 +129,16 @@ function Proposition() {
     <section id="proposition" className="bg-night text-white scroll-mt-40">
       <div className="max-w-7xl mx-auto px-6 pt-16 md:pt-24 pb-16 md:pb-20 grid lg:grid-cols-12 gap-12 items-end">
         <Stagger className="lg:col-span-7">
-          <Item as="h1" className="t-display lg:!text-[clamp(2.5rem,1.4rem+2.6vw,3.75rem)] max-w-[20ch]">
-            The investor case for GUMA OS.
+          <Item as="p" className="font-spartan font-bold text-sun-2">Investor relations · Seed round in preparation</Item>
+          <Item as="h1" className="mt-4 t-display lg:!text-[clamp(2.5rem,1.4rem+2.6vw,3.75rem)] max-w-[20ch]">
+            Invest in the operating system for Philippine commerce.
           </Item>
-          <Item as="p" className="mt-6 t-lead text-haze max-w-[50ch]">
-            Guma One is building GUMA OS, an AI-powered, human-led business optimization system: one system, with intelligent tools that work together, that lets a micro or small business sell, get paid, deliver, restock, market and bring customers back from one place, with the owner in charge. Merchants enter free with one tool and adopt more as they grow. Each tool adopted is another revenue line from the same customer.
+          <Item as="p" className="mt-6 t-lead text-haze max-w-[52ch]">
+            GUMA, a Gateway to Unified Marketplace Automation, is one system that runs a small business from the first chat to the doorstep. Guma One is building it for the Philippines' 1.1 million MSMEs first, and for the 70 million across Southeast Asia that sell the same way.
           </Item>
           <Item className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
             <PrimaryLink href="#contact" onDark>Request the investor brief</PrimaryLink>
-            <SecondaryLink href="#contact" onDark>Book an introductory call</SecondaryLink>
+            <SecondaryLink href={`mailto:${COMPANY.investorEmail}?subject=${encodeURIComponent("GUMA OS: 20-minute investor call")}`} onDark>Or book a 20-minute call</SecondaryLink>
           </Item>
         </Stagger>
         <dl className="lg:col-span-5 grid grid-cols-2 gap-px overflow-hidden rounded-[24px] bg-white/10">
@@ -133,9 +177,22 @@ export default function Investors() {
       <Proposition />
       <PageNav />
 
-      <Section id="market" eyebrow="The problem and the market" title="Every tool works alone."
-        lead="A typical micro business takes orders in chat, gets paid into a personal e-wallet, tracks stock in a notebook and finds a rider by text. Every step is manual and nothing connects. GUMA starts with the Philippines and is designed for markets across the region that work the same way.">
-        <div className="mt-12 overflow-x-auto rounded-[24px] ring-1 ring-tone-3">
+      <Section id="market" eyebrow="The problem and the market" title="Commerce happens in chat. Every tool works alone."
+        lead="Across the Philippines and Southeast Asia, people buy in chat threads, not Western shopping carts. A growing merchant stitches together five or more disconnected tools every day.">
+        <ol className="mt-12 grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          {PROBLEM_STEPS.map(([t, b], i) => (
+            <li key={t} className="rounded-[24px] bg-tone p-5">
+              <span className="grid size-7 place-items-center rounded-full bg-night font-spartan font-bold text-[13px] text-white">{i + 1}</span>
+              <h3 className="mt-3 font-semibold">{t}</h3>
+              <p className="mt-1.5 t-small text-slate2">{b}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-4 max-w-[70ch]">
+          <span className="font-semibold">The result:</span> hours of repetitive admin, lost orders, payment errors and stalled growth. Global platforms such as Shopify are priced and built for a different market, and fit poorly with chat-first selling, cash on delivery and QR Ph.
+        </p>
+        <h3 className="mt-14 font-spartan font-bold text-[1.375rem] text-night">How big the market is</h3>
+        <div className="mt-4 overflow-x-auto rounded-[24px] ring-1 ring-tone-3">
           <table className="w-full min-w-[640px] text-left">
             <caption className="sr-only">Micro, small and medium businesses by market</caption>
             <thead className="bg-tone t-small text-slate2">
@@ -160,18 +217,58 @@ export default function Investors() {
       </Section>
 
       <Section id="why-now" tone="tone" eyebrow="Why now" title="The habits exist. The system does not.">
-        <div className="mt-12 grid md:grid-cols-3 gap-4">
+        <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           {WHY_NOW.map(([t, b]) => (
             <div key={t} className="rounded-[24px] bg-white p-6"><h3 className="t-lead font-semibold">{t}</h3><p className="mt-3 text-slate2">{b}</p></div>
           ))}
         </div>
       </Section>
 
-      <Section id="building" eyebrow="What GUMA is building" title="GUMA OS, an SMB Digital Operating Ecosystem."
-        lead="GUMA OS is the AI layer that coordinates a set of intelligent business tools. Its job is SMB Ecosystem Orchestration: one business identity, one customer record and orders that move between tools, so the business runs as one system instead of a pile of apps. It is not one giant app; each tool stays focused and can be adopted on its own, and the owner approves anything important." />
+      <Section id="building" eyebrow="The solution" title="One connected gateway: GUMA OS."
+        lead="GUMA OS replaces the daily chaos with one automated system. From the first customer message to the doorstep, every step flows through one business identity, one customer record and orders that move between tools. Each tool stays focused and can be adopted on its own, and the owner approves anything important.">
+        <ul className="mt-12 grid md:grid-cols-2 gap-4">
+          {PILLARS.map(([t, b, keys]) => (
+            <li key={t} className="flex flex-col rounded-[24px] bg-tone p-6">
+              <h3 className="t-lead font-semibold">{t}</h3>
+              <p className="mt-2 text-slate2">{b}</p>
+              <p className="mt-auto pt-4 flex flex-wrap gap-2">
+                {keys.map((k) => productByKey[k] && (
+                  <span key={k} className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 t-small font-semibold text-night">
+                    <img src={productByKey[k].icon} alt="" className="size-5 object-contain" />{productByKey[k].name}
+                  </span>
+                ))}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
       <Section id="products" tone="tone" eyebrow="Intelligent tools" title="One system designed. One loop proven first."
         lead="The seed round proves the core loop: sell on Guma Kart, get paid through GumaPay, deliver with BayanGo. The add-on tools keep the business growing once the loop works.">
+        <div id="gtm" className="mt-12 scroll-mt-48">
+          <h3 className="font-spartan font-bold text-[1.375rem] text-night">Go-to-market: land, then expand</h3>
+          <p className="mt-2 text-slate2 max-w-[70ch]">Merchants are not asked to adopt everything on day one. Each phase earns the next, and the first three make up the core loop.</p>
+        <div className="mt-4 overflow-x-auto rounded-[24px] bg-white ring-1 ring-tone-3">
+          <table className="w-full min-w-[760px] text-left">
+            <thead className="t-small text-slate2 bg-tone">
+              <tr><th className="px-5 py-3 font-bold">Phase</th><th className="px-5 py-3 font-bold">Tools</th><th className="px-5 py-3 font-bold">Merchant value</th><th className="px-5 py-3 font-bold">Revenue driver</th><th className="px-5 py-3 font-bold">Stage today</th></tr>
+            </thead>
+            <tbody>
+              {PHASES.map(([phase, tools, value, revenue, stage]) => (
+                <tr key={phase} className="border-t border-tone-2 align-top">
+                  <td className="px-5 py-4 font-spartan font-bold text-sunink whitespace-nowrap">{phase}</td>
+                  <td className="px-5 py-4 font-semibold">{tools}</td>
+                  <td className="px-5 py-4">{value}</td>
+                  <td className="px-5 py-4 text-slate2">{revenue}</td>
+                  <td className="px-5 py-4"><StageBadge stage={stage} className="!text-[12px] !px-2 !py-0.5" /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 t-small text-slate2">Stage today shows the lead tool of each phase.</p>
+        </div>
+
         {[["The core loop", CORE_TOOLS], ["Add-on tools", ADDON_TOOLS]].map(([heading, tools]) => (
           <div key={heading} className="mt-12 first:mt-12">
             <h3 className="font-spartan font-bold text-[1.375rem] text-night">{heading}</h3>
@@ -237,6 +334,7 @@ export default function Investors() {
             </tbody>
           </table>
         </div>
+        <p className="mt-4 max-w-[70ch]"><span className="font-semibold">Why it matters:</span> unlike software sold on subscription alone, GUMA earns across the whole transaction. As a merchant sells more, revenue per merchant grows with it, which is the basis for retention. Retention and lifetime value will be reported from pilot cohorts, not projected here.</p>
       </Section>
 
       <Section id="expansion" tone="tone" eyebrow="Initial market and expansion" title="Central Luzon first. Each step earns the next.">
@@ -285,8 +383,8 @@ export default function Investors() {
         </div>
       </Section>
 
-      <Section id="milestones" eyebrow="Development priorities and funding milestones" title="What the seed round is for."
-        lead="The raise amount and terms will be set from this milestone plan and shared in the investor brief. They are not published here.">
+      <Section id="milestones" eyebrow="Seed round" title="The seed round, and what it is for."
+        lead="Guma One is preparing a seed round to onboard merchants across Central Luzon and Metro Manila, deepen the payment and delivery integrations and build the core engineering team. The amount, instrument and terms are shared one to one with qualified investors, not published here.">
         <ol className="mt-12 grid md:grid-cols-2 gap-4">
           {MILESTONES.map(([t, b]) => (
             <li key={t} className="rounded-[24px] bg-tone p-6">
@@ -295,10 +393,32 @@ export default function Investors() {
             </li>
           ))}
         </ol>
-        <div className="mt-4 rounded-[24px] bg-tone p-6">
-          <p className="font-semibold">Proposed use of funds, by category</p>
-          <ul className="mt-3 flex flex-wrap gap-2">{USE_OF_FUNDS.map((u) => <li key={u} className="rounded-full bg-white px-4 py-2 t-small font-semibold">{u}</li>)}</ul>
-          <p className="mt-3 t-small text-slate2">Allocation by category is in the investor brief.</p>
+        <div className="mt-4 rounded-[24px] bg-tone p-6 sm:p-8">
+          <p className="t-lead font-semibold">Use of funds</p>
+          <ul className="mt-5 space-y-4">
+            {FUNDS.map(([pct, t, b]) => (
+              <li key={t}>
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="font-semibold">{t}</span>
+                  <span className="font-spartan font-bold text-sunink tabular-nums">{pct}%</span>
+                </div>
+                <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white"><div className="h-full rounded-full bg-sunink" style={{ width: `${pct}%` }} /></div>
+                <p className="mt-1.5 t-small text-slate2">{b}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="mt-4 rounded-[24px] bg-night p-6 sm:p-8 text-white">
+          <p className="t-lead font-semibold">18-month targets</p>
+          <dl className="mt-5 grid gap-5 md:grid-cols-3">
+            {TARGETS.map(([n, t]) => (
+              <div key={t}>
+                <dt className="font-spartan font-bold text-[clamp(1.75rem,1.3rem+1.4vw,2.5rem)] leading-none text-sun-2">{n}</dt>
+                <dd className="mt-2 text-haze">{t}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-6 t-small text-haze"><Placeholder>these 18-month targets</Placeholder> Targets, not results: no revenue is reported yet.</p>
         </div>
       </Section>
 
@@ -320,12 +440,12 @@ export default function Investors() {
       <section id="contact" className="bg-night text-white scroll-mt-40">
         <div className="max-w-7xl mx-auto px-6 py-20 md:py-28 grid lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5">
-            <h2 className="t-head">Start a conversation.</h2>
-            <p className="mt-5 text-haze">Angel investors, pre-seed and seed funds, strategic investors, corporate partners and potential advisors: tell us who you are and what you would like. The founder replies personally.</p>
+            <h2 className="t-head">Partner with us.</h2>
+            <p className="mt-5 text-haze">We are looking for angel investors, operators and early-stage funds who understand emerging-market payments, software and logistics. Tell us who you are and what you would like; the founder replies personally.</p>
             <ul className="mt-8 space-y-3 text-haze">
               <li><span className="font-semibold text-white">Investor brief.</span> A short written case: market, model, milestones and use of funds.</li>
-              <li><span className="font-semibold text-white">Introductory call.</span> 30 minutes with the founder.</li>
-              <li><span className="font-semibold text-white">Diligence materials.</span> Shared after a first conversation, under a confidentiality agreement where appropriate.</li>
+              <li><span className="font-semibold text-white">A 20-minute call.</span> With the founder.</li>
+              <li><span className="font-semibold text-white">Data room, on request.</span> Investment memo, financial model and product demo, shared after a first conversation under a confidentiality agreement. <Placeholder>which materials are ready</Placeholder></li>
             </ul>
             <p className="mt-8 text-haze">Prefer email? <a href={`mailto:${COMPANY.investorEmail}`} className="font-semibold text-white underline decoration-sun underline-offset-4">{COMPANY.investorEmail}</a></p>
           </div>

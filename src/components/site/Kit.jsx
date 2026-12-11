@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
 import { PayongClipDefs, Stagger, Item } from "@/components/home/Payong";
-import { STAGES } from "@/lib/company";
+import { STAGES, COMPANY } from "@/lib/company";
 
 /* Shared building blocks for the investor-facing pages. */
 
@@ -91,8 +91,8 @@ export function InvestorCta({ title = "Interested in the opportunity?", body = "
             <p className="mt-5 text-haze max-w-[48ch]">{body}</p>
           </div>
           <div className="lg:col-span-5 flex flex-wrap items-center gap-x-8 gap-y-4 lg:justify-end">
-            <PrimaryLink to="/investors#contact" onDark>Start a conversation</PrimaryLink>
-            <SecondaryLink to="/about" onDark>Meet the founder</SecondaryLink>
+            <PrimaryLink to="/investors#contact" onDark>Request the investor brief</PrimaryLink>
+            <SecondaryLink href={`mailto:${COMPANY.investorEmail}?subject=${encodeURIComponent("GUMA OS: 20-minute call")}`} onDark>Or book a 20-minute call</SecondaryLink>
           </div>
         </div>
       </div>

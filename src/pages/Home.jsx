@@ -41,7 +41,7 @@ function HomeHero() {
             {[
               [String(PRODUCTS.filter((p) => p.stage === "live").length), "tools live today"],
               [String(PRODUCTS.filter((p) => p.stage === "mvp").length), "tools in MVP stage"],
-              ["1.1M", "MSMEs in our first market"],
+              ["13", "years in the making"],
             ].map(([n, label]) => (
               <div key={label} className="px-4 py-3 flex flex-col-reverse justify-end">
                 <dt className="mt-1 text-[13px] leading-snug text-slate2">{label}</dt>
@@ -50,11 +50,11 @@ function HomeHero() {
             ))}
           </motion.dl>
           <motion.div {...fade(0.3)} className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <PrimaryLink to="/investors">See the investor case</PrimaryLink>
-            <SecondaryLink to="/ecosystem">How GUMA OS works</SecondaryLink>
+            <PrimaryLink to="/investors#contact">Request the investor brief</PrimaryLink>
+            <SecondaryLink href={`mailto:${COMPANY.investorEmail}?subject=${encodeURIComponent("GUMA OS: 20-minute call")}`}>Or book a 20-minute call</SecondaryLink>
           </motion.div>
           <motion.p {...fade(0.36)} className="mt-8 t-small text-slate2">
-            GUMA OS is built by {COMPANY.brand} in Porac, Pampanga, starting with micro and small businesses in {COMPANY.beachhead} (MSME count: <a href={DTI_URL} target="_blank" rel="noopener" className="underline underline-offset-4">DTI, 2022</a>).
+            GUMA OS is built by {COMPANY.brand} in Porac, Pampanga, starting with micro and small businesses in {COMPANY.beachhead} (1.1 million MSMEs in the Philippines: <a href={DTI_URL} target="_blank" rel="noopener" className="underline underline-offset-4">DTI, 2022</a>).
           </motion.p>
         </div>
         <div className="lg:col-span-6 relative">
@@ -94,7 +94,7 @@ function Problem() {
       tone="tone"
       eyebrow="The problem"
       title="Meet Liza's milk tea shop."
-      lead="Today it runs on four chats, a notebook, Liza's memory and a Facebook page that could be suspended overnight, taking her customers with it. Follow her day, and the cycle around it, through GUMA OS instead."
+      lead="Liza is one of 1.1 million Philippine businesses that run on chats, a notebook and memory, on a Facebook page that could be suspended overnight, taking the customers with it. Follow her day, and the cycle around it, through GUMA OS instead."
     >
       <OrderStory />
       <details className="mt-10 group/all">
@@ -144,8 +144,8 @@ function Ecosystem() {
     <Section
       id="ecosystem"
       eyebrow="What GUMA is building"
-      title="Nine intelligent tools, one business optimization system."
-      lead="Each tool is useful on its own. GUMA OS is the AI layer designed to connect them, so a business never has to enter the same customer, product or order twice, and the owner stays in charge of every decision."
+      title="One record. Every tool knows it."
+      lead="A customer, product or order entered once is known everywhere. That is what makes GUMA OS work as one, and what makes it hard to leave. Each tool is useful on its own; the AI layer connects them, and the owner stays in charge of every decision."
     >
       <EcosystemFlow />
       <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
@@ -168,8 +168,8 @@ function Opportunity() {
       id="opportunity"
       tone="night"
       eyebrow="The commercial opportunity"
-      title="Start with one. Add the rest."
-      lead="Every tool a merchant adopts adds revenue and makes leaving harder. Every new tool can reuse what the others have built. That is what makes one system worth more than the same tools sold separately."
+      title="One merchant. More revenue lines with every tool."
+      lead="Liza's shop ends the story with seven revenue lines. That is the model: every tool a merchant adds is another line from the same customer, and every new tool reuses what the others built. The number we will report is tools per merchant."
     >
       <div className="mt-12 grid md:grid-cols-3 gap-4">
         {MODEL.map((m) => (
@@ -202,7 +202,7 @@ function Status() {
     <Section
       id="status"
       eyebrow="Where we are"
-      title="What is built, and what comes next."
+      title="What's built, what isn't, and what the seed builds."
       lead="We would rather you trust the plan than be dazzled by it. Here is the honest picture."
     >
       <div className="mt-12 grid lg:grid-cols-2 gap-4">
@@ -268,7 +268,7 @@ function Focus() {
       tone="tone"
       eyebrow="The focus"
       title="Nine tools designed. One loop proven first."
-      lead="The seed round proves one loop before anything else: a merchant sells on Guma Kart, gets paid through GumaPay and delivers with BayanGo. The other six tools are add-ons that keep the business growing and automate more of the work, adopted once the loop is working."
+      lead="Liza's loop comes first: she sells on Guma Kart, gets paid through GumaPay, and BayanGo delivers. The seed round proves that loop with paying merchants before anything else. The other six tools are add-ons that keep the business growing and automate more of the work, adopted once the loop is working."
     >
       <div className="mt-12 rounded-[24px] bg-white p-4 sm:p-6">
         <p className="font-spartan font-bold text-night">The core loop</p>
@@ -370,7 +370,8 @@ function Founder() {
             <p className="leading-tight"><span className="block font-semibold text-night">{FOUNDER.name.value}</span><span className="t-small text-slate2">{FOUNDER.role.value}</span></p>
           </Item>
           <Item as="h2" className="mt-6 t-head max-w-[18ch]">Built by someone who ran the business first.</Item>
-          <Item as="p" className="mt-5 t-lead text-slate2 max-w-[48ch]">{FOUNDER.short}</Item>
+          <Item as="p" className="mt-5 font-semibold text-night max-w-[48ch]">Lost close to a million pesos on a system that was never delivered. Then learned to build it himself.</Item>
+          <Item as="p" className="mt-3 t-lead text-slate2 max-w-[48ch]">{FOUNDER.short}</Item>
           <Item className="mt-8"><SecondaryLink to="/about">Read the founder's story</SecondaryLink></Item>
         </Stagger>
         <div className="lg:col-span-5 rounded-[24px] bg-tone p-6 sm:p-8">

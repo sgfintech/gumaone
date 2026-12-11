@@ -42,7 +42,7 @@ export default function Ecosystem() {
       </section>
 
       <Section id="flow" eyebrow="The business loop" title="From first customer to repeat customer.">
-        <EcosystemFlow showPhotos />
+        <EcosystemFlow showArt />
       </Section>
 
       <Section id="layers" tone="tone" eyebrow="What sits underneath" title="Four layers, in plain terms."

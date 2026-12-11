@@ -1,9 +1,8 @@
 import React from "react";
 import { Stagger, Item } from "@/components/home/Payong";
-import Photo from "@/components/home/Photo";
+import GumaArt from "@/components/site/GumaArt";
 import { PageShell, Section, Placeholder, InvestorCta } from "@/components/site/Kit";
 import { COMPANY, FOUNDER, productByKey } from "@/lib/company";
-import { PHOTOS } from "@/lib/photos";
 
 /*
   Company and founder profile. Only facts published on guma.one or confirmed by the founder are stated.
@@ -68,7 +67,9 @@ export default function About() {
             </Item>
           </Stagger>
           <div className="lg:col-span-5">
-            <Photo src={PHOTOS.cart.src} alt={PHOTOS.cart.alt} shape="payong" className="aspect-[5/4] w-full" />
+            <div className="overflow-hidden rounded-[28px] bg-tone-2 ring-1 ring-tone-3">
+              <GumaArt scene="shop" className="aspect-[5/4] w-full" />
+            </div>
           </div>
         </div>
       </section>

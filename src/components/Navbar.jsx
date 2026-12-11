@@ -55,9 +55,7 @@ function GumaOsLogo() {
   return (
     <Link to="/" aria-label="GUMA OS home" className="flex min-w-0 shrink-0 items-center gap-2">
       <img src="/logos/guma-os-mark.svg" alt="" className="size-8 shrink-0 sm:size-9" />
-      <span className="font-spartan text-[17px] font-bold tracking-[-0.025em] text-night sm:text-[19px]">
-        GUMA <span className="text-sunink">OS</span>
-      </span>
+      <img src="/logos/guma-os-wordmark-light.svg" alt="GUMA OS" className="h-4 w-auto shrink-0 sm:h-6" />
     </Link>
   );
 }

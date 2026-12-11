@@ -1,17 +1,17 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import Photo from "@/components/home/Photo";
+import GumaArt from "@/components/site/GumaArt";
 import { FEATURE_STATUS } from "@/lib/sellers";
 
 /* Shared pieces for the merchant pages: the homepage and /sellers/:key. */
 
-/* A wide scene photo with a light caption card, so the picture carries the section's point. */
-export function SellerPhotoBanner({ photo, title, note, className = "" }) {
+/* A wide illustrated scene with a light caption card, so the art carries the section's point. */
+export function SellerArtBanner({ scene, title, note, className = "" }) {
   return (
     <figure className={`relative overflow-hidden rounded-[24px] ring-1 ring-tone-3 ${className}`}>
-      <Photo src={photo.src} alt={photo.alt} className="aspect-[16/9] sm:aspect-[21/7]" imgClassName="object-cover" />
-      <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 bg-white px-4 py-3 shadow-soft sm:absolute sm:inset-x-5 sm:bottom-5 sm:rounded-2xl sm:bg-white/95">
+      <GumaArt scene={scene} className="aspect-[16/9] sm:aspect-[16/7]" />
+      <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-tone-3 bg-white px-4 py-3">
         <p className="font-semibold text-night">{title}</p>
         {note && <p className="t-small text-slate2">{note}</p>}
       </figcaption>
@@ -19,16 +19,11 @@ export function SellerPhotoBanner({ photo, title, note, className = "" }) {
   );
 }
 
-/* A small, light photo tile for showing adjacent tools. */
-export function SellerPhotoTile({ photo, label, className = "" }) {
+/* A small illustrated tile for showing adjacent tools. */
+export function SellerArtTile({ scene, label, className = "" }) {
   return (
     <figure className={`group overflow-hidden rounded-[20px] bg-white ring-1 ring-tone-3 ${className}`}>
-      <Photo
-        src={photo.src}
-        alt={photo.alt}
-        className="aspect-[16/10]"
-        imgClassName="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-      />
+      <GumaArt scene={scene} className="aspect-[16/10]" />
       <figcaption className="px-3 py-2 text-[12px] font-semibold leading-snug text-night sm:text-[13px]">{label}</figcaption>
     </figure>
   );

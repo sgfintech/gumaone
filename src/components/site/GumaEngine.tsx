@@ -1,22 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  Bike,
-  Cog,
-  Infinity as InfinityIcon,
-  MessageCircle,
-  Pause,
-  Play,
-  ShoppingBag,
-  Wallet,
-} from "lucide-react";
+import { Cog, Infinity as InfinityIcon, Pause, Play } from "lucide-react";
 
 /*
-  GUMA OS automation engine, for the seller hero. Adapted from a reference illustration's
-  composition (central gear, app tiles in orbit, directional flow arrows) and rebuilt in the
-  GUMA OS palette with product-specific content. No stock imagery, no animation library.
+  GUMA OS automation engine, for the seller hero.
 
-  One loop: GumaChat captures the order, GumaPay matches it, BayanGo books the rider, Guma Kart
-  keeps the customer. The loop repeats, which is the automation story.
+  GUMA OS is the engine at the centre. GumaKart is the gateway at the top left: the shop
+  enters GUMA OS through it, while GumaChat, GumaPay and BayanGo orbit the OS. The loop runs
+  gateway -> chat -> pay -> deliver, with the owner's GumaKart storefront as the place every
+  order belongs.
 */
 
 const STEP_MS = 2400;
@@ -25,47 +16,43 @@ const LOOP_MS = STEP_MS * 4;
 
 const STAGES = [
   {
+    key: "store",
+    app: "GumaKart",
+    label: "Gateway",
+    title: "Gateway open",
+    status: "Gateway",
+    logo: "/logos/icon-gumakart.png",
+    position: "left-[2%] top-[1%] lg:top-[4%]",
+    delay: "0s",
+  },
+  {
     key: "chat",
     app: "GumaChat",
     label: "Chat",
     title: "Order captured",
     status: "Order in",
-    Icon: MessageCircle,
-    gradient: "from-emerald-400 to-[#0F5E48]",
-    position: "left-[4%] top-[8%]",
-    delay: "0s",
+    logo: "/logos/icon-gumachat.svg",
+    position: "right-[2%] top-[1%] lg:top-[4%]",
+    delay: "0.7s",
   },
   {
     key: "pay",
     app: "GumaPay",
     label: "Pay",
     title: "Payment matched",
-    status: "Paid",
-    Icon: Wallet,
-    gradient: "from-sky-400 to-[#0B3B8F]",
-    position: "right-[4%] top-[7%]",
-    delay: "0.7s",
+    status: "GCash paid",
+    logo: "/logos/icon-gumapay.svg",
+    position: "right-[2%] bottom-[1%] lg:bottom-[5%]",
+    delay: "1.4s",
   },
   {
     key: "deliver",
     app: "BayanGo",
     label: "Deliver",
     title: "Rider booked",
-    status: "6 min",
-    Icon: Bike,
-    gradient: "from-lime-400 to-[#3F6212]",
-    position: "left-[3%] bottom-[8%]",
-    delay: "1.4s",
-  },
-  {
-    key: "own",
-    app: "Guma Kart",
-    label: "Own",
-    title: "Customer owned",
-    status: "Saved",
-    Icon: ShoppingBag,
-    gradient: "from-teal-400 to-[#0E7490]",
-    position: "right-[5%] bottom-[7%]",
+    status: "6 min away",
+    logo: "/logos/icon-bayango.png",
+    position: "left-[2%] bottom-[1%] lg:bottom-[5%]",
     delay: "2.1s",
   },
 ] as const;
@@ -163,7 +150,7 @@ export function GumaEngine({ className = "" }: GumaEngineProps) {
   };
 
   return (
-    <section ref={sectionRef} aria-label="GUMA OS automation engine: an order moves through chat, payment, delivery and the customer record" className={`relative isolate ${className}`}>
+    <section ref={sectionRef} aria-label="GUMA OS automation engine: GumaKart is the gateway into the engine, with chat, payment and delivery in orbit around it" className={`relative isolate ${className}`}>
       <style>{ENGINE_CSS}</style>
       <span
         aria-hidden="true"
@@ -171,8 +158,8 @@ export function GumaEngine({ className = "" }: GumaEngineProps) {
       />
 
       <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#081525] shadow-2xl shadow-[#0D243D]/35">
-        {/* Console header */}
-        <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-[#0A1B2E] px-4 py-3">
+        {/* Console header: GUMA OS is the engine */}
+        <div className="flex items-start justify-between gap-3 border-b border-white/10 bg-[#0A1B2E] px-4 py-3">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
               <span className="relative flex size-1.5 shrink-0" aria-hidden="true">
@@ -183,10 +170,13 @@ export function GumaEngine({ className = "" }: GumaEngineProps) {
             </div>
             <p className="mt-1 truncate text-[15px] font-semibold leading-tight tracking-tight text-white">The automation engine</p>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-400/10 px-2 py-1 text-[8.5px] font-semibold uppercase tracking-[0.08em] text-emerald-300 ring-1 ring-inset ring-emerald-300/20">
-            <InfinityIcon size={10} aria-hidden="true" />
-            Always on
-          </span>
+          <div className="shrink-0 text-right">
+            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-400/10 px-2 py-1 text-[8px] font-semibold uppercase tracking-[0.08em] text-emerald-300 ring-1 ring-inset ring-emerald-300/20">
+              <InfinityIcon size={9} aria-hidden="true" />
+              Always on
+            </span>
+            <p className="mt-1.5 text-[8px] font-medium text-white/35">Order #1042</p>
+          </div>
         </div>
 
         {/* Engine stage */}
@@ -239,40 +229,43 @@ export function GumaEngine({ className = "" }: GumaEngineProps) {
               <path d="M 339 250 A 148 148 0 0 1 61 250" fill="none" className="eg-dash" stroke="#6EE7B7" strokeOpacity="0.35" strokeWidth="1.8" strokeLinecap="round" strokeDasharray="3 13" />
             </svg>
 
-            {/* The hub: GUMA OS gear */}
-            <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" aria-hidden="true">
+            {/* GUMA OS is the engine at the centre */}
+            <div className="pointer-events-none absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2" aria-hidden="true">
               <div className="relative flex items-center justify-center">
                 <span className="absolute inset-0 m-auto size-[220px] rounded-full bg-emerald-500/12 blur-3xl sm:size-[260px]" />
-                <Cog className="eg-spin size-[150px] text-emerald-300/35 sm:size-[200px]" strokeWidth={0.9} />
-                <span className="eg-pulse absolute inset-0 m-auto size-[116px] rounded-full border border-emerald-300/25 sm:size-[136px]" />
-                <div className="absolute inset-0 m-auto flex size-[92px] flex-col items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_28%,#34D399,#0F5E48_62%,#052E24)] shadow-[0_0_0_10px_rgba(7,19,36,0.55),0_0_55px_rgba(16,185,129,0.45)] ring-1 ring-emerald-200/25 sm:size-[108px]">
-                  <span className="text-[17px] font-semibold tracking-tight text-white sm:text-[21px]">GUMA</span>
-                  <span className="mt-0.5 text-[6.5px] font-semibold uppercase tracking-[0.3em] text-emerald-100/75 sm:text-[7.5px]">OS</span>
+                <Cog className="eg-spin size-[190px] text-emerald-300/30 sm:size-[240px]" strokeWidth={0.8} />
+                <span className="eg-pulse absolute inset-0 m-auto size-[150px] rounded-full border border-emerald-300/25 sm:size-[180px]" />
+                <div className="absolute inset-0 m-auto flex size-[132px] flex-col items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_28%,#0F5E48,#052E24_72%)] shadow-[0_0_0_10px_rgba(7,19,36,0.6),0_0_55px_rgba(16,185,129,0.45)] ring-1 ring-emerald-200/25 sm:size-[156px]">
+                  <img src="/logos/guma-os-mark.svg" alt="" className="size-8 sm:size-9" />
+                  <img src="/logos/guma-os-wordmark-dark.svg" alt="GUMA OS" className="mt-1.5 h-3.5 w-auto sm:h-4" />
+                  <span className="mt-1 text-[6px] font-semibold uppercase tracking-[0.22em] text-emerald-200/60 sm:text-[7px]">The engine</span>
                 </div>
               </div>
             </div>
 
-            {/* The four apps around the engine */}
+            {/* The tools around the engine */}
             {STAGES.map((item, index) => {
               const active = index === stageIndex;
               return (
-                <div key={item.key} className={`absolute z-20 ${item.position}`}>
+                <div key={item.key} className={`absolute z-30 ${item.position}`}>
                   <div className="eg-float" style={{ animationDelay: item.delay }}>
                     <button
                       type="button"
                       onClick={() => seek(index)}
                       aria-label={`${item.app}: ${item.title}`}
-                      className={`block w-[80px] rounded-2xl border p-2 text-left backdrop-blur-md transition-all duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60 sm:w-[96px] ${
+                      className={`block w-[76px] rounded-2xl border p-2 text-left backdrop-blur-md transition-all duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60 sm:w-[92px] ${
                         active
-                          ? "scale-[1.06] border-emerald-300/45 bg-white/10 shadow-[0_0_34px_rgba(52,211,153,0.22)]"
-                          : "border-white/10 bg-white/[0.045] opacity-80 hover:border-white/25 hover:opacity-100"
+                          ? "scale-[1.04] border-emerald-300/50 bg-white/[0.12] shadow-[0_0_34px_rgba(52,211,153,0.22)]"
+                          : item.key === "store"
+                            ? "border-lime-300/25 bg-white/[0.06] ring-1 ring-lime-300/20 hover:border-lime-300/40 hover:opacity-100"
+                            : "border-white/10 bg-white/[0.045] opacity-80 hover:border-white/25 hover:opacity-100"
                       }`}
                     >
-                      <span className={`grid size-9 place-items-center rounded-xl bg-gradient-to-br text-white shadow-lg sm:size-10 ${item.gradient}`}>
-                        <item.Icon size={16} aria-hidden="true" />
+                      <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-white/10 ring-1 ring-inset ring-white/10 sm:size-8">
+                        <img src={item.logo} alt="" className="size-5 object-contain sm:size-6" />
                       </span>
-                      <span className="mt-1.5 block truncate text-[9.5px] font-semibold text-white sm:text-[10px]">{item.app}</span>
-                      <span className={`block text-[8px] sm:text-[8.5px] ${active ? "text-emerald-300" : "text-white/40"}`}>{item.status}</span>
+                      <span className="mt-1.5 block truncate text-[8.5px] font-semibold leading-tight text-white sm:text-[9px]">{item.app}</span>
+                      <span className={`mt-0.5 block text-[7px] sm:text-[8px] ${active ? "text-emerald-300" : "text-white/40"}`}>{item.status}</span>
                     </button>
                   </div>
                 </div>
@@ -294,7 +287,7 @@ export function GumaEngine({ className = "" }: GumaEngineProps) {
             </button>
 
             <div className="min-w-0 flex-1">
-              <p className="text-[8.5px] font-semibold uppercase tracking-[0.12em] text-white/35">Order #1042</p>
+              <p className="text-[8.5px] font-semibold uppercase tracking-[0.12em] text-white/35">Order #1042 · ₱280.00</p>
               <p key={stage.key} className="eg-caption truncate text-[11.5px] font-semibold text-white">
                 {stage.title} <span className="text-white/40">·</span> <span className="text-emerald-300">{stage.app}</span>
               </p>

@@ -1,8 +1,7 @@
 import React from "react";
 import { ArrowRight, ArrowDown, RotateCcw } from "lucide-react";
-import Photo from "@/components/home/Photo";
+import GumaArt from "@/components/site/GumaArt";
 import { productByKey } from "@/lib/company";
-import { SELLER_PHOTOS } from "@/lib/photos";
 import { StageBadge } from "./Kit";
 
 /*
@@ -17,12 +16,12 @@ const STEPS = [
   { step: "Restock", keys: ["printair"], note: "Printed cups, labels and packaging in bulk." },
 ];
 
-/* One photo per step, so the loop reads as a real shop rather than a diagram. */
-const STEP_PHOTOS = {
-  Sell: SELLER_PHOTOS.phoneFirst,
-  "Get paid": SELLER_PHOTOS.payment,
-  Deliver: SELLER_PHOTOS.rider,
-  Restock: SELLER_PHOTOS.print,
+/* One illustration per step, so the loop reads as a real shop rather than a diagram. */
+const STEP_ART = {
+  Sell: "shop",
+  "Get paid": "payment",
+  Deliver: "rider",
+  Restock: "print",
 };
 
 /* A tool: icon and name on one line, its stage on the line below, so a long stage ("Live · payments pending") never widens the card. */
@@ -39,7 +38,7 @@ function ProductChip({ k, showStage }) {
   );
 }
 
-export default function EcosystemFlow({ showStage = true, showPhotos = false }) {
+export default function EcosystemFlow({ showStage = true, showArt = false }) {
   return (
     <div className="mt-12">
       <div className="rounded-[24px] bg-tone p-4 sm:p-6">
@@ -50,18 +49,10 @@ export default function EcosystemFlow({ showStage = true, showPhotos = false }) 
         */}
         <ol className="grid gap-3 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] xl:gap-2 items-stretch">
           {STEPS.map((s, i) => {
-            const photo = showPhotos ? STEP_PHOTOS[s.step] : null;
             return (
               <React.Fragment key={s.step}>
                 <li className="flex min-w-0 flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-tone-3">
-                  {photo && (
-                    <Photo
-                      src={photo.src}
-                      alt={photo.alt}
-                      className="aspect-[16/9]"
-                      imgClassName="object-cover transition-transform duration-500 hover:scale-[1.03]"
-                    />
-                  )}
+                  {showArt && <GumaArt scene={STEP_ART[s.step]} className="aspect-[16/9]" />}
                   <div className="flex flex-1 flex-col p-4">
                     <p className="flex items-center gap-2 font-spartan font-bold text-sunink">
                       <span className="grid size-6 shrink-0 place-items-center rounded-full bg-sunink text-[13px] text-white">{i + 1}</span>

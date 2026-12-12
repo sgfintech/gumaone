@@ -2,7 +2,7 @@ import { expect, test } from "./fixtures";
 import { HomePage } from "./HomePage";
 
 test.describe("Homepage conversion readiness", () => {
-  test("contains the primary chat-to-doorstep message group", async ({ page }) => {
+  test("contains the chat-to-doorstep message group", async ({ page }) => {
     const home = new HomePage(page);
     await home.goto();
 
@@ -12,7 +12,7 @@ test.describe("Homepage conversion readiness", () => {
     }
   });
 
-  test("has a CTA above the fold and a final CTA after growth", async ({ page }) => {
+  test("has a CTA above the fold and a final CTA after the proof strip", async ({ page }) => {
     const home = new HomePage(page);
     await home.goto();
 
@@ -21,17 +21,17 @@ test.describe("Homepage conversion readiness", () => {
     expect(aboveFoldCta!.y + aboveFoldCta!.height).toBeLessThanOrEqual(900);
 
     const positions = await page.evaluate(() => {
-      const growth = document.querySelector('[data-testid="growth-section"]')!.getBoundingClientRect();
+      const proof = document.querySelector('[data-testid="proof-section"]')!.getBoundingClientRect();
       const finalCta = document.querySelector('[data-testid="final-cta"]')!.getBoundingClientRect();
       return {
-        growthTop: growth.top + window.scrollY,
+        proofTop: proof.top + window.scrollY,
         finalTop: finalCta.top + window.scrollY,
       };
     });
-    expect(positions.finalTop).toBeGreaterThan(positions.growthTop);
+    expect(positions.finalTop).toBeGreaterThan(positions.proofTop);
 
     await expect(home.finalStartFree).toBeVisible();
-    await expect(home.finalHowItWorks).toBeVisible();
+    await expect(home.finalStartFree).toHaveAttribute("href", "/signup?entry=guma-commerce");
   });
 
   test("meets LCP, CLS and hydration budgets", async ({ page, consoleErrors }) => {

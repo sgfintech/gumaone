@@ -21,6 +21,7 @@ const Partners = lazy(() => import('./pages/Partners'));
 const Products = lazy(() => import('./pages/Products'));
 const Waitlist = lazy(() => import('./pages/Waitlist'));
 const SellerTool = lazy(() => import('./pages/SellerTool'));
+const Register = lazy(() => import('./pages/Register'));
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -61,6 +62,7 @@ const AuthenticatedApp = () => {
       <Route path="/waitlist/:key" element={<Waitlist />} />
       <Route path="/sellers" element={<Navigate to="/" replace />} />
       <Route path="/sellers/:key" element={<SellerTool />} />
+      <Route path="/signup" element={<Register />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
       <Route path="/terms-of-service" element={<TermsOfService />} />
       <Route path="/refund-policy" element={<RefundPolicy />} />

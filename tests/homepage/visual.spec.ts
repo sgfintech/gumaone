@@ -7,8 +7,6 @@ test.describe("Homepage visual regression", () => {
   test.beforeEach(async ({ page }) => {
     const home = new HomePage(page);
     await home.goto();
-    await home.playToggle.waitFor();
-    await expect(home.playToggle).toHaveAttribute("aria-label", "Play slideshow");
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(300);
   });

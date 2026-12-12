@@ -10,21 +10,21 @@ import { COMPANY } from "@/lib/company";
   long-term ventures are kept clearly separate at the end.
 */
 
-const START_URL = "https://kart.guma.one";
+const START_URL = "/signup?entry=guma-commerce";
 
 const SUITE = [
-  ["GumaKart", "/sellers/gumakart"],
+  ["Guma Commerce", "/sellers/gumachat"],
+  ["Guma Kart", "/sellers/gumakart"],
+  ["Veyron POS", "/apps/veyron"],
   ["GumaPay", "/sellers/gumapay"],
-  ["PrintAir", "/sellers/printair"],
+  ["GumaPrint", "/sellers/printair"],
   ["BayanGo", "/sellers/bayango"],
-  ["GumaAds", "/sellers/aistudio"],
-  ["GumaPulse", "/apps/gumapulse"],
 ];
 
 const PARTNER = [
   ["Ride with BayanGo", "/partners#riders"],
   ["Become a Kuya Eddie", "/partners#kuya-eddie"],
-  ["PrintAir Partners", "/partners#print"],
+  ["GumaPrint Partners", "/partners#print"],
   ["Affiliate Program", "/partners#affiliate"],
 ];
 
@@ -93,16 +93,13 @@ export default function Footer() {
               One system that runs your whole business. Built in Pampanga for Philippine MSMEs.
             </p>
           </div>
-          <a
-            href={START_URL}
-            target="_blank"
-            rel="noopener"
+          <Link
+            to={START_URL}
             className="group inline-flex w-fit items-center gap-2 rounded-full bg-sun px-6 py-3.5 font-semibold text-night transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-white active:scale-[0.97]"
           >
-            Start Free Today
+            Create Free Guma OS Account
             <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
+          </Link>
         </div>
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 lg:grid-cols-4 lg:gap-10">

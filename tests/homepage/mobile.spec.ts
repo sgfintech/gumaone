@@ -16,7 +16,6 @@ async function swipe(page: import("@playwright/test").Page, home: HomePage, dire
   const y = box.y + box.height / 2;
   const startX = direction === "left" ? box.x + box.width * 0.82 : box.x + box.width * 0.18;
   const endX = direction === "left" ? box.x + box.width * 0.18 : box.x + box.width * 0.82;
-
   const touch = (clientX: number) => ({ identifier: 1, clientX, clientY: y });
 
   await home.carousel.dispatchEvent("touchstart", {
@@ -41,7 +40,7 @@ async function swipe(page: import("@playwright/test").Page, home: HomePage, dire
     changedTouches: [touch(endX)],
   });
 
-  await page.waitForTimeout(700);
+  await page.waitForTimeout(650);
 }
 
 test.describe("Homepage mobile", () => {
@@ -84,42 +83,43 @@ test.describe("Homepage mobile", () => {
     }
   });
 
-  test("has 44px carousel controls and product CTAs", async ({ page }) => {
+  test("has 44px tabs, arrows and pause controls", async ({ page }) => {
     const home = new HomePage(page);
-    await home.goto();
+    await home.gotoHero();
 
-    const carouselButtons = await home.carousel.getByRole("button").evaluateAll((buttons) =>
-      buttons.map((button) => {
-        const rect = button.getBoundingClientRect();
-        return { label: button.getAttribute("aria-label"), width: rect.width, height: rect.height };
+    const buttons = await home.hero.getByRole("button").evaluateAll((items) =>
+      items.map((item) => {
+        const rect = item.getBoundingClientRect();
+        return { label: item.getAttribute("aria-label") ?? item.textContent?.trim(), width: rect.width, height: rect.height };
       }),
     );
 
-    expect(carouselButtons.length).toBeGreaterThanOrEqual(7);
-    for (const button of carouselButtons) {
+    expect(buttons.length).toBeGreaterThanOrEqual(7);
+    for (const button of buttons) {
       expect(button.height, `${button.label} height`).toBeGreaterThanOrEqual(44);
       expect(button.width, `${button.label} width`).toBeGreaterThanOrEqual(44);
     }
 
-    const links = await home.products.getByTestId("product-card").getByRole("link").evaluateAll((items) =>
-      items.map((item) => item.getBoundingClientRect().height),
-    );
-    expect(links).toHaveLength(8);
-    for (const height of links) expect(height).toBeGreaterThanOrEqual(44);
+    for (const cta of [home.primaryCta, home.finalStartFree]) {
+      const box = await cta.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.height).toBeGreaterThanOrEqual(44);
+    }
   });
 
-  test("stacks product cards naturally", async ({ page }) => {
+  test("stacks ecosystem cards naturally", async ({ page }) => {
     const home = new HomePage(page);
     await home.goto();
 
-    const boxes = await home.products.getByTestId("product-card").evaluateAll((cards) =>
-      cards.map((card) => {
-        const rect = card.getBoundingClientRect();
+    const cards = home.modules.getByTestId("ecosystem-card");
+    const boxes = await cards.evaluateAll((items) =>
+      items.map((item) => {
+        const rect = item.getBoundingClientRect();
         return { x: rect.x, y: rect.y };
       }),
     );
 
-    expect(boxes).toHaveLength(8);
+    expect(boxes.length).toBe(5);
     expect(boxes[1].x).toBeCloseTo(boxes[0].x, 0);
     expect(boxes[1].y).toBeGreaterThan(boxes[0].y);
   });

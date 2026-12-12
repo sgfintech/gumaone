@@ -24,8 +24,9 @@ test.describe("Homepage accessibility", () => {
     await home.goto();
 
     await expect(page.locator("main h1:visible")).toHaveCount(1);
-    expect(await page.locator("main h2").count()).toBeGreaterThanOrEqual(6);
-    await expect(home.products.locator("h3")).toHaveCount(8);
+    expect(await page.locator("main h2").count()).toBeGreaterThanOrEqual(3);
+    await expect(home.modules.locator("h3")).toHaveCount(6);
+    await expect(home.proof.locator("h3")).toHaveCount(3);
   });
 
   test("labels every button and link", async ({ page }) => {
@@ -53,7 +54,7 @@ test.describe("Homepage accessibility", () => {
     expect(unlabeledLinks).toEqual([]);
   });
 
-  test("shows a visible focus indicator on the primary CTA and a dot", async ({ page }) => {
+  test("shows a visible focus indicator on the primary CTA", async ({ page }) => {
     const home = new HomePage(page);
     await home.gotoHero();
     await home.pauseAutoplay();
@@ -62,21 +63,12 @@ test.describe("Homepage accessibility", () => {
     await page.keyboard.press("Tab");
     await expect(home.primaryCta).toBeFocused();
 
-    const ctaFocus = await page.evaluate(() => {
+    const focusVisible = await page.evaluate(() => {
       const element = document.activeElement as HTMLElement | null;
       if (!element) return false;
       const style = getComputedStyle(element);
       return style.outlineStyle !== "none" || style.boxShadow !== "none";
     });
-    expect(ctaFocus).toBe(true);
-
-    await page.getByTestId("hero-dot-3").focus();
-    const dotFocus = await page.evaluate(() => {
-      const element = document.activeElement as HTMLElement | null;
-      if (!element) return false;
-      const style = getComputedStyle(element);
-      return style.outlineStyle !== "none" || style.boxShadow !== "none";
-    });
-    expect(dotFocus).toBe(true);
+    expect(focusVisible).toBe(true);
   });
 });

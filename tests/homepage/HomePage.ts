@@ -11,12 +11,8 @@ export class HomePage {
   readonly playToggle: Locator;
   readonly finalCta: Locator;
   readonly finalStartFree: Locator;
-  readonly finalHowItWorks: Locator;
-  readonly chaos: Locator;
-  readonly flow: Locator;
-  readonly products: Locator;
-  readonly ownership: Locator;
-  readonly growth: Locator;
+  readonly modules: Locator;
+  readonly proof: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -29,12 +25,8 @@ export class HomePage {
     this.playToggle = page.getByTestId("hero-play-toggle");
     this.finalCta = page.getByTestId("final-cta");
     this.finalStartFree = page.getByTestId("final-start-free");
-    this.finalHowItWorks = page.getByTestId("final-how-it-works");
-    this.chaos = page.getByTestId("chaos-section");
-    this.flow = page.getByTestId("flow-section");
-    this.products = page.getByTestId("products-section");
-    this.ownership = page.getByTestId("ownership-section");
-    this.growth = page.getByTestId("growth-section");
+    this.modules = page.getByTestId("modules-section");
+    this.proof = page.getByTestId("proof-section");
   }
 
   async goto() {
@@ -48,23 +40,13 @@ export class HomePage {
     await expect(this.hero).toBeVisible();
   }
 
-  async activeSlideNumber(): Promise<number> {
-    const value = await this.activeSlide.getAttribute("data-slide-index");
-    return Number(value);
-  }
-
   async expectSlide(number: number) {
-    await expect(this.activeSlide).toHaveAttribute("data-testid", `hero-slide-${number}`);
+    await expect(this.activeSlide).toHaveAttribute("data-slide-index", String(number));
   }
 
   async goToSlide(number: number) {
-    await this.page.getByTestId(`hero-dot-${number}`).click();
+    await this.page.getByTestId(`hero-tab-${number}`).click();
     await this.expectSlide(number);
-  }
-
-  async goToSection(section: Locator) {
-    await section.scrollIntoViewIfNeeded();
-    await expect(section).toBeVisible();
   }
 
   async pauseAutoplay() {

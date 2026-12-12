@@ -1,53 +1,15 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 
-/*
-  Merchant-first navigation.
-
-  Four links and two actions, no investor or holding-company links in the header.
-  Solutions opens a four-column mega-menu organized by the job to be done. On phones the
-  bar keeps only the GUMA OS mark, Start Free and the menu; Log In and the full suite live
-  inside the menu.
-*/
-
-const START_URL = "https://kart.guma.one";
+const SIGNUP = "/signup?entry=guma-commerce";
 
 const MAIN_LINKS = [
+  { label: "Guma Commerce", to: "/sellers/gumachat" },
+  { label: "Modules", to: "/#modules" },
   { label: "How It Works", to: "/ecosystem" },
-  { label: "Pricing", to: "/pricing" },
-  { label: "For Riders & Printers", to: "/partners" },
-];
-
-const SOLUTIONS = [
-  {
-    title: "Sell Online",
-    items: [
-      { name: "GumaKart", description: "Messenger & social auto-checkout", to: "/sellers/gumakart", icon: "/logos/icon-gumakart.png" },
-    ],
-  },
-  {
-    title: "Get Paid",
-    items: [
-      { name: "GumaPay", description: "Auto-verified GCash, Maya & QR Ph", to: "/sellers/gumapay", icon: "/logos/icon-gumapay.svg" },
-    ],
-  },
-  {
-    title: "Print & Deliver",
-    items: [
-      { name: "PrintAir", description: "Custom stickers, labels & packaging", to: "/sellers/printair", icon: "/logos/icon-printair.png" },
-      { name: "BayanGo", description: "Same-day local rider dispatch", to: "/sellers/bayango", icon: "/logos/icon-bayango.png" },
-      { name: "Kuya Eddie", description: "On-demand barangay pabili & errands", to: "/apps/kuyaeddie", icon: "/logos/icon-kuyaeddie.png" },
-    ],
-  },
-  {
-    title: "Grow & Manage",
-    items: [
-      { name: "GumaAds", description: "AI product photos & promo videos", to: "/sellers/aistudio", icon: "/logos/icon-gumaads.svg" },
-      { name: "GumaPulse", description: "Daily sales & inventory tracker", to: "/apps/gumapulse", icon: "/logos/icon-gumapulse.svg" },
-    ],
-  },
+  { label: "Investors", to: "/investors" },
 ];
 
 function GumaOsLogo() {
@@ -59,19 +21,9 @@ function GumaOsLogo() {
   );
 }
 
-function SolutionsBadge({ icon }) {
-  return (
-    <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-tone ring-1 ring-tone-3">
-      <img src={icon} alt="" className="size-6 object-contain" loading="lazy" />
-    </span>
-  );
-}
-
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [solutionsOpen, setSolutionsOpen] = useState(false);
-  const [mobileSolutions, setMobileSolutions] = useState(false);
   const headerRef = useRef(null);
   const location = useLocation();
   const { navigateToLogin } = useAuth();
@@ -89,39 +41,30 @@ export default function Navbar() {
 
   useEffect(() => {
     setOpen(false);
-    setSolutionsOpen(false);
-    setMobileSolutions(false);
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
 
-  useEffect(() => {
-    if (!solutionsOpen && !open) return undefined;
-    const onPointerDown = (event) => {
-      if (!headerRef.current?.contains(event.target)) {
-        setSolutionsOpen(false);
-        setOpen(false);
-      }
-    };
-    const onKeyDown = (event) => {
-      if (event.key === "Escape") {
-        setSolutionsOpen(false);
-        setOpen(false);
-      }
-    };
-    document.addEventListener("pointerdown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [solutionsOpen, open]);
-
-  /* A full-viewport mobile menu should not let the page scroll behind it. */
   useEffect(() => {
     if (!open) return undefined;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previous;
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onPointerDown = (event) => {
+      if (!headerRef.current?.contains(event.target)) setOpen(false);
+    };
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
 
@@ -136,54 +79,39 @@ export default function Navbar() {
 
   const login = () => {
     setOpen(false);
-    setSolutionsOpen(false);
     navigateToLogin();
   };
-
-  const active = (to) => location.pathname === to;
 
   return (
     <header
       ref={headerRef}
-      onMouseLeave={() => setSolutionsOpen(false)}
+      data-testid="navbar"
       className={`fixed inset-x-0 top-0 z-50 border-b border-tone-3/70 bg-white transition-shadow duration-300 ${
         scrolled ? "shadow-[0_1px_0_rgba(16,24,40,0.05),0_10px_30px_-18px_rgba(15,47,81,0.32)]" : ""
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-3">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         <GumaOsLogo />
 
-        <nav aria-label="Main" className="hidden lg:flex items-center gap-0.5">
-          <div onMouseEnter={() => setSolutionsOpen(true)}>
-            <button
-              type="button"
-              onClick={() => setSolutionsOpen((value) => !value)}
-              aria-expanded={solutionsOpen}
-              aria-controls="solutions-menu"
-              aria-haspopup="true"
-              className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-[14.5px] font-semibold text-night/80 transition-colors hover:bg-tone hover:text-night"
-            >
-              Solutions
-              <ChevronDown size={14} className={`transition-transform duration-200 ${solutionsOpen ? "rotate-180" : ""}`} aria-hidden="true" />
-            </button>
-          </div>
-
-          {MAIN_LINKS.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              onMouseEnter={() => setSolutionsOpen(false)}
-              aria-current={active(item.to) ? "page" : undefined}
-              className={`rounded-full px-3 py-2 text-[14.5px] font-semibold whitespace-nowrap transition-colors hover:bg-tone ${
-                active(item.to) ? "text-sunink" : "text-night/80 hover:text-night"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
+          {MAIN_LINKS.map((item) => {
+            const active = item.to.startsWith("/#") ? false : location.pathname === item.to;
+            return (
+              <Link
+                key={item.label}
+                to={item.to}
+                aria-current={active ? "page" : undefined}
+                className={`rounded-full px-3 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors hover:bg-tone ${
+                  active ? "text-sunink" : "text-night/80 hover:text-night"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-2">
+        <div className="hidden items-center gap-2 lg:flex">
           <button
             type="button"
             onClick={login}
@@ -191,29 +119,23 @@ export default function Navbar() {
           >
             Log In
           </button>
-          <a
-            href={START_URL}
-            target="_blank"
-            rel="noopener"
-            className="group inline-flex items-center gap-1.5 rounded-full bg-sunink px-5 py-2.5 text-[14px] font-semibold text-white transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-night active:scale-[0.97]"
+          <Link
+            to={SIGNUP}
+            className="group inline-flex min-h-11 items-center gap-1.5 rounded-full bg-sunink px-5 py-2.5 text-[14px] font-semibold text-white transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-night active:scale-[0.97]"
           >
             Start Free
             <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
+          </Link>
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <a
-            href={START_URL}
-            target="_blank"
-            rel="noopener"
-            className="inline-flex items-center gap-1 rounded-full bg-sunink px-3.5 py-2 text-[12.5px] font-semibold text-white transition-colors hover:bg-night"
+          <Link
+            to={SIGNUP}
+            className="inline-flex min-h-10 items-center gap-1 rounded-full bg-sunink px-3.5 py-2 text-[12.5px] font-semibold text-white transition-colors hover:bg-night"
           >
             Start Free
             <ArrowRight size={14} aria-hidden="true" />
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
+          </Link>
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
@@ -227,135 +149,44 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Desktop mega-menu */}
-      {solutionsOpen && (
-          <div
-            id="solutions-menu"
-            className="absolute inset-x-0 top-full z-40 hidden border-t border-tone-3 bg-white shadow-[0_24px_60px_-28px_rgba(15,47,81,0.35)] lg:block"
-          >
-            <nav aria-label="Solutions" className="max-w-7xl mx-auto px-6 py-8">
-              <div className="grid grid-cols-4 gap-8">
-                {SOLUTIONS.map((column) => (
-                  <div key={column.title}>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-sunink">{column.title}</p>
-                    <ul className="mt-4 space-y-3">
-                      {column.items.map((item) => (
-                        <li key={item.name}>
-                          <Link
-                            to={item.to}
-                            onClick={() => setSolutionsOpen(false)}
-                            className="group -m-2 flex gap-3 rounded-xl p-2 transition-colors hover:bg-tone"
-                          >
-                            <SolutionsBadge icon={item.icon} />
-                            <span className="min-w-0">
-                              <span className="block text-[14px] font-semibold leading-tight text-night transition-colors group-hover:text-sunink">
-                                {item.name}
-                              </span>
-                              <span className="mt-1 block text-[12.5px] leading-snug text-slate2">{item.description}</span>
-                            </span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-7 flex items-center justify-between border-t border-tone-3 pt-5">
-                <p className="t-small text-slate2">One system for every job in the shop.</p>
-                <Link
-                  to="/apps"
-                  onClick={() => setSolutionsOpen(false)}
-                  className="group inline-flex items-center gap-1.5 text-[14px] font-semibold text-sunink transition-colors hover:text-night"
-                >
-                  See all tools
-                  <ArrowRight size={15} className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-                </Link>
-              </div>
-            </nav>
-          </div>
-        )}
-
-      {/* Mobile menu */}
       {open && (
-          <div
-            id="mobile-menu"
-            className="fixed inset-x-0 bottom-0 top-20 z-40 overflow-y-auto overscroll-contain border-t border-tone-3 bg-white shadow-2xl lg:hidden"
-          >
-            <nav aria-label="Mobile" className="flex min-h-full flex-col px-6 py-4">
-              <button
-                type="button"
-                onClick={() => setMobileSolutions((value) => !value)}
-                aria-expanded={mobileSolutions}
-                className="flex w-full items-center justify-between py-3 text-left text-[17px] font-semibold text-night"
+        <div
+          id="mobile-menu"
+          className="fixed inset-x-0 bottom-0 top-20 z-40 overflow-y-auto overscroll-contain border-t border-tone-3 bg-white shadow-2xl lg:hidden"
+        >
+          <nav aria-label="Mobile" className="flex min-h-full flex-col px-6 py-4">
+            {MAIN_LINKS.map((item) => (
+              <Link
+                key={item.label}
+                to={item.to}
+                onClick={() => setOpen(false)}
+                className="border-b border-tone-3 py-4 text-[17px] font-semibold text-night"
               >
-                Solutions
-                <ChevronDown size={18} className={`transition-transform duration-200 ${mobileSolutions ? "rotate-180" : ""}`} aria-hidden="true" />
-              </button>
-
-              {mobileSolutions && (
-                <div className="mb-4 space-y-5 rounded-2xl bg-tone p-4">
-                  {SOLUTIONS.map((column) => (
-                    <div key={column.title}>
-                      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-sunink">{column.title}</p>
-                      <ul className="mt-2 space-y-1">
-                        {column.items.map((item) => (
-                          <li key={item.name}>
-                            <Link
-                              to={item.to}
-                              onClick={() => setOpen(false)}
-                              className="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-white"
-                            >
-                              <img src={item.icon} alt="" className="size-6 shrink-0 object-contain" loading="lazy" />
-                              <span className="min-w-0">
-                                <span className="block text-[14px] font-semibold text-night">{item.name}</span>
-                                <span className="block text-[12px] leading-snug text-slate2">{item.description}</span>
-                              </span>
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              <div className="border-t border-tone-3">
-                {MAIN_LINKS.map((item) => (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    onClick={() => setOpen(false)}
-                    className="block border-b border-tone-3/70 py-3 text-[17px] font-semibold text-night last:border-0"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-
-              <div className="mt-4 flex items-center justify-between gap-3">
-                <button type="button" onClick={login} className="rounded-full px-3 py-2 text-[15px] font-semibold text-night">
-                  Log In
-                </button>
-                <a
-                  href={START_URL}
-                  target="_blank"
-                  rel="noopener"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-sunink px-5 py-2.5 text-[14px] font-semibold text-white"
-                >
-                  Start Free
-                  <ArrowRight size={15} aria-hidden="true" />
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </div>
-
-              <div className="mt-auto border-t border-tone-3 pt-5">
-                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate2">GUMA OS by Guma One</p>
-                <p className="mt-1 text-[12px] leading-snug text-slate2">Built in Pampanga for Philippine MSMEs.</p>
-              </div>
-            </nav>
-          </div>
-        )}
+                {item.label}
+              </Link>
+            ))}
+            <button
+              type="button"
+              onClick={login}
+              className="mt-5 rounded-full border border-tone-3 px-4 py-3 text-[15px] font-semibold text-night"
+            >
+              Log In
+            </button>
+            <Link
+              to={SIGNUP}
+              onClick={() => setOpen(false)}
+              className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-sunink px-5 py-3.5 text-[15px] font-semibold text-white"
+            >
+              Start Free
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <div className="mt-auto border-t border-tone-3 pt-5">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate2">GUMA OS by Guma One</p>
+              <p className="mt-1 text-[12px] leading-snug text-slate2">Pampanga, Philippines.</p>
+            </div>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }

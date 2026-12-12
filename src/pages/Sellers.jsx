@@ -2,9 +2,10 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, BadgeCheck, MessageSquareText, PackageSearch, PenLine } from "lucide-react";
 import { PageShell, Section } from "@/components/site/Kit";
-import { StatusBadge, SellerButton, SellerArtBanner, SellerArtTile } from "@/components/site/SellerKit";
+import { StatusBadge, SellerButton, SellerArtTile } from "@/components/site/SellerKit";
 import HeroFlowVisual from "@/components/site/HeroFlowVisual";
 import HeroTrustStrip from "@/components/site/HeroTrustStrip";
+import ChaosToCalmSection from "@/components/site/ChaosToCalmSection";
 import GumaArt from "@/components/site/GumaArt";
 import AILoop from "@/components/site/AILoop";
 import { productByKey } from "@/lib/company";
@@ -98,25 +99,7 @@ export default function Sellers() {
         </div>
       </section>
 
-      <Section tone="tone" title="Running a small business shouldn't feel like chaos." lead="A normal day for most social sellers:">
-        <SellerArtBanner
-          className="mt-10"
-          scene="shop"
-          title="A normal day: chats, orders and deliveries, all at once."
-          note="One shop, every job."
-        />
-        <ul className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {H.problems.map(([t, b]) => (
-            <li key={t} className="rounded-[24px] bg-white p-6">
-              <h3 className="t-lead font-semibold">{t}</h3>
-              <p className="mt-2 text-slate2">{b}</p>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-6 max-w-[65ch] text-slate2">
-          You didn’t start selling to become a full-time admin. You started to grow.
-        </p>
-      </Section>
+      <ChaosToCalmSection />
 
       <section id="solution" data-testid="solution-promise" className="relative overflow-hidden bg-[#081D2B] text-white">
         <div

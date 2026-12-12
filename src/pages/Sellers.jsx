@@ -122,7 +122,65 @@ export default function Sellers() {
         </p>
       </Section>
 
-      <Section id="loop" title="From chat to doorstep in one flow" lead="The operating system for how you actually sell. GUMA OS connects the jobs you do every day into one automated loop — chat becomes an order, payment is matched automatically, the rider is booked, and the customer is saved in your list. AI handles the busywork. You approve.">
+      <section id="solution" data-testid="solution-promise" className="relative overflow-hidden bg-[#081D2B] text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse at 12% 0%, rgba(52, 211, 153, 0.2), transparent 48%), radial-gradient(ellipse at 92% 100%, rgba(56, 189, 248, 0.16), transparent 46%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.07]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(255,255,255,0.8) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.8) 1px, transparent 1px)",
+            backgroundSize: "44px 44px",
+          }}
+        />
+        <div className="relative max-w-7xl mx-auto px-6 py-20 md:py-28">
+          <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
+            <div>
+              <p className="font-spartan text-xs font-bold uppercase tracking-[0.18em] text-[#9BE3C0]">Solution / Core Promise</p>
+              <h2 className="mt-4 font-spartan font-bold tracking-[-0.02em] leading-[1.05] text-[clamp(2rem,1.3rem+2vw,3.4rem)] max-w-[18ch]">
+                The operating system for how you actually sell.
+              </h2>
+              <p className="mt-5 text-haze max-w-[52ch]">
+                GUMA OS connects the jobs you do every day into one automated loop — while you stay in control.
+              </p>
+              <p className="mt-8 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-semibold text-white backdrop-blur">
+                <span className="size-1.5 rounded-full bg-emerald-300" aria-hidden="true" />
+                AI handles the busywork. You approve.
+              </p>
+            </div>
+
+            <ul className="grid gap-3 sm:grid-cols-2">
+              <li className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 backdrop-blur">
+                <span className="font-mono text-[11px] font-semibold text-emerald-300/80">01</span>
+                <p className="mt-3 font-semibold leading-snug text-white">Chat becomes an order</p>
+              </li>
+              <li className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 backdrop-blur">
+                <span className="font-mono text-[11px] font-semibold text-emerald-300/80">02</span>
+                <p className="mt-3 font-semibold leading-snug text-white">Payment is matched automatically</p>
+              </li>
+              <li className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 backdrop-blur">
+                <span className="font-mono text-[11px] font-semibold text-emerald-300/80">03</span>
+                <p className="mt-3 font-semibold leading-snug text-white">Rider is booked</p>
+              </li>
+              <li className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 backdrop-blur">
+                <span className="font-mono text-[11px] font-semibold text-emerald-300/80">04</span>
+                <p className="mt-3 font-semibold leading-snug text-white">
+                  Customer is saved in <em>your</em> list
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <Section id="loop" title="From chat to doorstep in one flow" lead="You stay the boss. The system just removes the friction.">
         <ul className="mt-10 grid md:grid-cols-3 gap-4">
           {H.core.map(([k, s]) => <li key={k}><ToolCard k={k} status={s} art={CORE_ART[k]} /></li>)}
         </ul>

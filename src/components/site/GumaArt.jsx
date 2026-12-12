@@ -328,85 +328,21 @@ function PaymentArt() {
 }
 
 function RiderArt() {
-  const id = useId().replace(/:/g, "");
   return (
-    <Scene id={id} accent={C.skySoft} secondary={C.mint}>
-      <circle cx="508" cy="80" r="70" fill={C.peach} opacity="0.42" />
-      <path d="M 34 348 H 606" stroke={C.navy} strokeWidth="4" strokeLinecap="round" />
-      <path d="M 34 348 H 606" stroke={C.white} strokeWidth="2.5" strokeDasharray="16 18" opacity="0.8" />
-
-      {/* Neighbourhood */}
-      <g opacity="0.35">
-        <rect x="40" y="246" width="60" height="102" rx="6" fill={C.mintDeep} />
-        <rect x="112" y="222" width="82" height="126" rx="6" fill={C.mint} />
-        <rect x="474" y="230" width="66" height="118" rx="6" fill={C.mintDeep} />
-        <rect x="552" y="256" width="54" height="92" rx="6" fill={C.mint} />
-        <path d="M 56 266 H 82 M 56 282 H 82 M 128 242 H 178 M 128 260 H 178" stroke={C.navy} strokeWidth="2" opacity="0.35" />
-      </g>
-
-
-      {/* Philippine delivery tricycle */}
-      <g>
-        {/* Sidecar wheel, tucked under the passenger cabin */}
-        <circle cx="552" cy="310" r="30" fill={C.white} stroke={C.navy} strokeWidth="7" />
-        <circle cx="552" cy="310" r="12" fill={C.navy} />
-
-        {/* Motorcycle wheels */}
-        <circle cx="240" cy="304" r="42" fill={C.white} stroke={C.navy} strokeWidth="8" />
-        <circle cx="240" cy="304" r="15" fill={C.navy} />
-        <circle cx="404" cy="304" r="42" fill={C.white} stroke={C.navy} strokeWidth="8" />
-        <circle cx="404" cy="304" r="15" fill={C.navy} />
-
-        {/* Motorcycle chassis */}
-        <path d="M 240 304 C 258 270 282 252 316 250 L 360 256 L 404 304" fill="none" stroke={C.navy} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
-        <rect x="290" y="266" width="52" height="28" rx="8" fill={C.navy} />
-        <path d="M 290 248 H 350 L 370 260 H 285 Z" fill={C.emerald} stroke={C.navy} strokeWidth="3.5" strokeLinejoin="round" />
-        <path d="M 265 244 H 320" stroke={C.navy} strokeWidth="12" strokeLinecap="round" />
-        <path d="M 404 304 L 426 206 L 452 190" fill="none" stroke={C.navy} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M 432 190 H 474" stroke={C.navy} strokeWidth="6" strokeLinecap="round" />
-        <circle cx="474" cy="190" r="9" fill={C.peach} stroke={C.navy} strokeWidth="2.5" />
-        <path d="M 362 274 C 376 238 432 238 446 274" fill="none" stroke={C.navy} strokeWidth="7" strokeLinecap="round" />
-        <path d="M 300 298 H 248 C 236 298 232 304 232 314" fill="none" stroke={C.navy} strokeWidth="5" strokeLinecap="round" />
-        <path d="M 258 270 L 240 304" stroke={C.navy} strokeWidth="5" strokeLinecap="round" opacity="0.55" />
-
-        {/* Rider */}
-        <circle cx="342" cy="150" r="26" fill={C.peach} stroke={C.navy} strokeWidth="3.5" />
-        <path d="M 316 144 C 326 124 360 124 370 144" fill={C.navy} stroke={C.navy} strokeWidth="3" />
-        <path d="M 332 176 C 318 194 316 218 326 234" fill="none" stroke={C.emerald} strokeWidth="14" strokeLinecap="round" />
-        <path d="M 344 184 L 426 198" fill="none" stroke={C.emerald} strokeWidth="9" strokeLinecap="round" />
-        <path d="M 334 226 L 312 262" fill="none" stroke={C.navy} strokeWidth="9" strokeLinecap="round" />
-        <path d="M 344 226 L 376 256" fill="none" stroke={C.navy} strokeWidth="9" strokeLinecap="round" />
-        <path d="M 300 268 H 336" stroke={C.navy} strokeWidth="4" strokeLinecap="round" opacity="0.3" />
-
-        {/* Parcel on the back of the motorcycle */}
-        <rect x="188" y="208" width="72" height="62" rx="10" fill={C.lime} stroke={C.navy} strokeWidth="3" />
-        <path d="M 224 208 V 270" stroke={C.emerald} strokeWidth="2.5" opacity="0.5" />
-        <rect x="198" y="220" width="52" height="10" rx="3" fill={C.cream} stroke={C.navy} strokeWidth="1.8" />
-        <path d="M 206 238 H 242" stroke={C.emerald} strokeWidth="2.5" strokeLinecap="round" opacity="0.55" />
-
-        {/* Sidecar cabin and canopy */}
-        <path d="M 360 286 H 450" stroke={C.navy} strokeWidth="7" strokeLinecap="round" />
-        <rect x="450" y="232" width="134" height="68" rx="20" fill={C.lime} stroke={C.navy} strokeWidth="3.5" />
-        <path d="M 468 246 H 532 V 278 H 468 Z" fill={C.cream} stroke={C.navy} strokeWidth="2" />
-        <path d="M 500 246 V 300" stroke={C.emerald} strokeWidth="2" opacity="0.5" />
-        <circle cx="566" cy="252" r="6" fill={C.peach} stroke={C.navy} strokeWidth="2" />
-        <path d="M 450 300 H 552" stroke={C.navy} strokeWidth="4" strokeLinecap="round" />
-        <text x="470" y="290" fontFamily="Figtree, sans-serif" fontSize="8" fontWeight="800" letterSpacing="1" fill={C.emerald}>BAYANGO</text>
-
-        {/* Full tricycle canopy over the rider and sidecar */}
-        <path d="M 204 104 C 250 74 570 72 620 104 L 612 122 H 212 Z" fill={C.emerald} stroke={C.navy} strokeWidth="3.5" strokeLinejoin="round" />
-        <path d="M 214 122 V 220 M 450 122 V 232 M 606 122 V 232" stroke={C.navy} strokeWidth="3" strokeLinecap="round" />
-        <path d="M 226 108 H 598" stroke={C.white} strokeWidth="2" strokeLinecap="round" opacity="0.35" />
-      </g>
-
-      <Bubble x={54} y={128} w={112} h={48} tail="right" fill={C.white}>
-        <circle cx="18" cy="18" r="6" fill={C.lime} />
-        <text x="32" y="23" fontFamily="Figtree, sans-serif" fontSize="12" fontWeight="700" fill={C.navy}>6 min away</text>
-        <rect x="14" y="32" width="72" height="3" rx="1.5" fill={C.navy} opacity="0.2" />
-      </Bubble>
-      <Spark x={578} y={188} scale={1.1} />
-      <Spark x={448} y={98} scale={0.8} fill={C.sky} />
-    </Scene>
+    <div className="absolute inset-0">
+      <img
+        src="/images/bayango-tricycle.jpg"
+        alt=""
+        className="h-full w-full object-contain mix-blend-multiply"
+      />
+      <div className="absolute bottom-[11%] left-[7%] rounded-xl bg-white/95 p-2 shadow-[0_6px_18px_rgba(15,47,81,0.18)]">
+        <img
+          src="/logos/bayango-logo-horizontal.png"
+          alt="BayanGo"
+          className="h-auto w-[140px] sm:w-[180px]"
+        />
+      </div>
+    </div>
   );
 }
 

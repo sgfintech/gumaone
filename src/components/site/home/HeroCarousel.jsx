@@ -248,8 +248,9 @@ function FlowArt() {
         <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-slate2">One flow</p>
         <span className="rounded-full bg-tone px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.1em] text-sunink">GUMA OS</span>
       </div>
-      <div className="relative rounded-[22px] bg-white p-4 ring-1 ring-tone-3">
+          <div className="relative rounded-[22px] bg-white p-4 ring-1 ring-tone-3">
         <span className="absolute bottom-6 left-[31px] top-6 w-px bg-tone-3" aria-hidden="true" />
+        <span className="hero-flow-packet" aria-hidden="true" />
         <div className="relative space-y-3">
           {ART_FLOW.map(({ label, Icon, tone }, index) => (
             <div key={label} className="hero-flow-row flex items-center gap-3 rounded-xl px-1.5 py-1">
@@ -455,7 +456,7 @@ export default function HeroCarousel() {
   };
 
   return (
-    <section className="hero-shell bg-white" data-testid="hero">
+    <section className="hero-shell bg-white" data-testid="hero" data-slide={SLIDES[index].id}>
       <div className="max-w-7xl mx-auto px-6 pt-10 md:pt-16 pb-10 md:pb-14">
         <div className="flex items-center justify-between gap-4">
           <p className="font-spartan font-bold text-sunink">GUMA OS · From chat to customer doorstep.</p>
@@ -495,6 +496,12 @@ export default function HeroCarousel() {
                   }`}
                 >
                   <div className="min-w-0">
+                    <p className="hero-slide-kicker" aria-hidden="true">
+                      <span className="hero-slide-kicker-line" />
+                      <span>{String(slideIndex + 1).padStart(2, "0")}</span>
+                      <span className="text-slate2">/</span>
+                      <span>{slide.short}</span>
+                    </p>
                     <h1 data-testid="hero-headline" className="t-display max-w-[17ch] lg:!text-[clamp(2.35rem,1.1rem+2.8vw,4rem)]">{slide.headline}</h1>
                     <div className="mt-5 t-lead text-slate2 max-w-[54ch]">{slide.body}</div>
                     <div className="hero-cta-reveal mt-7 flex flex-wrap items-center gap-x-4 gap-y-3" style={{ "--cta-delay": "120ms" }}>
@@ -545,7 +552,7 @@ export default function HeroCarousel() {
                 className="hero-dot flex min-h-11 min-w-11 items-center justify-center rounded-full px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunink/40 focus-visible:ring-offset-2"
               >
                 <span className={`h-2 rounded-full transition-[width,background-color] duration-300 ${slideIndex === index ? "w-8 bg-sunink" : "w-2 bg-tone-3 hover:bg-slate2"}`} />
-                <span className="hero-dot-label hidden text-[11px] font-semibold text-night xl:inline">{slide.short}</span>
+                <span className="hero-dot-label hidden text-[11px] font-semibold text-night lg:inline">{slide.short}</span>
               </button>
             ))}
           </div>
@@ -577,7 +584,7 @@ export default function HeroCarousel() {
         </div>
         <div className="hero-drag-hint mt-2" aria-hidden="true">
           <MoveHorizontal size={14} />
-          Swipe to explore
+          Drag the card or swipe to explore
         </div>
         </div>
       </div>

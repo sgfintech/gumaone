@@ -331,17 +331,10 @@ function RiderArt() {
   return (
     <div className="absolute inset-0">
       <img
-        src="/images/bayango-tricycle.jpg"
+        src="/images/bayango-tricycle-branded.jpg"
         alt=""
         className="h-full w-full object-contain mix-blend-multiply"
       />
-      <div className="absolute bottom-[11%] left-[7%] rounded-xl bg-white/95 p-2 shadow-[0_6px_18px_rgba(15,47,81,0.18)]">
-        <img
-          src="/logos/bayango-logo-horizontal.png"
-          alt="BayanGo"
-          className="h-auto w-[140px] sm:w-[180px]"
-        />
-      </div>
     </div>
   );
 }

@@ -8,7 +8,7 @@ const SECTIONS = [
   "Before, and with GUMA OS.",
   "Built for Philippine MSME realities.",
   "The busywork happens before you open the app.",
-  "From chat to customer doorstep.",
+  "Join the loop.",
 ];
 
 test.describe("Homepage navigation and original sections", () => {
@@ -29,7 +29,7 @@ test.describe("Homepage navigation and original sections", () => {
       "/signup?entry=guma-commerce",
     );
 
-    await home.navbar.getByRole("button", { name: "Solutions" }).click();
+    await home.navbar.getByRole("button", { name: "Solutions" }).hover();
     await expect(page.locator("#solutions-menu")).toBeVisible();
     await expect(page.locator("#solutions-menu").getByRole("link", { name: /Guma Commerce/ })).toBeVisible();
     await expect(page.locator("#solutions-menu").getByText("GumaPrint", { exact: true })).toBeVisible();
@@ -82,28 +82,26 @@ test.describe("Homepage navigation and original sections", () => {
     const home = new HomePage(page);
 
     await expect(home.finalCta).toBeVisible();
-    await expect(home.finalCta.getByRole("heading", { level: 2 })).toHaveText("From chat to customer doorstep.");
-    await expect(home.finalCta).toContainText("Guma Commerce turns conversations into orders");
+    await expect(home.finalCta.getByRole("heading", { level: 2 })).toHaveText("Join the loop.");
+    await expect(home.finalCta).toContainText("One connected ecosystem for Philippine small businesses.");
     await expect(home.finalStartFree).toBeVisible();
-    await expect(home.finalStartFree).toHaveAttribute("href", "/signup?entry=guma-commerce");
+    await expect(home.finalStartFree).toHaveAttribute("href", "https://kart.guma.one");
+    await expect(home.finalStartFree).toHaveAttribute("target", "_blank");
     await expect(home.finalCta.getByRole("link", { name: /How GUMA OS works/i })).toBeVisible();
   });
 
-  test("keeps the footer suite and CTA aligned with the new names", async ({ page }) => {
+  test("keeps the original footer suite and CTA", async ({ page }) => {
     const footer = page.locator("footer");
 
     await expect(footer).toBeVisible();
-    await expect(footer.getByRole("link", { name: "Guma Commerce", exact: true }).first()).toHaveAttribute(
-      "href",
-      "/sellers/gumachat",
-    );
-    await expect(footer.getByRole("link", { name: "GumaPrint", exact: true }).first()).toHaveAttribute(
+    await expect(footer.getByRole("link", { name: "PrintAir", exact: true }).first()).toHaveAttribute(
       "href",
       "/sellers/printair",
     );
-    await expect(footer.getByRole("link", { name: /Create Free Guma OS Account/i })).toHaveAttribute(
+    await expect(footer.getByRole("link", { name: /Start Free Today/i })).toHaveAttribute(
       "href",
-      "/signup?entry=guma-commerce",
+      "https://kart.guma.one",
     );
+    await expect(footer).toContainText("One system that runs your whole business. Built in Pampanga for Philippine MSMEs.");
   });
 });

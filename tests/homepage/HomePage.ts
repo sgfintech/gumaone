@@ -17,7 +17,7 @@ export class HomePage {
     this.secondaryCta = this.hero.getByRole("link", { name: /See the Flow/i });
     this.engine = page.locator('[aria-label^="GUMA OS automation engine"]');
     this.finalCta = page.getByTestId("final-cta");
-    this.finalStartFree = this.finalCta.getByRole("link", { name: /Start Free with Guma Commerce/i });
+    this.finalStartFree = this.finalCta.getByRole("link", { name: /Start with Guma Kart, free/i });
     this.navbar = page.getByTestId("navbar");
   }
 

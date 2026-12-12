@@ -1,4 +1,4 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, BadgeCheck, MessageSquareText, PackageSearch, PenLine } from "lucide-react";
 import { PageShell, Section } from "@/components/site/Kit";
@@ -6,9 +6,10 @@ import { StatusBadge, SellerButton, SellerArtBanner, SellerArtTile } from "@/com
 import GumaEngine from "@/components/site/GumaEngine";
 import GumaArt from "@/components/site/GumaArt";
 import AILoop from "@/components/site/AILoop";
-import BrandPrefooter from "@/components/site/BrandPrefooter";
 import { productByKey } from "@/lib/company";
 import { SELLER_HOME as H, SELLER_TOOLS } from "@/lib/sellers";
+
+const BrandPrefooter = lazy(() => import("@/components/site/BrandPrefooter"));
 
 /* The homepage, for merchants: one system from chat to doorstep, the core loop first, then add-ons. Investors: /investors. */
 
@@ -210,7 +211,9 @@ export default function Sellers() {
         </div>
       </Section>
 
-      <BrandPrefooter />
+      <Suspense fallback={<div className="min-h-[600px] bg-night" aria-hidden="true" />}>
+        <BrandPrefooter />
+      </Suspense>
     </PageShell>
   );
 }

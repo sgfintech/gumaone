@@ -10,21 +10,21 @@ import { COMPANY } from "@/lib/company";
   long-term ventures are kept clearly separate at the end.
 */
 
-const START_URL = "/signup?entry=guma-commerce";
+const START_URL = "https://kart.guma.one";
 
 const SUITE = [
-  ["Guma Commerce", "/sellers/gumachat"],
-  ["Guma Kart", "/sellers/gumakart"],
-  ["Veyron POS", "/apps/veyron"],
+  ["GumaKart", "/sellers/gumakart"],
   ["GumaPay", "/sellers/gumapay"],
-  ["GumaPrint", "/sellers/printair"],
+  ["PrintAir", "/sellers/printair"],
   ["BayanGo", "/sellers/bayango"],
+  ["GumaAds", "/sellers/aistudio"],
+  ["GumaPulse", "/apps/gumapulse"],
 ];
 
 const PARTNER = [
   ["Ride with BayanGo", "/partners#riders"],
   ["Become a Kuya Eddie", "/partners#kuya-eddie"],
-  ["GumaPrint Partners", "/partners#print"],
+  ["PrintAir Partners", "/partners#print"],
   ["Affiliate Program", "/partners#affiliate"],
 ];
 
@@ -90,17 +90,19 @@ export default function Footer() {
               <span className="sr-only">home</span>
             </Link>
             <p className="mt-5 max-w-[52ch] text-haze">
-              Guma OS gives every conversation one place to become an order, a payment and a delivery.
-              Guma Commerce is the front door.
+              One system that runs your whole business. Built in Pampanga for Philippine MSMEs.
             </p>
           </div>
-          <Link
-            to={START_URL}
+          <a
+            href={START_URL}
+            target="_blank"
+            rel="noopener"
             className="group inline-flex w-fit items-center gap-2 rounded-full bg-sun px-6 py-3.5 font-semibold text-night transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-white active:scale-[0.97]"
           >
-            Create Free Guma OS Account
+            Start Free Today
             <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-          </Link>
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
         </div>
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 lg:grid-cols-4 lg:gap-10">

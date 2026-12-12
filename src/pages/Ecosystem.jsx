@@ -235,8 +235,9 @@ export default function Ecosystem() {
         </div>
       </Section>
 
-      <section className="bg-night text-white">
-        <div className="max-w-7xl mx-auto px-6 py-20 md:py-28">
+      <section className="bg-white px-3 md:px-5 pb-3 md:pb-5">
+        <div className="bg-night text-white rounded-[28px]">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 py-16 md:py-20">
           <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
             <div>
               <p className="font-spartan font-bold text-[#9BE3C0]">The full OS</p>
@@ -258,6 +259,7 @@ export default function Ecosystem() {
             <Sparkles size={14} aria-hidden="true" />
             One connected system. You stay in charge.
           </p>
+        </div>
         </div>
       </section>
     </PageShell>

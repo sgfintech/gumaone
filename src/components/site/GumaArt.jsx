@@ -348,7 +348,7 @@ function RiderArt() {
       <path d="M 430 244 C 470 214 492 168 510 132" fill="none" stroke={C.emerald} strokeWidth="3.5" strokeLinecap="round" strokeDasharray="3 10" opacity="0.75" />
       <Pin x={520} y={106} scale={0.92} />
 
-      {/* Scooter */}
+      {/* Delivery tricycle */}
       <g>
         <circle cx="248" cy="306" r="42" fill={C.white} stroke={C.navy} strokeWidth="8" />
         <circle cx="248" cy="306" r="15" fill={C.navy} />
@@ -360,6 +360,19 @@ function RiderArt() {
         <path d="M 412 306 L 440 218 L 470 200" fill="none" stroke={C.navy} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
         <path d="M 438 202 H 492" stroke={C.navy} strokeWidth="6" strokeLinecap="round" />
         <circle cx="492" cy="202" r="7" fill={C.peach} stroke={C.navy} strokeWidth="2.5" />
+
+        {/* Sidecar: the local delivery tricycle used across Philippine barangays */}
+        <g>
+          <path d="M 412 286 C 430 264 450 254 468 254" fill="none" stroke={C.navy} strokeWidth="6" strokeLinecap="round" />
+          <rect x="460" y="242" width="100" height="56" rx="15" fill={C.lime} stroke={C.navy} strokeWidth="3.5" />
+          <path d="M 454 242 C 466 208 548 206 568 242" fill={C.emerald} stroke={C.navy} strokeWidth="3.5" strokeLinejoin="round" />
+          <rect x="474" y="254" width="54" height="22" rx="6" fill={C.cream} stroke={C.navy} strokeWidth="2" />
+          <path d="M 482 266 H 518" stroke={C.emerald} strokeWidth="2.5" strokeLinecap="round" opacity="0.6" />
+          <path d="M 502 254 V 298" stroke={C.emerald} strokeWidth="2" opacity="0.45" />
+          <circle cx="552" cy="306" r="31" fill={C.white} stroke={C.navy} strokeWidth="7" />
+          <circle cx="552" cy="306" r="12" fill={C.navy} />
+          <path d="M 460 298 H 552" stroke={C.navy} strokeWidth="4" strokeLinecap="round" />
+        </g>
 
         {/* Parcel on the back */}
         <rect x="208" y="208" width="72" height="62" rx="10" fill={C.lime} stroke={C.navy} strokeWidth="3" />

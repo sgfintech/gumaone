@@ -7,6 +7,7 @@ import HeroFlowVisual from "@/components/site/HeroFlowVisual";
 import HeroTrustStrip from "@/components/site/HeroTrustStrip";
 import ChaosToCalmSection from "@/components/site/ChaosToCalmSection";
 import StartPlanSection from "@/components/site/StartPlanSection";
+import LaunchProofSection from "@/components/site/LaunchProofSection";
 import GumaArt from "@/components/site/GumaArt";
 import AILoop from "@/components/site/AILoop";
 import { productByKey } from "@/lib/company";
@@ -187,6 +188,8 @@ export default function Sellers() {
       </Section>
 
       <StartPlanSection />
+
+      <LaunchProofSection />
 
       <Section tone="tone" title="Start free. Add tools when they earn their keep.">
         <div className="-mx-6 mt-10 flex snap-x gap-3 overflow-x-auto px-6 pb-2 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">

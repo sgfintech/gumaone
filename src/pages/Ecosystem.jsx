@@ -18,6 +18,7 @@ import GumaArt from "@/components/site/GumaArt";
 import HeroFlowVisual from "@/components/site/HeroFlowVisual";
 import HeroTrustStrip from "@/components/site/HeroTrustStrip";
 import StartPlanSection from "@/components/site/StartPlanSection";
+import LaunchProofSection from "@/components/site/LaunchProofSection";
 import { productByKey } from "@/lib/company";
 
 /* The full How GUMA OS works page: the core loop, what the system handles, the conditions it is built for, and how to start. */
@@ -160,6 +161,8 @@ export default function Ecosystem() {
       </Section>
 
       <StartPlanSection />
+
+      <LaunchProofSection />
 
       <Section
         tone="tone"

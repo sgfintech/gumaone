@@ -344,9 +344,6 @@ function RiderArt() {
         <path d="M 56 266 H 82 M 56 282 H 82 M 128 242 H 178 M 128 260 H 178" stroke={C.navy} strokeWidth="2" opacity="0.35" />
       </g>
 
-      {/* Dotted route */}
-      <path d="M 536 206 C 546 178 530 150 510 132" fill="none" stroke={C.emerald} strokeWidth="3.5" strokeLinecap="round" strokeDasharray="3 10" opacity="0.75" />
-      <Pin x={520} y={106} scale={0.92} />
 
       {/* Philippine delivery tricycle */}
       <g>
@@ -367,7 +364,9 @@ function RiderArt() {
         <path d="M 265 244 H 320" stroke={C.navy} strokeWidth="12" strokeLinecap="round" />
         <path d="M 404 304 L 426 206 L 452 190" fill="none" stroke={C.navy} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
         <path d="M 432 190 H 474" stroke={C.navy} strokeWidth="6" strokeLinecap="round" />
-        <circle cx="474" cy="190" r="6" fill={C.peach} stroke={C.navy} strokeWidth="2.5" />
+        <circle cx="474" cy="190" r="9" fill={C.peach} stroke={C.navy} strokeWidth="2.5" />
+        <path d="M 362 274 C 376 238 432 238 446 274" fill="none" stroke={C.navy} strokeWidth="7" strokeLinecap="round" />
+        <path d="M 300 298 H 248 C 236 298 232 304 232 314" fill="none" stroke={C.navy} strokeWidth="5" strokeLinecap="round" />
         <path d="M 258 270 L 240 304" stroke={C.navy} strokeWidth="5" strokeLinecap="round" opacity="0.55" />
 
         {/* Rider */}
@@ -388,13 +387,16 @@ function RiderArt() {
         {/* Sidecar cabin and canopy */}
         <path d="M 360 286 H 450" stroke={C.navy} strokeWidth="7" strokeLinecap="round" />
         <rect x="450" y="232" width="134" height="68" rx="20" fill={C.lime} stroke={C.navy} strokeWidth="3.5" />
-        <path d="M 444 232 C 462 198 572 196 590 232" fill={C.emerald} stroke={C.navy} strokeWidth="3.5" strokeLinejoin="round" />
-        <path d="M 456 232 V 218 M 572 232 V 216" stroke={C.navy} strokeWidth="3" strokeLinecap="round" />
-        <rect x="468" y="246" width="64" height="32" rx="6" fill={C.cream} stroke={C.navy} strokeWidth="2" />
+        <path d="M 468 246 H 532 V 278 H 468 Z" fill={C.cream} stroke={C.navy} strokeWidth="2" />
         <path d="M 500 246 V 300" stroke={C.emerald} strokeWidth="2" opacity="0.5" />
         <circle cx="566" cy="252" r="6" fill={C.peach} stroke={C.navy} strokeWidth="2" />
         <path d="M 450 300 H 552" stroke={C.navy} strokeWidth="4" strokeLinecap="round" />
         <text x="470" y="290" fontFamily="Figtree, sans-serif" fontSize="8" fontWeight="800" letterSpacing="1" fill={C.emerald}>BAYANGO</text>
+
+        {/* Full tricycle canopy over the rider and sidecar */}
+        <path d="M 204 104 C 250 74 570 72 620 104 L 612 122 H 212 Z" fill={C.emerald} stroke={C.navy} strokeWidth="3.5" strokeLinejoin="round" />
+        <path d="M 214 122 V 220 M 450 122 V 232 M 606 122 V 232" stroke={C.navy} strokeWidth="3" strokeLinecap="round" />
+        <path d="M 226 108 H 598" stroke={C.white} strokeWidth="2" strokeLinecap="round" opacity="0.35" />
       </g>
 
       <Bubble x={54} y={128} w={112} h={48} tail="right" fill={C.white}>

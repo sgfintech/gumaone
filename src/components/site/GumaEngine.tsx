@@ -4,8 +4,8 @@ import { Cog, Infinity as InfinityIcon, Pause, Play } from "lucide-react";
 /*
   GUMA OS automation engine, for the seller hero.
 
-  GUMA OS is the engine at the centre. Guma Commerce is the front door at the top left:
-  the conversation enters GUMA OS through it, while Guma Kart, GumaPay and BayanGo orbit
+  GUMA OS is the engine at the centre. GumaChat is the front door at the top left:
+  the conversation enters GUMA OS through it, while GumaKart, GumaPay and BayanGo orbit
   the OS. The loop runs conversation -> order -> pay -> deliver, with the customer record
   belonging to the merchant.
 */
@@ -17,8 +17,8 @@ const LOOP_MS = STEP_MS * 4;
 const STAGES = [
   {
     key: "store",
-    app: "Guma Commerce",
-    label: "Commerce",
+    app: "GumaChat",
+    label: "Chat",
     title: "Conversation starts",
     status: "Inbox",
     logo: "/logos/icon-gumachat.svg",
@@ -27,7 +27,7 @@ const STAGES = [
   },
   {
     key: "chat",
-    app: "Guma Kart",
+    app: "GumaKart",
     label: "Order",
     title: "Order captured",
     status: "Deal created",
@@ -150,7 +150,7 @@ export function GumaEngine({ className = "" }: GumaEngineProps) {
   };
 
   return (
-    <section ref={sectionRef} aria-label="GUMA OS automation engine: Guma Commerce is the front door into the engine, with Guma Kart, GumaPay and BayanGo in orbit around it" className={`relative isolate ${className}`}>
+    <section ref={sectionRef} aria-label="GUMA OS automation engine: GumaChat is the front door into the engine, with GumaKart, GumaPay and BayanGo in orbit around it" className={`relative isolate ${className}`}>
       <style>{ENGINE_CSS}</style>
       <span
         aria-hidden="true"

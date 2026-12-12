@@ -84,19 +84,16 @@ export default function Sellers() {
       <section data-testid="hero" className="bg-white">
         <div className="max-w-7xl mx-auto px-6 pt-12 md:pt-20 pb-16 md:pb-24 grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <p className="font-spartan font-bold text-sunink">GUMA OS · THE OPERATING SYSTEM FOR YOUR BUSINESS</p>
+            <p className="font-spartan font-bold text-sunink">GUMA OS for Philippine social sellers</p>
             <h1 className="mt-4 t-display lg:!text-[clamp(2.75rem,1.2rem+3vw,4.25rem)] max-w-[20ch]">{H.headline}</h1>
             <p className="mt-6 t-lead text-slate2 max-w-[56ch]">{H.sub}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <SellerButton to="/signup?entry=guma-os">Start Free with Guma OS</SellerButton>
-              <SellerButton href="#loop" quiet>See the Flow</SellerButton>
+              <SellerButton href="https://kart.guma.one">Start with GumaKart — Free</SellerButton>
+              <SellerButton href="#loop" quiet>See how it works</SellerButton>
             </div>
             <div className="mt-6 flex items-center gap-3">
               <GumaArt scene="chat" className="h-16 w-24 shrink-0 rounded-2xl ring-1 ring-tone-3" />
-              <p className="t-small text-slate2 max-w-[40ch]">
-                <span className="block font-semibold text-night">Guma OS is the engine. Guma Commerce is the conversation module inside it.</span>
-                {H.small.text}
-              </p>
+              <p className="t-small font-semibold text-night">{H.small.text}</p>
             </div>
           </div>
           <div className="w-full max-w-[420px] mx-auto lg:max-w-[440px]">
@@ -105,7 +102,7 @@ export default function Sellers() {
         </div>
       </section>
 
-      <Section tone="tone" title="The sale is easy. The busywork isn't." lead="Most small businesses manage one sale using five different tools.">
+      <Section tone="tone" title="Running a small business shouldn't feel like chaos." lead="A normal day for most social sellers:">
         <SellerArtBanner
           className="mt-10"
           scene="shop"
@@ -122,13 +119,13 @@ export default function Sellers() {
         </ul>
       </Section>
 
-      <Section id="loop" title="One flow from first message to delivery." lead="The sale, payment and delivery are one line — not five tabs.">
+      <Section id="loop" title="From chat to doorstep in one flow" lead="The operating system for how you actually sell. GUMA OS connects the jobs you do every day into one automated loop — chat becomes an order, payment is matched automatically, the rider is booked, and the customer is saved in your list. AI handles the busywork. You approve.">
         <ul className="mt-10 grid md:grid-cols-3 gap-4">
           {H.core.map(([k, s]) => <li key={k}><ToolCard k={k} status={s} art={CORE_ART[k]} /></li>)}
         </ul>
       </Section>
 
-      <Section tone="tone" title="Add what you need as you grow." lead="Start with the tools you need. Add the next one when the shop asks.">
+      <Section tone="tone" title="Start free. Add tools when they earn their keep." lead="You stay the boss. The system just removes the friction.">
         <div className="-mx-6 mt-10 flex snap-x gap-3 overflow-x-auto px-6 pb-2 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">
           <SellerArtTile className="w-[168px] shrink-0 snap-start sm:w-auto" scene="packing" label="Packaging" />
           <SellerArtTile className="w-[168px] shrink-0 snap-start sm:w-auto" scene="counter" label="Counter" />
@@ -139,7 +136,7 @@ export default function Sellers() {
         </ul>
       </Section>
 
-      <Section title="Before, and with GUMA OS.">
+      <Section title="One order. One record. One system.">
         <div className="mt-10 grid items-start gap-4 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.45fr)]">
           <figure className="overflow-hidden rounded-[24px] bg-white ring-1 ring-tone-3">
             <GumaArt scene="packing" className="aspect-[16/9] lg:aspect-square" />
@@ -165,7 +162,7 @@ export default function Sellers() {
         </div>
       </Section>
 
-      <Section tone="tone" title="Built for Philippine MSME realities.">
+      <Section tone="tone" title="Built in Pampanga for Philippine MSMEs" lead="We didn’t design this in a boardroom in Manila or Singapore. We built it where social selling actually happens — for the way Filipino sellers really work: phone-first, GCash-first, Taglish, and relationship-driven.">
         <ul className="mt-10 grid md:grid-cols-3 gap-4">
           {H.builtFor.map(([t, b], index) => {
             const art = BUILT_FOR_ART[index];
@@ -184,8 +181,8 @@ export default function Sellers() {
 
       <Section
         eyebrow="The intelligence layer"
-        title="The busywork happens before you open the app."
-        lead="GUMA OS is being built to read the chat, check the payment, draft the follow-up and watch stock. You stay the approver."
+        title="AI handles the busywork. You approve."
+        lead="GUMA OS reads the chat, checks the payment, drafts the follow-up and watches stock. Every message and order still needs your approval."
       >
         <div className="mt-10 grid gap-4 lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch">
           <div className="order-2 rounded-[24px] bg-white p-6 ring-1 ring-tone-3 sm:p-8 lg:order-1">

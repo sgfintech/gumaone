@@ -25,28 +25,28 @@ const SOLUTIONS = [
   {
     title: "Sell Online",
     items: [
-      { name: "Guma Commerce", description: "One inbox, Customer 360 and deal pipeline", to: "/sellers/gumachat", icon: "/logos/icon-gumachat.svg" },
-      { name: "Guma Kart", description: "Messenger & social auto-checkout", to: "/sellers/gumakart", icon: "/logos/icon-gumakart.png" },
+      { name: "GumaChat", description: "AI drafts replies and follow-ups in Taglish", to: "/sellers/gumachat", icon: "/logos/icon-gumachat.svg" },
+      { name: "GumaKart", description: "Social storefront + order entry", to: "/sellers/gumakart", icon: "/logos/icon-gumakart.png" },
     ],
   },
   {
     title: "Get Paid",
     items: [
-      { name: "GumaPay", description: "Auto-verified GCash, Maya & QR Ph", to: "/sellers/gumapay", icon: "/logos/icon-gumapay.svg" },
+      { name: "GumaPay", description: "Automatic payment matching", to: "/sellers/gumapay", icon: "/logos/icon-gumapay.svg" },
     ],
   },
   {
     title: "Print & Deliver",
     items: [
-      { name: "GumaPrint", description: "Thermal waybills & branded packaging", to: "/sellers/printair", icon: "/logos/icon-printair.png" },
+      { name: "PrintAir", description: "On-demand packaging & printing", to: "/sellers/printair", icon: "/logos/icon-printair.png" },
       { name: "BayanGo", description: "Same-day local rider dispatch", to: "/sellers/bayango", icon: "/logos/icon-bayango.png" },
     ],
   },
   {
     title: "Grow & Manage",
     items: [
-      { name: "GumaAds", description: "AI product photos & promo videos", to: "/sellers/aistudio", icon: "/logos/icon-gumaads.svg" },
-      { name: "GumaPulse", description: "Daily sales & inventory tracker", to: "/apps/gumapulse", icon: "/logos/icon-gumapulse.svg" },
+      { name: "GumaAds", description: "AI video ads and posts from one prompt", to: "/sellers/aistudio", icon: "/logos/icon-gumaads.svg" },
+      { name: "GumaPulse", description: "Supply and demand matching", to: "/apps/gumapulse", icon: "/logos/icon-gumapulse.svg" },
     ],
   },
 ];

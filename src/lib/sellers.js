@@ -159,25 +159,25 @@ export const SELLER_TOOLS = {
 
 /* The seller homepage (section 9 of the copy doc). */
 export const SELLER_HOME = {
-  headline: "From chat to customer doorstep.",
-  sub: "Guma OS is the engine behind every order. It connects Guma Commerce for conversations, Guma Kart for checkout, GumaPay for payments, GumaPrint for waybills and BayanGo for delivery—with one customer record.",
-  small: { text: "Free to start · Guma OS modules ready" },
+  headline: "One system that runs your whole business — from chat to doorstep.",
+  sub: "Stop juggling Messenger chats, GCash screenshots, and separate delivery apps. GUMA OS turns a conversation into an order, matches the payment, books the rider, and keeps your customer list yours.",
+  small: { text: "Built in Pampanga · Made for GCash, Maya & local delivery" },
   problems: [
-    ["Missed chats", "Buyers move on when the reply arrives too late."],
-    ["Payment screenshot checking", "Every GCash receipt has to be checked by hand, one by one."],
-    ["Customer records everywhere", "If the social page goes, the customer list goes with it."],
+    ["Missed chats = lost sales", "A buyer waits too long, then buys from the next shop. You lose the sale while you sleep."],
+    ["Manual order tracking = mistakes and delays", "Orders live in notebooks, screenshots and memory. Something always slips."],
+    ["Payment screenshots everywhere", "Every GCash receipt has to be checked by hand. One suspended Facebook page can take your entire customer list with it. You didn’t start selling to become a full-time admin. You started to grow."],
   ],
-  core: [["gumachat", "mvp"], ["gumakart", "live"], ["gumapay", "mvp"]],
-  addons: [["bayango", "live"], ["veyron", "coming"], ["printair", "live"], ["gumapulse", "mvp"], ["aistudio", "live"]],
+  core: [["gumakart", "live"], ["gumachat", "mvp"], ["gumapay", "mvp"]],
+  addons: [["bayango", "live"], ["aistudio", "live"], ["printair", "live"], ["gumapulse", "mvp"], ["veyron", "coming"]],
   compare: [
-    ["Customer chats", "Scattered across Messenger, Instagram and Viber", "Guma Commerce brings every conversation into one inbox", "mvp"],
-    ["Orders and addresses", "Typed by hand from screenshots and landmarks", "Guma Kart checkout with PSGC-verified addresses", "live"],
-    ["Payments", "GCash receipts checked one by one", "GumaPay matches each payment to its order", "mvp"],
-    ["Delivery and print", "Separate rider chats and print suppliers", "BayanGo and GumaPrint, connected to the same order", "coming"],
+    ["Customer chats", "Typed by hand, day and night", "GumaChat drafts · you approve", "mvp"],
+    ["Orders & payments", "Forms + GCash screenshots", "Matched automatically", "mvp"],
+    ["Delivery", "Separate courier chats", "Booked and tracked in one place", "live"],
+    ["Customer list", "Lives on a Facebook page", "Yours, forever", "coming"],
   ],
   builtFor: [
-    ["Taglish & social-first workflow", "Built around how Filipino buyers actually order—via Facebook Page DMs, screenshots, voice notes and landmarks."],
-    ["PSGC-verified waybills", "Standardized Province, City/Municipality and Barangay selection eliminates rider return-to-sender errors."],
-    ["Start free, expand by module", "Launch with Guma Commerce today and activate Guma Kart, GumaPay or GumaPrint as order volume grows."],
+    ["Built where social selling happens", "We didn’t design this in a boardroom in Manila or Singapore. We built it where social selling actually happens."],
+    ["Phone-first and GCash-first", "Built for the way Filipino sellers really work — phone-first, GCash-first, and local."],
+    ["Taglish and relationship-driven", "Local language, local habits and local trust, not a foreign playbook."],
   ],
 };

@@ -30,11 +30,11 @@ export default function BrandPrefooter() {
           </h2>
           <p className="mt-5 text-haze max-w-[48ch]">
             One connected ecosystem for Philippine small businesses. Every sale, payment,
-            print job and delivery in one place, with the customer list staying yours.
+            delivery, and customer — in one place. Your list stays yours.
           </p>
           <p className="mt-6 t-small text-haze/90 max-w-[42ch] flex items-center gap-2">
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-sun-2 shrink-0" aria-hidden="true" />
-            Every dot is a small business. About 70 million of them across Southeast Asia.
+            Free to start · No surprise fees · Built for how you sell
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
@@ -43,7 +43,7 @@ export default function BrandPrefooter() {
               rel="noopener"
               className="group inline-flex items-center gap-2 rounded-full bg-sun px-6 py-3.5 font-semibold text-night transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-white active:scale-[0.97]"
             >
-              Start with Guma Kart, free
+              Start with GumaKart — Free
               <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
@@ -51,7 +51,7 @@ export default function BrandPrefooter() {
               to="/ecosystem"
               className="inline-flex items-center gap-2 rounded-full ring-1 ring-white/30 px-6 py-3.5 font-semibold transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-white/10 active:scale-[0.97]"
             >
-              How GUMA OS works
+              Talk to us about the full OS
             </Link>
           </div>
         </div>

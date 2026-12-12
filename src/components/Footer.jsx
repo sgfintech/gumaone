@@ -90,7 +90,7 @@ export default function Footer() {
               <span className="sr-only">home</span>
             </Link>
             <p className="mt-5 max-w-[52ch] text-haze">
-              One system that runs your whole business. Built in Pampanga for Philippine MSMEs.
+              Free to start · No surprise fees · Built for how you sell
             </p>
           </div>
           <a

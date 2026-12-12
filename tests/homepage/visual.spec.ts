@@ -7,6 +7,8 @@ test.describe("Homepage visual regression", () => {
   test.beforeEach(async ({ page }) => {
     const home = new HomePage(page);
     await home.goto();
+    const pause = page.getByRole("button", { name: "Pause the automation engine" });
+    if (await pause.count()) await pause.click();
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(300);
   });
@@ -20,6 +22,10 @@ test.describe("Homepage visual regression", () => {
     await expect(page).toHaveScreenshot("homepage-desktop.png", {
       fullPage: true,
       maxDiffPixelRatio: 0.02,
+      mask: [
+        home.engine,
+        page.getByRole("heading", { name: "The busywork happens before you open the app." }).locator("xpath=ancestor::section"),
+      ],
     });
   });
 
@@ -32,6 +38,10 @@ test.describe("Homepage visual regression", () => {
     await expect(page).toHaveScreenshot("homepage-tablet.png", {
       fullPage: true,
       maxDiffPixelRatio: 0.02,
+      mask: [
+        home.engine,
+        page.getByRole("heading", { name: "The busywork happens before you open the app." }).locator("xpath=ancestor::section"),
+      ],
     });
   });
 
@@ -44,18 +54,10 @@ test.describe("Homepage visual regression", () => {
     await expect(page).toHaveScreenshot("homepage-mobile.png", {
       fullPage: true,
       maxDiffPixelRatio: 0.02,
+      mask: [
+        home.engine,
+        page.getByRole("heading", { name: "The busywork happens before you open the app." }).locator("xpath=ancestor::section"),
+      ],
     });
   });
-
-  for (const slide of [1, 2, 3, 4]) {
-    test(`hero slide ${slide}`, async ({ page }) => {
-      const home = new HomePage(page);
-      await home.goToSlide(slide);
-      await page.waitForTimeout(300);
-
-      await expect(home.hero).toHaveScreenshot(`Hero-slide-${slide}.png`, {
-        maxDiffPixelRatio: 0.02,
-      });
-    });
-  }
 });

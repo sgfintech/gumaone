@@ -12,7 +12,7 @@ test.describe("Homepage conversion readiness", () => {
     }
   });
 
-  test("has a CTA above the fold and a final CTA after the proof strip", async ({ page }) => {
+  test("has a CTA above the fold and a final CTA after the content", async ({ page }) => {
     const home = new HomePage(page);
     await home.goto();
 
@@ -21,14 +21,16 @@ test.describe("Homepage conversion readiness", () => {
     expect(aboveFoldCta!.y + aboveFoldCta!.height).toBeLessThanOrEqual(900);
 
     const positions = await page.evaluate(() => {
-      const proof = document.querySelector('[data-testid="proof-section"]')!.getBoundingClientRect();
+      const aiSection = [...document.querySelectorAll("main h2")]
+        .find((heading) => heading.textContent?.includes("busywork"))!
+        .getBoundingClientRect();
       const finalCta = document.querySelector('[data-testid="final-cta"]')!.getBoundingClientRect();
       return {
-        proofTop: proof.top + window.scrollY,
+        aiTop: aiSection.top + window.scrollY,
         finalTop: finalCta.top + window.scrollY,
       };
     });
-    expect(positions.finalTop).toBeGreaterThan(positions.proofTop);
+    expect(positions.finalTop).toBeGreaterThan(positions.aiTop);
 
     await expect(home.finalStartFree).toBeVisible();
     await expect(home.finalStartFree).toHaveAttribute("href", "/signup?entry=guma-commerce");

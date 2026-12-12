@@ -111,7 +111,7 @@ const REGISTER = [
   },
   {
     key: "printair",
-    name: "PrintAir",
+    name: "GumaPrint",
     icon: "/logos/icon-printair.png",
     function: "Produce",
     purpose: "On-demand printing commerce.",
@@ -183,7 +183,7 @@ const REGISTER = [
   },
   {
     key: "gumachat",
-    name: "GumaChat",
+    name: "Guma Commerce",
     icon: "/logos/icon-gumachat.svg",
     function: "Bring customers back",
     purpose: "One chat for the whole business, with AI agents that follow up.",
@@ -217,8 +217,8 @@ export const productByKey = Object.fromEntries([...PRODUCTS, ...HOUSEHOLD_APPS].
 /* What exists today versus what the seed round is for. Used on /investors and the homepage. */
 export const STATUS_TODAY = {
   built: [
-    "Guma Kart, PrintAir, BayanGo and GumaAds are live and publicly usable, and so is Kuya Eddie, the household app built on GUMA OS. Payments through a licensed gateway and business registration are being completed.",
-    "GumaPay, GumaPulse and GumaChat are in the MVP stage: a working first version, being tested before public launch. Veyron POS is in development.",
+    "Guma Kart, GumaPrint, BayanGo and GumaAds are live and publicly usable, and so is Kuya Eddie, the household app built on GUMA OS. Payments through a licensed gateway and business registration are being completed.",
+    "GumaPay, GumaPulse and Guma Commerce are in the MVP stage: a working first version, being tested before public launch. Veyron POS is in development.",
     "A founder team with twelve years of print and online-selling operations in Pampanga.",
   ],
   notYet: [

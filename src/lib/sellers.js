@@ -159,25 +159,25 @@ export const SELLER_TOOLS = {
 
 /* The seller homepage (section 9 of the copy doc). */
 export const SELLER_HOME = {
-  headline: "One system that runs your whole business, from chat to doorstep.",
-  sub: "Built in Pampanga for Philippine social sellers and small shops. Stop juggling chats, screenshots and delivery apps: GUMA OS turns a chat into an order, matches the payment, books the rider, and keeps your customer list yours.",
-  small: { text: "Free to start · Built for GCash, Maya and local delivery" },
+  headline: "From chat to customer doorstep.",
+  sub: "Guma Commerce turns every conversation into an order inside Guma OS. It reads the chat, creates the deal, verifies the payment, prepares delivery, and keeps the customer record yours.",
+  small: { text: "Free to start · Messenger, Instagram and Viber ready" },
   problems: [
-    ["Missed chats", "Mean lost sales while you sleep."],
-    ["Manual order tracking", "Slows fulfilment and causes costly mistakes."],
-    ["One suspended Facebook page", "Can take your whole customer list with it."],
+    ["Missed chats", "Buyers move on when the reply arrives too late."],
+    ["Manual order tracking", "Screenshots and notebooks slow fulfilment and cause mistakes."],
+    ["Customer data trapped in social apps", "One suspended page can take the customer list with it."],
   ],
-  core: [["gumakart", "live"], ["gumapay", "mvp"], ["bayango", "live"]],
-  addons: [["veyron", "coming"], ["printair", "live"], ["gumapulse", "mvp"], ["aistudio", "live"], ["gumachat", "mvp"]],
+  core: [["gumachat", "mvp"], ["gumakart", "live"], ["gumapay", "mvp"]],
+  addons: [["bayango", "live"], ["veyron", "coming"], ["printair", "live"], ["gumapulse", "mvp"], ["aistudio", "live"]],
   compare: [
-    ["Customer chats", "Typed by hand, day and night", "GumaChat drafts the replies; you approve", "mvp"],
-    ["Orders and payments", "Forms and GCash screenshots", "Guma Kart orders, GumaPay matching", "mvp"],
-    ["Delivery and print", "Separate courier and supplier chats", "BayanGo and PrintAir, connected", "coming"],
-    ["Customer list", "Lives on a Facebook page", "Yours, in your GUMA customer record", "coming"],
+    ["Customer chats", "Scattered across Messenger, Instagram and Viber", "Guma Commerce brings every conversation into one inbox", "mvp"],
+    ["Orders and addresses", "Typed by hand from screenshots and landmarks", "Guma Kart checkout with PSGC-verified addresses", "live"],
+    ["Payments", "GCash receipts checked one by one", "GumaPay matches each payment to its order", "mvp"],
+    ["Delivery and print", "Separate rider chats and print suppliers", "BayanGo and GumaPrint, connected to the same order", "coming"],
   ],
   builtFor: [
-    ["Phone first", "Orders, chats and payments from your phone."],
-    ["Taglish where it matters", "Replies and ads that sound local."],
-    ["Counter and online, one stock count", "With Veyron POS, coming."],
+    ["Taglish and social-first", "Built around Facebook DMs, screenshots, voice notes and landmarks."],
+    ["PSGC-verified waybills", "Province, city and barangay validation prevents rider return-to-sender errors."],
+    ["Start free, expand by module", "Begin with Guma Commerce, then add Guma Kart, GumaPay or GumaPrint as volume grows."],
   ],
 };

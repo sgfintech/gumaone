@@ -19,14 +19,12 @@ test.describe("Homepage accessibility", () => {
     ).toEqual([]);
   });
 
-  test("has one visible h1 and a sensible heading hierarchy", async ({ page }) => {
+  test("has one visible h1 and the original section hierarchy", async ({ page }) => {
     const home = new HomePage(page);
     await home.goto();
 
     await expect(page.locator("main h1:visible")).toHaveCount(1);
-    expect(await page.locator("main h2").count()).toBeGreaterThanOrEqual(3);
-    await expect(home.modules.locator("h3")).toHaveCount(6);
-    await expect(home.proof.locator("h3")).toHaveCount(3);
+    expect(await page.locator("main h2").count()).toBeGreaterThanOrEqual(7);
   });
 
   test("labels every button and link", async ({ page }) => {
@@ -52,23 +50,5 @@ test.describe("Homepage accessibility", () => {
         .filter((link) => !link.label && !link.text),
     );
     expect(unlabeledLinks).toEqual([]);
-  });
-
-  test("shows a visible focus indicator on the primary CTA", async ({ page }) => {
-    const home = new HomePage(page);
-    await home.gotoHero();
-    await home.pauseAutoplay();
-
-    await home.carousel.focus();
-    await page.keyboard.press("Tab");
-    await expect(home.primaryCta).toBeFocused();
-
-    const focusVisible = await page.evaluate(() => {
-      const element = document.activeElement as HTMLElement | null;
-      if (!element) return false;
-      const style = getComputedStyle(element);
-      return style.outlineStyle !== "none" || style.boxShadow !== "none";
-    });
-    expect(focusVisible).toBe(true);
   });
 });

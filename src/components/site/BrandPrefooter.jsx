@@ -10,12 +10,12 @@ import SeaMap from "@/components/home/SeaMap";
   current GUMA OS identity, not the old GUMA ONE wordmark.
 */
 
-const START_URL = "https://kart.guma.one";
+const START_URL = "/signup?entry=guma-commerce";
 
 export default function BrandPrefooter() {
   return (
     <div>
-      <section className="relative overflow-hidden bg-night text-white" data-testid="final-cta">
+      <section data-testid="final-cta" className="relative overflow-hidden bg-night text-white">
         <div className="absolute inset-0 lg:left-[30%] opacity-90 lg:opacity-100">
           <SeaMap />
         </div>
@@ -24,36 +24,31 @@ export default function BrandPrefooter() {
           aria-hidden="true"
         />
         <div className="relative max-w-7xl mx-auto px-6 py-24 md:py-32 lg:min-h-[600px] flex flex-col justify-center">
-          <p className="font-spartan font-bold text-[#D9F0B8]">GUMA OS for sellers</p>
-          <h2 className="mt-4 font-spartan font-bold tracking-[-0.025em] leading-[1.02] text-[clamp(2.5rem,1.4rem+3.6vw,4.5rem)] max-w-[16ch]">
-            Spend less time managing. More time selling.
+          <p className="font-spartan font-bold text-[#D9F0B8]">GUMA OS • POWERED BY GUMA COMMERCE</p>
+          <h2 className="mt-4 font-spartan font-bold tracking-[-0.025em] leading-[1.02] text-[clamp(2.5rem,1.4rem+3.6vw,4.5rem)] max-w-[14ch]">
+            From chat to customer doorstep.
           </h2>
           <p className="mt-5 text-haze max-w-[48ch]">
-            Start with GumaKart. Run the chat, order, payment and delivery in one simple flow,
-            and keep the customer list for yourself.
+            Guma Commerce turns conversations into orders, payments and deliveries inside Guma OS,
+            while the customer record stays yours.
           </p>
           <p className="mt-6 t-small text-haze/90 max-w-[42ch] flex items-center gap-2">
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-sun-2 shrink-0" aria-hidden="true" />
-            Every dot is a small shop. Built for the Philippines first.
+            Every dot is a small business. About 70 million of them across Southeast Asia.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href={START_URL}
-              target="_blank"
-              rel="noopener"
-              data-testid="final-start-free"
+            <Link
+              to={START_URL}
               className="group inline-flex items-center gap-2 rounded-full bg-sun px-6 py-3.5 font-semibold text-night transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-white active:scale-[0.97]"
             >
-              Start Free
+              Start Free with Guma Commerce
               <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
+            </Link>
             <Link
               to="/ecosystem"
-              data-testid="final-how-it-works"
               className="inline-flex items-center gap-2 rounded-full ring-1 ring-white/30 px-6 py-3.5 font-semibold transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-white/10 active:scale-[0.97]"
             >
-              How It Works
+              How GUMA OS works
             </Link>
           </div>
         </div>

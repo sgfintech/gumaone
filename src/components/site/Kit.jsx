@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
-import PayongClipDefs from "@/components/home/PayongClipDefs";
+import { PayongClipDefs, Stagger, Item } from "@/components/home/Payong";
 import { STAGES, COMPANY } from "@/lib/company";
 
 /* Shared building blocks for the investor-facing pages. */
@@ -28,16 +28,17 @@ export function PageShell({ children }) {
 }
 
 /* A section with an eyebrow, a heading and an optional lead. */
-export function Section({ id = undefined, eyebrow = undefined, title = undefined, lead = undefined, tone = "white", testId = undefined, children, className = "" }) {
+export function Section({ id, eyebrow, title, lead, tone = "white", children, className = "" }) {
   const bg = tone === "tone" ? "bg-tone" : tone === "night" ? "bg-night text-white" : "bg-white";
   return (
-    <section id={id} data-testid={testId} className={`${bg} scroll-mt-28 ${className}`}>
+    <section id={id} className={`${bg} scroll-mt-28 ${className}`}>
       <div className="max-w-7xl mx-auto px-6 py-20 md:py-28">
         {(eyebrow || title || lead) && (
-          <div className="max-w-3xl">
-            {title && <h2 className="t-head">{title}</h2>}
-            {lead && <p className={`mt-5 t-lead max-w-[60ch] ${tone === "night" ? "text-haze" : "text-slate2"}`}>{lead}</p>}
-          </div>
+          <Stagger className="max-w-3xl">
+            {/* `eyebrow` is kept as a prop for the in-page labels but no longer shown: the heading names the section. */}
+            {title && <Item as="h2" className="t-head">{title}</Item>}
+            {lead && <Item as="p" className={`mt-5 t-lead max-w-[60ch] ${tone === "night" ? "text-haze" : "text-slate2"}`}>{lead}</Item>}
+          </Stagger>
         )}
         {children}
       </div>
@@ -64,7 +65,7 @@ export function Placeholder({ children }) {
   );
 }
 
-export function PrimaryLink({ to = undefined, href = undefined, children, onDark = false }) {
+export function PrimaryLink({ to, href, children, onDark = false }) {
   const cls = `group inline-flex items-center gap-2 rounded-full px-7 py-4 font-semibold transition-[transform,background-color] duration-200 hover:-translate-y-0.5 active:scale-[0.97] ${
     onDark ? "bg-sun text-night hover:bg-white" : "bg-sunink text-white hover:bg-night"
   }`;
@@ -72,7 +73,7 @@ export function PrimaryLink({ to = undefined, href = undefined, children, onDark
   return to ? <Link to={to} className={cls}>{inner}</Link> : <a href={href} className={cls}>{inner}</a>;
 }
 
-export function SecondaryLink({ to = undefined, href = undefined, children, onDark = false }) {
+export function SecondaryLink({ to, href, children, onDark = false }) {
   const cls = `font-semibold underline decoration-2 underline-offset-[6px] transition-colors ${
     onDark ? "text-white decoration-sun hover:decoration-white" : "text-night decoration-sun hover:decoration-night"
   }`;

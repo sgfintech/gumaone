@@ -4,10 +4,10 @@ import { Cog, Infinity as InfinityIcon, Pause, Play } from "lucide-react";
 /*
   GUMA OS automation engine, for the seller hero.
 
-  GUMA OS is the engine at the centre. GumaKart is the gateway at the top left: the shop
-  enters GUMA OS through it, while GumaChat, GumaPay and BayanGo orbit the OS. The loop runs
-  gateway -> chat -> pay -> deliver, with the owner's GumaKart storefront as the place every
-  order belongs.
+  GUMA OS is the engine at the centre. Guma Commerce is the front door at the top left:
+  the conversation enters GUMA OS through it, while Guma Kart, GumaPay and BayanGo orbit
+  the OS. The loop runs conversation -> order -> pay -> deliver, with the customer record
+  belonging to the merchant.
 */
 
 const STEP_MS = 2400;
@@ -17,21 +17,21 @@ const LOOP_MS = STEP_MS * 4;
 const STAGES = [
   {
     key: "store",
-    app: "GumaKart",
-    label: "Gateway",
-    title: "Gateway open",
-    status: "Gateway",
-    logo: "/logos/icon-gumakart.png",
+    app: "Guma Commerce",
+    label: "Front door",
+    title: "Conversation starts",
+    status: "Inbox",
+    logo: "/logos/icon-gumachat.svg",
     position: "left-[2%] top-[1%] lg:top-[4%]",
     delay: "0s",
   },
   {
     key: "chat",
-    app: "GumaChat",
-    label: "Chat",
+    app: "Guma Kart",
+    label: "Order",
     title: "Order captured",
-    status: "Order in",
-    logo: "/logos/icon-gumachat.svg",
+    status: "Deal created",
+    logo: "/logos/icon-gumakart.png",
     position: "right-[2%] top-[1%] lg:top-[4%]",
     delay: "0.7s",
   },
@@ -150,7 +150,7 @@ export function GumaEngine({ className = "" }: GumaEngineProps) {
   };
 
   return (
-    <section ref={sectionRef} aria-label="GUMA OS automation engine: GumaKart is the gateway into the engine, with chat, payment and delivery in orbit around it" className={`relative isolate ${className}`}>
+    <section ref={sectionRef} aria-label="GUMA OS automation engine: Guma Commerce is the front door into the engine, with Guma Kart, GumaPay and BayanGo in orbit around it" className={`relative isolate ${className}`}>
       <style>{ENGINE_CSS}</style>
       <span
         aria-hidden="true"
@@ -252,7 +252,6 @@ export function GumaEngine({ className = "" }: GumaEngineProps) {
                     <button
                       type="button"
                       onClick={() => seek(index)}
-                      aria-label={`${item.app}: ${item.title}`}
                       className={`block w-[76px] rounded-2xl border p-2 text-left backdrop-blur-md transition-all duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60 sm:w-[92px] ${
                         active
                           ? "scale-[1.04] border-emerald-300/50 bg-white/[0.12] shadow-[0_0_34px_rgba(52,211,153,0.22)]"

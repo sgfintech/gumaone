@@ -90,7 +90,8 @@ export default function Footer() {
               <span className="sr-only">home</span>
             </Link>
             <p className="mt-5 max-w-[52ch] text-haze">
-              One system that runs your whole business. Built in Pampanga for Philippine MSMEs.
+              Guma OS gives every conversation one place to become an order, a payment and a delivery.
+              Guma Commerce is the front door.
             </p>
           </div>
           <Link

@@ -165,7 +165,8 @@ export const SELLER_HOME = {
   problems: [
     ["Missed chats = lost sales", "A buyer waits too long, then buys from the next shop. You lose the sale while you sleep."],
     ["Manual order tracking = mistakes and delays", "Orders live in notebooks, screenshots and memory. Something always slips."],
-    ["Payment screenshots everywhere", "Every GCash receipt has to be checked by hand. One suspended Facebook page can take your entire customer list with it. You didn’t start selling to become a full-time admin. You started to grow."],
+    ["Payment screenshots everywhere", "Every GCash receipt has to be checked by hand."],
+    ["Customer list at risk", "One suspended Facebook page can take your entire customer list with it."],
   ],
   core: [["gumakart", "live"], ["gumachat", "mvp"], ["gumapay", "mvp"]],
   addons: [["bayango", "live"], ["aistudio", "live"], ["printair", "live"], ["gumapulse", "mvp"], ["veyron", "coming"]],

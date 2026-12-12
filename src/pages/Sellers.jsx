@@ -109,7 +109,7 @@ export default function Sellers() {
           title="A normal day: chats, orders and deliveries, all at once."
           note="One shop, every job."
         />
-        <ul className="mt-6 grid md:grid-cols-3 gap-4">
+        <ul className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {H.problems.map(([t, b]) => (
             <li key={t} className="rounded-[24px] bg-white p-6">
               <h3 className="t-lead font-semibold">{t}</h3>
@@ -117,6 +117,9 @@ export default function Sellers() {
             </li>
           ))}
         </ul>
+        <p className="mt-6 max-w-[65ch] text-slate2">
+          You didn’t start selling to become a full-time admin. You started to grow.
+        </p>
       </Section>
 
       <Section id="loop" title="From chat to doorstep in one flow" lead="The operating system for how you actually sell. GUMA OS connects the jobs you do every day into one automated loop — chat becomes an order, payment is matched automatically, the rider is booked, and the customer is saved in your list. AI handles the busywork. You approve.">

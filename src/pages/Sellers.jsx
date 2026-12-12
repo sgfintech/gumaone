@@ -84,17 +84,17 @@ export default function Sellers() {
       <section data-testid="hero" className="bg-white">
         <div className="max-w-7xl mx-auto px-6 pt-12 md:pt-20 pb-16 md:pb-24 grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <p className="font-spartan font-bold text-sunink">GUMA OS · POWERED BY GUMA COMMERCE</p>
+            <p className="font-spartan font-bold text-sunink">GUMA OS · THE OPERATING SYSTEM FOR YOUR BUSINESS</p>
             <h1 className="mt-4 t-display lg:!text-[clamp(2.75rem,1.2rem+3vw,4.25rem)] max-w-[20ch]">{H.headline}</h1>
             <p className="mt-6 t-lead text-slate2 max-w-[56ch]">{H.sub}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <SellerButton to="/signup?entry=guma-commerce">Start Free with Guma Commerce</SellerButton>
+              <SellerButton to="/signup?entry=guma-os">Start Free with Guma OS</SellerButton>
               <SellerButton href="#loop" quiet>See the Flow</SellerButton>
             </div>
             <div className="mt-6 flex items-center gap-3">
               <GumaArt scene="chat" className="h-16 w-24 shrink-0 rounded-2xl ring-1 ring-tone-3" />
               <p className="t-small text-slate2 max-w-[40ch]">
-                <span className="block font-semibold text-night">Guma Commerce is the front door. Every conversation enters here.</span>
+                <span className="block font-semibold text-night">Guma OS is the engine. Guma Commerce is the conversation module inside it.</span>
                 {H.small.text}
               </p>
             </div>

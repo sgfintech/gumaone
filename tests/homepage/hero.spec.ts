@@ -12,13 +12,14 @@ test.describe("Homepage hero", () => {
 
     await expect(home.hero).toBeVisible();
     await expect(home.hero.getByRole("heading", { level: 1 })).toHaveText("From chat to customer doorstep.");
-    await expect(home.hero).toContainText("Orders, payments, delivery, and customer records flow through one system—connecting Guma Commerce, GumaPay, GumaPrint, and BayanGo inside Guma OS.");
+    await expect(home.hero).toContainText("Guma OS is the engine behind every order.");
+    await expect(home.hero).toContainText("Guma OS is the engine. Guma Commerce is the conversation module inside it.");
     await expect(home.primaryCta).toBeVisible();
-    await expect(home.primaryCta).toHaveAttribute("href", "/signup?entry=guma-commerce");
+    await expect(home.primaryCta).toHaveText(/Start Free with Guma OS/);
+    await expect(home.primaryCta).toHaveAttribute("href", "/signup?entry=guma-os");
     await expect(home.secondaryCta).toBeVisible();
     await expect(home.secondaryCta).toHaveAttribute("href", "#loop");
     await expect(home.engine).toBeVisible();
-    await expect(home.hero).toContainText("Guma Commerce is the front door");
   });
 
   test("does not shift the hero layout after load", async ({ page }) => {

@@ -26,7 +26,7 @@ test.describe("Homepage navigation and original sections", () => {
     await expect(home.navbar.getByRole("link", { name: "Investors" })).toHaveAttribute("href", "/investors");
     await expect(home.navbar.getByRole("link", { name: "Start Free", exact: true })).toHaveAttribute(
       "href",
-      "/signup?entry=guma-commerce",
+      "/signup?entry=guma-os",
     );
 
     await home.navbar.getByRole("button", { name: "Solutions" }).hover();
@@ -72,7 +72,7 @@ test.describe("Homepage navigation and original sections", () => {
   test("shows the Guma Commerce wedge and PSGC proof points", async ({ page }) => {
     const text = await page.locator("main").innerText();
 
-    expect(text).toContain("Guma Commerce is the front door");
+    expect(text).toContain("Guma OS is the engine");
     expect(text).toContain("PSGC-verified waybills");
     expect(text).toContain("Taglish & social-first workflow");
     expect(text).toContain("Start free, expand by module");

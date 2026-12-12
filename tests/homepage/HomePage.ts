@@ -13,7 +13,7 @@ export class HomePage {
   constructor(page: Page) {
     this.page = page;
     this.hero = page.getByTestId("hero");
-    this.primaryCta = this.hero.getByRole("link", { name: /Start Free with Guma Commerce/i });
+    this.primaryCta = this.hero.getByRole("link", { name: /Start Free with Guma OS/i });
     this.secondaryCta = this.hero.getByRole("link", { name: /See the Flow/i });
     this.engine = page.locator('[aria-label^="GUMA OS automation engine"]');
     this.finalCta = page.getByTestId("final-cta");

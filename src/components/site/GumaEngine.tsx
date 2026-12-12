@@ -18,7 +18,7 @@ const STAGES = [
   {
     key: "store",
     app: "Guma Commerce",
-    label: "Front door",
+    label: "Commerce",
     title: "Conversation starts",
     status: "Inbox",
     logo: "/logos/icon-gumachat.svg",

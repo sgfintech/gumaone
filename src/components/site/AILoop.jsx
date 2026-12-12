@@ -233,7 +233,7 @@ export default function AILoop({ className = "" }) {
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5">
               <span className="size-1.5 rounded-full bg-emerald-300/80" aria-hidden="true" />
-              <p className="text-[8px] font-semibold uppercase tracking-[0.14em] text-emerald-300/80">Guma Commerce is thinking</p>
+              <p className="text-[8px] font-semibold uppercase tracking-[0.14em] text-emerald-300/80">Guma OS is thinking</p>
               <span className="flex items-center gap-0.5" aria-hidden="true">
                 <span className="ail-dot size-0.5 rounded-full bg-emerald-300" />
                 <span className="ail-dot size-0.5 rounded-full bg-emerald-300" style={{ animationDelay: "0.16s" }} />

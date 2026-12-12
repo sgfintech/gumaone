@@ -13,7 +13,7 @@ import { useAuth } from "@/lib/AuthContext";
   inside the menu.
 */
 
-const START_URL = "/signup?entry=guma-commerce";
+const START_URL = "/signup?entry=guma-os";
 
 const MAIN_LINKS = [
   { label: "How It Works", to: "/ecosystem" },

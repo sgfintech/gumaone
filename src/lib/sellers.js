@@ -160,8 +160,8 @@ export const SELLER_TOOLS = {
 /* The seller homepage (section 9 of the copy doc). */
 export const SELLER_HOME = {
   headline: "From chat to customer doorstep.",
-  sub: "Orders, payments, delivery, and customer records flow through one system—connecting Guma Commerce, GumaPay, GumaPrint, and BayanGo inside Guma OS.",
-  small: { text: "Free to start · Messenger, Instagram and Viber ready" },
+  sub: "Guma OS is the engine behind every order. It connects Guma Commerce for conversations, Guma Kart for checkout, GumaPay for payments, GumaPrint for waybills and BayanGo for delivery—with one customer record.",
+  small: { text: "Free to start · Guma OS modules ready" },
   problems: [
     ["Missed chats", "Buyers move on when the reply arrives too late."],
     ["Payment screenshot checking", "Every GCash receipt has to be checked by hand, one by one."],

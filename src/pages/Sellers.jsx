@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, BadgeCheck, MessageSquareText, PackageSearch, PenLine } from "lucide-react";
 import { PageShell, Section } from "@/components/site/Kit";
 import { StatusBadge, SellerButton, SellerArtBanner, SellerArtTile } from "@/components/site/SellerKit";
-import GumaEngine from "@/components/site/GumaEngine";
+import HeroFlowVisual from "@/components/site/HeroFlowVisual";
 import GumaArt from "@/components/site/GumaArt";
 import AILoop from "@/components/site/AILoop";
 import { productByKey } from "@/lib/company";
@@ -94,8 +94,8 @@ export default function Sellers() {
               <p className="t-small font-semibold text-night">{H.small.text}</p>
             </div>
           </div>
-          <div className="w-full max-w-[420px] mx-auto lg:max-w-[440px]">
-            <GumaEngine />
+          <div className="w-full max-w-[480px] mx-auto lg:max-w-[500px]">
+            <HeroFlowVisual />
           </div>
         </div>
       </section>

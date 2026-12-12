@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, BadgeCheck, MessageSquareText, PackageSearch,
 import { PageShell, Section } from "@/components/site/Kit";
 import { StatusBadge, SellerButton, SellerArtBanner, SellerArtTile } from "@/components/site/SellerKit";
 import HeroFlowVisual from "@/components/site/HeroFlowVisual";
+import HeroTrustStrip from "@/components/site/HeroTrustStrip";
 import GumaArt from "@/components/site/GumaArt";
 import AILoop from "@/components/site/AILoop";
 import { productByKey } from "@/lib/company";
@@ -79,9 +80,9 @@ function ToolCard({ k, status, art }) {
 export default function Sellers() {
   return (
     <PageShell>
-      <section data-testid="hero" className="bg-white">
-        <div className="max-w-7xl mx-auto px-6 pt-12 md:pt-20 pb-16 md:pb-24 grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <div>
+      <section data-testid="hero" className="relative overflow-hidden bg-white py-8 lg:py-12">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
+          <div className="lg:col-span-6">
             <p className="font-spartan font-bold text-sunink">GUMA OS for Philippine social sellers</p>
             <h1 className="mt-4 t-display lg:!text-[clamp(2.75rem,1.2rem+3vw,4.25rem)] max-w-[20ch]">{H.headline}</h1>
             <p className="mt-6 t-lead text-slate2 max-w-[56ch]">{H.sub}</p>
@@ -89,12 +90,9 @@ export default function Sellers() {
               <SellerButton href="https://kart.guma.one">Start with GumaKart — Free</SellerButton>
               <SellerButton href="#loop" quiet>See how it works</SellerButton>
             </div>
-            <div className="mt-6 flex items-center gap-3">
-              <GumaArt scene="chat" className="h-16 w-24 shrink-0 rounded-2xl ring-1 ring-tone-3" />
-              <p className="t-small font-semibold text-night">{H.small.text}</p>
-            </div>
+            <HeroTrustStrip />
           </div>
-          <div className="w-full max-w-[560px] mx-auto">
+          <div className="lg:col-span-6">
             <HeroFlowVisual />
           </div>
         </div>

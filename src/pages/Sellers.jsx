@@ -14,20 +14,20 @@ const BrandPrefooter = lazy(() => import("@/components/site/BrandPrefooter"));
 /* The homepage, for merchants: one system from chat to doorstep, the core loop first, then add-ons. Investors: /investors. */
 
 /* Each core tool gets the illustration of the job it does, not a stock photo. */
-const CORE_ART = {
-  gumachat: "chat",
-  gumakart: "chat",
-  gumapay: "payment",
-  bayango: "rider",
-};
-
-const BUILT_FOR_ART = ["taglish", "rider", "chat"];
-
 const AI_POINTS = [
   { title: "Reads the chat", body: "Turns a conversation into an order without retyping.", Icon: MessageSquareText },
   { title: "Checks the payment", body: "Matches GCash, Maya or QR Ph before anything is fulfilled.", Icon: BadgeCheck },
   { title: "Drafts the follow-up", body: "Writes in your voice, in English or Taglish.", Icon: PenLine },
   { title: "Watches the stock", body: "Flags what will run out before it does.", Icon: PackageSearch },
+];
+
+const BUILT_FOR_ART = ["taglish", "rider", "chat"];
+
+const HOW_STEPS = [
+  ["gumachat", "Customer messages you. Intent is detected. Order is created."],
+  ["gumapay", "Payment (GCash / Maya / QR Ph) is matched and verified."],
+  ["bayango", "Rider is booked and tracked."],
+  ["gumakart", "Everything is recorded. Customer stays in your system for the next order."],
 ];
 
 /* A tool card: live tools open their app; the rest go to their seller page or product page. */
@@ -180,10 +180,27 @@ export default function Sellers() {
         </div>
       </section>
 
-      <Section id="loop" title="From chat to doorstep in one flow" lead="You stay the boss. The system just removes the friction.">
-        <ul className="mt-10 grid md:grid-cols-3 gap-4">
-          {H.core.map(([k, s]) => <li key={k}><ToolCard k={k} status={s} art={CORE_ART[k]} /></li>)}
-        </ul>
+      <Section id="loop" title="From chat to doorstep in one flow">
+        <ol className="mt-10 grid gap-3 md:grid-cols-2">
+          {HOW_STEPS.map(([k, body], index) => {
+            const p = productByKey[k];
+            return (
+              <li key={k} className="rounded-[24px] bg-white p-6 ring-1 ring-tone-3">
+                <div className="flex items-start gap-4">
+                  <span className="font-mono text-xs font-bold text-sunink">0{index + 1}</span>
+                  <img src={p.icon} alt="" className="size-9 shrink-0 rounded-xl object-contain" />
+                  <div>
+                    <h3 className="font-semibold text-night">{p.name}</h3>
+                    <p className="mt-2 text-slate2">{body}</p>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+        <p className="mt-8 max-w-[60ch] text-slate2">
+          You stay the boss. The system just removes the friction.
+        </p>
       </Section>
 
       <Section tone="tone" title="Start free. Add tools when they earn their keep." lead="You stay the boss. The system just removes the friction.">

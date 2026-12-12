@@ -83,10 +83,11 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6 py-14 md:py-20">
         <div className="grid gap-8 border-b border-white/10 pb-10 md:grid-cols-[1fr_auto] md:items-end">
           <div>
-            <Link to="/" className="inline-flex items-center gap-x-3 gap-y-2" aria-label="GUMA OS home">
+            <Link to="/" className="inline-flex items-center gap-x-3 gap-y-2">
               <img src="/logos/guma-os-mark-dark.svg" alt="" className="size-9 shrink-0" />
               <img src="/logos/guma-os-wordmark.png" alt="GUMA OS" className="h-10 w-auto sm:h-12" />
-              <span className="whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.16em] text-white/40">by Guma One</span>
+              <span className="whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60">by Guma One</span>
+              <span className="sr-only">home</span>
             </Link>
             <p className="mt-5 max-w-[52ch] text-haze">
               One system that runs your whole business. Built in Pampanga for Philippine MSMEs.

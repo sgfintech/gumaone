@@ -1,9 +1,12 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
-import { base44 } from '@/api/base44Client';
 import { appParams } from '@/lib/app-params';
 import { createAxiosClient } from '@base44/sdk/dist/utils/axios-client';
 
-const AuthContext = createContext();
+// Keep the Base44 SDK out of the public homepage's initial bundle. It is only needed
+// when an app identity exists and the visitor actually checks or starts a session.
+const loadBase44 = () => import('@/api/base44Client').then((module) => module.base44);
+
+const AuthContext = createContext(undefined);
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
@@ -15,10 +18,22 @@ export const AuthProvider = ({ children }) => {
   const [appPublicSettings, setAppPublicSettings] = useState(null); // Contains only { id, public_settings }
 
   useEffect(() => {
+    if (!appParams.appId) {
+      setIsLoadingPublicSettings(false);
+      setIsLoadingAuth(false);
+      setAuthChecked(true);
+      return;
+    }
     checkAppState();
   }, []);
 
   const checkAppState = async () => {
+    if (!appParams.appId) {
+      setIsLoadingPublicSettings(false);
+      setIsLoadingAuth(false);
+      setAuthChecked(true);
+      return;
+    }
     try {
       setIsLoadingPublicSettings(true);
       setAuthError(null);
@@ -90,9 +105,22 @@ export const AuthProvider = ({ children }) => {
   };
 
   const checkUserAuth = async () => {
+    if (!appParams.appId) {
+      setIsLoadingAuth(false);
+      setIsAuthenticated(false);
+      setAuthChecked(true);
+      return;
+    }
     try {
       // Now check if the user is authenticated
       setIsLoadingAuth(true);
+      const base44 = await loadBase44();
+      if (!base44) {
+        setIsLoadingAuth(false);
+        setIsAuthenticated(false);
+        setAuthChecked(true);
+        return;
+      }
       const currentUser = await base44.auth.me();
       setUser(currentUser);
       setIsAuthenticated(true);
@@ -117,19 +145,28 @@ export const AuthProvider = ({ children }) => {
   const logout = (shouldRedirect = true) => {
     setUser(null);
     setIsAuthenticated(false);
-    
-    if (shouldRedirect) {
-      // Use the SDK's logout method which handles token cleanup and redirect
-      base44.auth.logout(window.location.href);
-    } else {
-      // Just remove the token without redirect
-      base44.auth.logout();
-    }
+
+    loadBase44().then((base44) => {
+      if (!base44) return;
+      if (shouldRedirect) {
+        // Use the SDK's logout method which handles token cleanup and redirect
+        base44.auth.logout(window.location.href);
+      } else {
+        // Just remove the token without redirect
+        base44.auth.logout();
+      }
+    });
   };
 
   const navigateToLogin = () => {
-    // Use the SDK's redirectToLogin method
-    base44.auth.redirectToLogin(window.location.href);
+    loadBase44().then((base44) => {
+      if (!base44) {
+        setAuthError({ type: 'unknown', message: 'Login is not configured for this preview.' });
+        return;
+      }
+      // Use the SDK's redirectToLogin method
+      base44.auth.redirectToLogin(window.location.href);
+    });
   };
 
   return (

@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
@@ -229,15 +228,9 @@ export default function Navbar() {
       </div>
 
       {/* Desktop mega-menu */}
-      <AnimatePresence>
-        {solutionsOpen && (
-          <motion.div
-            key="solutions"
+      {solutionsOpen && (
+          <div
             id="solutions-menu"
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
             className="absolute inset-x-0 top-full z-40 hidden border-t border-tone-3 bg-white shadow-[0_24px_60px_-28px_rgba(15,47,81,0.35)] lg:block"
           >
             <nav aria-label="Solutions" className="max-w-7xl mx-auto px-6 py-8">
@@ -280,20 +273,13 @@ export default function Navbar() {
                 </Link>
               </div>
             </nav>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
 
       {/* Mobile menu */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            key="mobile"
+      {open && (
+          <div
             id="mobile-menu"
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
             className="fixed inset-x-0 bottom-0 top-20 z-40 overflow-y-auto overscroll-contain border-t border-tone-3 bg-white shadow-2xl lg:hidden"
           >
             <nav aria-label="Mobile" className="flex min-h-full flex-col px-6 py-4">
@@ -368,9 +354,8 @@ export default function Navbar() {
                 <p className="mt-1 text-[12px] leading-snug text-slate2">Built in Pampanga for Philippine MSMEs.</p>
               </div>
             </nav>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </header>
   );
 }

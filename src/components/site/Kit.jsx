@@ -7,6 +7,8 @@ import BackToTop from "@/components/BackToTop";
 import { PayongClipDefs, Stagger, Item } from "@/components/home/Payong";
 import { STAGES, COMPANY } from "@/lib/company";
 
+const BrandPrefooter = React.lazy(() => import("./BrandPrefooter"));
+
 /* Shared building blocks for the investor-facing pages. */
 
 export function PageShell({ children }) {
@@ -21,6 +23,9 @@ export function PageShell({ children }) {
       <PayongClipDefs />
       <Navbar />
       <main className="pt-20">{children}</main>
+      <React.Suspense fallback={<div className="min-h-[600px] bg-night" aria-hidden="true" />}>
+        <BrandPrefooter />
+      </React.Suspense>
       <Footer />
       <BackToTop />
     </div>

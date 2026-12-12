@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import {
   MessageSquareWarning,
   FileSpreadsheet,
-  Bike,
   CheckCircle2,
   Sparkles,
   ArrowRight,
@@ -39,17 +38,18 @@ const PAIN_CARDS = [
     calmText:
       "Validated PH addresses sync straight into BayanGo to book riders and track doorstep delivery.",
     module: "BayanGo",
-    icon: <Bike className="h-5 w-5 text-teal-700" />,
+    icon: <img src="/logos/icon-bayango.png" alt="" className="h-5 w-5 object-contain" />,
   },
 ];
 
 export default function ChaosToCalmSection() {
   const [viewMode, setViewMode] = useState<"chaos" | "calm">("calm");
+  const isChaos = viewMode === "chaos";
 
   return (
     <section id="why-guma" className="relative border-t border-slate-200/70 bg-[#F8FAFC] py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="mb-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-100/80 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-800">
               <Sparkles className="h-3.5 w-3.5 text-emerald-700" />
@@ -90,9 +90,27 @@ export default function ChaosToCalmSection() {
           </div>
         </div>
 
+        <div
+          aria-live="polite"
+          className={`mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3 transition-colors ${
+            isChaos ? "border-rose-200 bg-rose-50 text-rose-800" : "border-emerald-200 bg-emerald-50/70 text-emerald-900"
+          }`}
+        >
+          <div className="flex items-center gap-2">
+            {isChaos ? <AlertCircle className="h-4 w-4" /> : <CheckCircle2 className="h-4 w-4" />}
+            <p className="text-xs font-semibold sm:text-sm">
+              {isChaos
+                ? "Five apps. Three unread threads. One exhausted seller."
+                : "One order. One record. One calm workflow."}
+            </p>
+          </div>
+          <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${isChaos ? "bg-rose-100 text-rose-700" : "bg-emerald-100 text-emerald-800"}`}>
+            {isChaos ? "Before GUMA OS" : "With GUMA OS"}
+          </span>
+        </div>
+
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {PAIN_CARDS.map((card) => {
-            const isChaos = viewMode === "chaos";
             return (
               <div
                 key={card.badge}
@@ -168,3 +186,4 @@ export default function ChaosToCalmSection() {
     </section>
   );
 }
+

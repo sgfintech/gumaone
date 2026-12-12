@@ -345,50 +345,56 @@ function RiderArt() {
       </g>
 
       {/* Dotted route */}
-      <path d="M 430 244 C 470 214 492 168 510 132" fill="none" stroke={C.emerald} strokeWidth="3.5" strokeLinecap="round" strokeDasharray="3 10" opacity="0.75" />
+      <path d="M 536 206 C 546 178 530 150 510 132" fill="none" stroke={C.emerald} strokeWidth="3.5" strokeLinecap="round" strokeDasharray="3 10" opacity="0.75" />
       <Pin x={520} y={106} scale={0.92} />
 
-      {/* Delivery tricycle */}
+      {/* Philippine delivery tricycle */}
       <g>
-        <circle cx="248" cy="306" r="42" fill={C.white} stroke={C.navy} strokeWidth="8" />
-        <circle cx="248" cy="306" r="15" fill={C.navy} />
-        <circle cx="412" cy="306" r="42" fill={C.white} stroke={C.navy} strokeWidth="8" />
-        <circle cx="412" cy="306" r="15" fill={C.navy} />
-        <path d="M 248 306 C 262 262 296 242 344 246 L 384 286 L 412 306" fill="none" stroke={C.navy} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M 332 240 L 302 190 H 360 L 386 238 Z" fill={C.emerald} stroke={C.navy} strokeWidth="3.5" strokeLinejoin="round" />
-        <rect x="300" y="226" width="76" height="15" rx="7" fill={C.navy} />
-        <path d="M 412 306 L 440 218 L 470 200" fill="none" stroke={C.navy} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M 438 202 H 492" stroke={C.navy} strokeWidth="6" strokeLinecap="round" />
-        <circle cx="492" cy="202" r="7" fill={C.peach} stroke={C.navy} strokeWidth="2.5" />
+        {/* Sidecar wheel, tucked under the passenger cabin */}
+        <circle cx="552" cy="310" r="30" fill={C.white} stroke={C.navy} strokeWidth="7" />
+        <circle cx="552" cy="310" r="12" fill={C.navy} />
 
-        {/* Sidecar: the local delivery tricycle used across Philippine barangays */}
-        <g>
-          <path d="M 412 286 C 430 264 450 254 468 254" fill="none" stroke={C.navy} strokeWidth="6" strokeLinecap="round" />
-          <rect x="460" y="242" width="100" height="56" rx="15" fill={C.lime} stroke={C.navy} strokeWidth="3.5" />
-          <path d="M 454 242 C 466 208 548 206 568 242" fill={C.emerald} stroke={C.navy} strokeWidth="3.5" strokeLinejoin="round" />
-          <rect x="474" y="254" width="54" height="22" rx="6" fill={C.cream} stroke={C.navy} strokeWidth="2" />
-          <path d="M 482 266 H 518" stroke={C.emerald} strokeWidth="2.5" strokeLinecap="round" opacity="0.6" />
-          <path d="M 502 254 V 298" stroke={C.emerald} strokeWidth="2" opacity="0.45" />
-          <circle cx="552" cy="306" r="31" fill={C.white} stroke={C.navy} strokeWidth="7" />
-          <circle cx="552" cy="306" r="12" fill={C.navy} />
-          <path d="M 460 298 H 552" stroke={C.navy} strokeWidth="4" strokeLinecap="round" />
-        </g>
+        {/* Motorcycle wheels */}
+        <circle cx="240" cy="304" r="42" fill={C.white} stroke={C.navy} strokeWidth="8" />
+        <circle cx="240" cy="304" r="15" fill={C.navy} />
+        <circle cx="404" cy="304" r="42" fill={C.white} stroke={C.navy} strokeWidth="8" />
+        <circle cx="404" cy="304" r="15" fill={C.navy} />
 
-        {/* Parcel on the back */}
-        <rect x="208" y="208" width="72" height="62" rx="10" fill={C.lime} stroke={C.navy} strokeWidth="3" />
-        <path d="M 244 208 V 270" stroke={C.emerald} strokeWidth="2.5" opacity="0.5" />
-        <rect x="218" y="220" width="52" height="10" rx="3" fill={C.cream} stroke={C.navy} strokeWidth="1.8" />
-        <path d="M 226 238 H 262" stroke={C.emerald} strokeWidth="2.5" strokeLinecap="round" opacity="0.55" />
+        {/* Motorcycle chassis */}
+        <path d="M 240 304 C 258 270 282 252 316 250 L 360 256 L 404 304" fill="none" stroke={C.navy} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="290" y="266" width="52" height="28" rx="8" fill={C.navy} />
+        <path d="M 290 248 H 350 L 370 260 H 285 Z" fill={C.emerald} stroke={C.navy} strokeWidth="3.5" strokeLinejoin="round" />
+        <path d="M 265 244 H 320" stroke={C.navy} strokeWidth="12" strokeLinecap="round" />
+        <path d="M 404 304 L 426 206 L 452 190" fill="none" stroke={C.navy} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M 432 190 H 474" stroke={C.navy} strokeWidth="6" strokeLinecap="round" />
+        <circle cx="474" cy="190" r="6" fill={C.peach} stroke={C.navy} strokeWidth="2.5" />
+        <path d="M 258 270 L 240 304" stroke={C.navy} strokeWidth="5" strokeLinecap="round" opacity="0.55" />
 
         {/* Rider */}
-        <circle cx="352" cy="156" r="27" fill={C.peach} stroke={C.navy} strokeWidth="3.5" />
-        <path d="M 326 150 C 336 132 368 132 378 150" fill={C.navy} stroke={C.navy} strokeWidth="3" />
-        <path d="M 340 178 C 326 200 324 228 334 246" fill="none" stroke={C.emerald} strokeWidth="14" strokeLinecap="round" />
-        <path d="M 354 180 L 386 212" fill="none" stroke={C.emerald} strokeWidth="11" strokeLinecap="round" />
-        <path d="M 350 196 L 320 236" fill="none" stroke={C.navy} strokeWidth="9" strokeLinecap="round" />
-        <path d="M 350 196 L 384 232" fill="none" stroke={C.navy} strokeWidth="9" strokeLinecap="round" />
-        <path d="M 330 258 H 372" stroke={C.navy} strokeWidth="4" strokeLinecap="round" opacity="0.3" />
-        <path d="M 450 240 H 486 M 458 252 H 494" stroke={C.navy} strokeWidth="3" strokeLinecap="round" opacity="0.2" />
+        <circle cx="342" cy="150" r="26" fill={C.peach} stroke={C.navy} strokeWidth="3.5" />
+        <path d="M 316 144 C 326 124 360 124 370 144" fill={C.navy} stroke={C.navy} strokeWidth="3" />
+        <path d="M 332 176 C 318 194 316 218 326 234" fill="none" stroke={C.emerald} strokeWidth="14" strokeLinecap="round" />
+        <path d="M 344 184 L 426 198" fill="none" stroke={C.emerald} strokeWidth="9" strokeLinecap="round" />
+        <path d="M 334 226 L 312 262" fill="none" stroke={C.navy} strokeWidth="9" strokeLinecap="round" />
+        <path d="M 344 226 L 376 256" fill="none" stroke={C.navy} strokeWidth="9" strokeLinecap="round" />
+        <path d="M 300 268 H 336" stroke={C.navy} strokeWidth="4" strokeLinecap="round" opacity="0.3" />
+
+        {/* Parcel on the back of the motorcycle */}
+        <rect x="188" y="208" width="72" height="62" rx="10" fill={C.lime} stroke={C.navy} strokeWidth="3" />
+        <path d="M 224 208 V 270" stroke={C.emerald} strokeWidth="2.5" opacity="0.5" />
+        <rect x="198" y="220" width="52" height="10" rx="3" fill={C.cream} stroke={C.navy} strokeWidth="1.8" />
+        <path d="M 206 238 H 242" stroke={C.emerald} strokeWidth="2.5" strokeLinecap="round" opacity="0.55" />
+
+        {/* Sidecar cabin and canopy */}
+        <path d="M 360 286 H 450" stroke={C.navy} strokeWidth="7" strokeLinecap="round" />
+        <rect x="450" y="232" width="134" height="68" rx="20" fill={C.lime} stroke={C.navy} strokeWidth="3.5" />
+        <path d="M 444 232 C 462 198 572 196 590 232" fill={C.emerald} stroke={C.navy} strokeWidth="3.5" strokeLinejoin="round" />
+        <path d="M 456 232 V 218 M 572 232 V 216" stroke={C.navy} strokeWidth="3" strokeLinecap="round" />
+        <rect x="468" y="246" width="64" height="32" rx="6" fill={C.cream} stroke={C.navy} strokeWidth="2" />
+        <path d="M 500 246 V 300" stroke={C.emerald} strokeWidth="2" opacity="0.5" />
+        <circle cx="566" cy="252" r="6" fill={C.peach} stroke={C.navy} strokeWidth="2" />
+        <path d="M 450 300 H 552" stroke={C.navy} strokeWidth="4" strokeLinecap="round" />
+        <text x="470" y="290" fontFamily="Figtree, sans-serif" fontSize="8" fontWeight="800" letterSpacing="1" fill={C.emerald}>BAYANGO</text>
       </g>
 
       <Bubble x={54} y={128} w={112} h={48} tail="right" fill={C.white}>

@@ -31,7 +31,7 @@ const STAGES: ReadonlyArray<{ app: string; title: string; Icon: typeof MessageCi
   { app: "GumaChat", title: "Chat trigger", Icon: MessageCircle },
   { app: "GumaPay", title: "Payment matched", Icon: Wallet },
   { app: "BayanGo", title: "Rider booked", Icon: Bike },
-  { app: "Guma Kart", title: "Customer saved", Icon: ShoppingBag },
+  { app: "GumaKart", title: "Customer saved", Icon: ShoppingBag },
 ];
 
 export interface HeroFlowVisualProps {

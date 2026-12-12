@@ -169,7 +169,16 @@ export const SELLER_HOME = {
     ["Customer list at risk", "One suspended Facebook page can take your entire customer list with it."],
   ],
   core: [["gumakart", "live"], ["gumachat", "mvp"], ["gumapay", "mvp"]],
-  addons: [["bayango", "live"], ["aistudio", "live"], ["printair", "live"], ["gumapulse", "mvp"], ["veyron", "coming"]],
+  addons: [
+    ["gumakart", "live"],
+    ["gumachat", "mvp"],
+    ["gumapay", "mvp"],
+    ["bayango", "live"],
+    ["aistudio", "live"],
+    ["printair", "live"],
+    ["gumapulse", "mvp"],
+    ["veyron", "coming"],
+  ],
   compare: [
     ["Customer chats", "Typed by hand, day and night", "GumaChat drafts · you approve", "mvp"],
     ["Orders & payments", "Forms + GCash screenshots", "Matched automatically", "mvp"],

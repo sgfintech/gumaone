@@ -203,7 +203,7 @@ export default function Sellers() {
         </p>
       </Section>
 
-      <Section tone="tone" title="Start free. Add tools when they earn their keep." lead="You stay the boss. The system just removes the friction.">
+      <Section tone="tone" title="Start free. Add tools when they earn their keep.">
         <div className="-mx-6 mt-10 flex snap-x gap-3 overflow-x-auto px-6 pb-2 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">
           <SellerArtTile className="w-[168px] shrink-0 snap-start sm:w-auto" scene="packing" label="Packaging" />
           <SellerArtTile className="w-[168px] shrink-0 snap-start sm:w-auto" scene="counter" label="Counter" />

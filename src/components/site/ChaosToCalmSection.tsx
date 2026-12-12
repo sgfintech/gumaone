@@ -59,8 +59,9 @@ export default function ChaosToCalmSection() {
               Running a small business shouldn’t feel like chaos.
             </h2>
             <p className="mt-3.5 text-base leading-relaxed text-slate-600 sm:text-lg">
-              Most social sellers run their store across five disconnected apps. Switch below to see how GUMA OS
-              replaces daily firefighting with one calm workflow.
+              Most social sellers run their store across five disconnected apps—and end the day as a full-time admin
+              instead of the owner. Every unanswered DM is a sale your competitor answers first. Switch below to see
+              how GUMA OS replaces the firefighting with one calm workflow.
             </p>
           </div>
 

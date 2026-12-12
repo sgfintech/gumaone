@@ -6,6 +6,7 @@ import { StatusBadge, SellerButton, SellerArtTile } from "@/components/site/Sell
 import HeroFlowVisual from "@/components/site/HeroFlowVisual";
 import HeroTrustStrip from "@/components/site/HeroTrustStrip";
 import ChaosToCalmSection from "@/components/site/ChaosToCalmSection";
+import StartPlanSection from "@/components/site/StartPlanSection";
 import GumaArt from "@/components/site/GumaArt";
 import AILoop from "@/components/site/AILoop";
 import { productByKey } from "@/lib/company";
@@ -133,6 +134,9 @@ export default function Sellers() {
                 <span className="size-1.5 rounded-full bg-emerald-300" aria-hidden="true" />
                 AI handles the busywork. You approve.
               </p>
+              <p className="mt-4 max-w-[52ch] text-sm leading-relaxed text-haze">
+                The result: orders paid, riders booked, customers saved — and you close the app knowing what happened.
+              </p>
             </div>
 
             <ul className="grid gap-3 sm:grid-cols-2">
@@ -181,6 +185,8 @@ export default function Sellers() {
           You stay the boss. The system just removes the friction.
         </p>
       </Section>
+
+      <StartPlanSection />
 
       <Section tone="tone" title="Start free. Add tools when they earn their keep.">
         <div className="-mx-6 mt-10 flex snap-x gap-3 overflow-x-auto px-6 pb-2 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">

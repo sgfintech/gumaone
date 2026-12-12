@@ -16,6 +16,8 @@ import { PageShell, PrimaryLink, SecondaryLink, Section } from "@/components/sit
 import { Stagger, Item } from "@/components/home/Payong";
 import GumaArt from "@/components/site/GumaArt";
 import HeroFlowVisual from "@/components/site/HeroFlowVisual";
+import HeroTrustStrip from "@/components/site/HeroTrustStrip";
+import StartPlanSection from "@/components/site/StartPlanSection";
 import { productByKey } from "@/lib/company";
 
 /* The full How GUMA OS works page: the core loop, what the system handles, the conditions it is built for, and how to start. */
@@ -110,14 +112,20 @@ export default function Ecosystem() {
           <Stagger className="max-w-3xl">
             <Item as="p" className="font-spartan font-bold text-sunink">How GUMA OS works</Item>
             <Item as="h1" className="mt-4 t-display lg:!text-[clamp(2.5rem,1.4rem+2.6vw,3.75rem)] max-w-[18ch]">
-              Designed for the way Philippine social sellers actually operate.
+              From chat to paid, delivered order—without the app juggling.
             </Item>
             <Item as="p" className="mt-6 t-lead text-slate2 max-w-[56ch]">
-              A small business has the same jobs every day: sell, get paid, deliver, restock, follow up, and keep customers.
-              GUMA OS connects them into one automated system — while you stay in charge.
+              GUMA OS helps Philippine social sellers turn Messenger, Facebook, and TikTok chats into paid, delivered
+              orders—without juggling five apps or losing their customer list.
+            </Item>
+            <Item as="p" className="mt-3 text-sm leading-relaxed text-slate2 max-w-[56ch]">
+              By 11pm, you’re still matching receipts and retyping addresses—and the customer list still isn’t yours.
             </Item>
             <Item className="mt-8">
               <PrimaryLink href="https://kart.guma.one">Start free with GumaKart</PrimaryLink>
+            </Item>
+            <Item className="mt-1">
+              <HeroTrustStrip />
             </Item>
           </Stagger>
           <div className="w-full max-w-[520px] mx-auto">
@@ -150,6 +158,8 @@ export default function Ecosystem() {
           You remain the decision-maker. The system removes the friction.
         </p>
       </Section>
+
+      <StartPlanSection />
 
       <Section
         tone="tone"
@@ -246,6 +256,7 @@ export default function Ecosystem() {
                 <p>Stop switching between apps.</p>
                 <p>Stop losing customers when a page goes down.</p>
                 <p>Start with the free gateway and feel the difference.</p>
+                <p>Then close the app with orders paid, riders booked, and customers saved.</p>
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4 lg:justify-end">

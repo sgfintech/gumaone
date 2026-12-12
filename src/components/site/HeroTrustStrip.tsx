@@ -14,7 +14,7 @@ export default function HeroTrustStrip() {
       </div>
 
       <span className="text-xs font-medium text-slate-600 sm:text-sm">
-        Built in Pampanga • Made for local delivery
+        Built in Pampanga • GumaKart &amp; BayanGo live today
       </span>
     </div>
   );

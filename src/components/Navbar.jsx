@@ -13,7 +13,7 @@ import { useAuth } from "@/lib/AuthContext";
   inside the menu.
 */
 
-const START_URL = "/signup?entry=guma-os";
+const START_URL = "https://kart.guma.one";
 
 const MAIN_LINKS = [
   { label: "How It Works", to: "/ecosystem" },
@@ -195,6 +195,8 @@ export default function Navbar() {
           </button>
           <a
             href={START_URL}
+            target="_blank"
+            rel="noopener"
             className="group inline-flex items-center gap-1.5 rounded-full bg-sunink px-5 py-2.5 text-[14px] font-semibold text-white transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-night active:scale-[0.97]"
           >
             Start Free
@@ -205,6 +207,8 @@ export default function Navbar() {
         <div className="flex items-center gap-2 lg:hidden">
           <a
             href={START_URL}
+            target="_blank"
+            rel="noopener"
             className="inline-flex items-center gap-1 rounded-full bg-sunink px-3.5 py-2 text-[12.5px] font-semibold text-white transition-colors hover:bg-night"
           >
             Start Free
@@ -348,6 +352,8 @@ export default function Navbar() {
                 </button>
                 <a
                   href={START_URL}
+                  target="_blank"
+                  rel="noopener"
                   className="inline-flex items-center gap-1.5 rounded-full bg-sunink px-5 py-2.5 text-[14px] font-semibold text-white"
                 >
                   Start Free

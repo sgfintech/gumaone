@@ -160,7 +160,7 @@ export const SELLER_TOOLS = {
 /* The seller homepage (section 9 of the copy doc). */
 export const SELLER_HOME = {
   headline: "One system that runs your whole business — from chat to doorstep.",
-  sub: "Keep selling on Messenger, Facebook, and TikTok. GUMA OS turns conversations into orders, matches payments, coordinates delivery, and keeps everything organized in one place — so you can focus on selling instead of juggling apps.",
+  sub: "GUMA OS helps Philippine social sellers turn Messenger, Facebook, and TikTok chats into paid, delivered orders—without juggling five apps or losing their customer list.",
   small: { text: "Built in Pampanga · Made for GCash, Maya & local delivery" },
   problems: [
     ["Missed chats = lost sales", "A buyer waits too long, then buys from the next shop. You lose the sale while you sleep."],

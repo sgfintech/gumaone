@@ -22,6 +22,8 @@ const Products = lazy(() => import('./pages/Products'));
 const Waitlist = lazy(() => import('./pages/Waitlist'));
 const SellerTool = lazy(() => import('./pages/SellerTool'));
 const Register = lazy(() => import('./pages/Register'));
+const FAQ = lazy(() => import('./pages/FAQ'));
+const InternalAssistant = lazy(() => import('./pages/InternalAssistant'));
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -56,6 +58,8 @@ const AuthenticatedApp = () => {
       <Route path="/about" element={<About />} />
       <Route path="/ecosystem" element={<Ecosystem />} />
       <Route path="/pricing" element={<Pricing />} />
+      <Route path="/faq" element={<FAQ />} />
+      <Route path="/internal/assistant" element={<InternalAssistant />} />
       <Route path="/partners" element={<Partners />} />
       <Route path="/apps" element={<Products />} />
       <Route path="/apps/:key" element={<AppPreview />} />

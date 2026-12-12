@@ -1,8 +1,9 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, Clock3 } from "lucide-react";
+import { ArrowRight, Check, Clock3, Mail } from "lucide-react";
 import { PageShell, Section } from "@/components/site/Kit";
 import { SellerButton } from "@/components/site/SellerKit";
+import FAQS from "@/lib/faqs";
 
 /*
   A pricing page that does not invent prices.
@@ -24,6 +25,8 @@ const PAID_POINTS = [
   "BayanGo local delivery",
   "Add-ons as the shop grows",
 ];
+
+const PRICING_FAQS = FAQS.filter((faq) => faq.category === "Pricing & billing").slice(0, 4);
 
 function Card({ label, title, price, body, points, action }) {
   return (
@@ -51,11 +54,10 @@ export default function Pricing() {
       <section className="bg-white">
         <div className="max-w-7xl mx-auto px-6 pt-16 md:pt-24 pb-8">
           <p className="font-spartan font-bold text-sunink">Pricing</p>
-          <h1 className="mt-3 t-display max-w-[18ch]">Start free. Add tools when they earn their keep.</h1>
+          <h1 className="mt-3 t-display max-w-[18ch]">Start free. Pay only when a paid tool earns its keep.</h1>
           <p className="mt-6 t-lead text-slate2 max-w-[56ch]">
-            Begin with GumaKart at no cost. Paid tools are priced with pilot merchants, and a
-            plan will show its price before it is activated, so there is no surprise number on
-            your bill.
+            GumaKart is free to start. Paid tools are being priced with pilot sellers, and every
+            paid plan shows its price before activation. No automatic charge, no surprise bill.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
             <SellerButton href="https://kart.guma.one">Start with GumaKart, free</SellerButton>
@@ -63,10 +65,11 @@ export default function Pricing() {
               Ask a pricing question
             </a>
           </div>
+          <p className="mt-6 text-sm text-slate2">Free to start · No auto charge · Your customer list stays yours</p>
         </div>
       </section>
 
-      <Section id="plans" title="What you pay today." lead="One free starting point, and transparent stages for everything that comes after it.">
+      <Section id="plans" title="What you pay today." lead="One free starting point, transparent pilot pricing for the paid tools, and a founding-seller setup.">
         <div className="mt-10 grid gap-4 lg:grid-cols-3">
           <Card
             label="Start here"
@@ -77,10 +80,10 @@ export default function Pricing() {
             action={<SellerButton href="https://kart.guma.one">Start free</SellerButton>}
           />
           <Card
-            label="Coming next"
+            label="Add what earns its keep"
             title="Paid tools"
-            price="Priced with the pilot"
-            body="Payments, print, delivery and the add-ons join when their pricing is set from real pilot results."
+            price="Pilot pricing"
+            body="Payments, delivery, print, ads and stock join when their pricing is set from real pilot results. The price is shown before activation."
             points={PAID_POINTS}
             action={
               <Link to="/apps" className="inline-flex items-center gap-1.5 font-semibold text-sunink hover:text-night">
@@ -89,17 +92,25 @@ export default function Pricing() {
             }
           />
           <Card
-            label="Partners"
-            title="Riders, printers and bigger shops"
-            price="Let's talk"
-            body="If you run a print shop, ride for a living, or need more than the starting setup, tell us what you need."
-            points={["Partner applications", "PrintAir jobs", "BayanGo rider network"]}
+            label="Before public launch"
+            title="Founding sellers"
+            price="Hands-on setup"
+            body="A small founding cohort gets direct GumaKart setup from the team. In exchange, we ask for honest feedback and permission to share results."
+            points={["Free GumaKart setup", "Direct access to the team", "First access to paid modules"]}
             action={
-              <Link to="/partners" className="inline-flex items-center gap-1.5 font-semibold text-sunink hover:text-night">
-                Partner with us <ArrowRight size={16} aria-hidden="true" />
-              </Link>
+              <a href="mailto:info@sggwebs.com?subject=Founding%20seller%20cohort" className="inline-flex items-center gap-1.5 font-semibold text-sunink hover:text-night">
+                <Mail size={16} aria-hidden="true" /> Join the cohort
+              </a>
             }
           />
+        </div>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white px-5 py-4 ring-1 ring-tone-3">
+          <p className="text-sm text-slate2">
+            Run a print shop, ride for a living, or need a larger setup?
+          </p>
+          <Link to="/partners" className="inline-flex items-center gap-1.5 text-sm font-semibold text-sunink hover:text-night">
+            Partner with us <ArrowRight size={15} aria-hidden="true" />
+          </Link>
         </div>
       </Section>
 
@@ -133,21 +144,25 @@ export default function Pricing() {
         </div>
       </Section>
 
-      <Section title="Questions.">
+      <Section title="Questions about paying.">
         <div className="mt-8 max-w-3xl divide-y divide-tone-3 rounded-[24px] bg-white ring-1 ring-tone-3">
-          {[
-            ["Is GumaKart really free to start?", "Yes. Start with GumaKart without paying for a plan. Paid tools are separate, optional and priced before they are activated."],
-            ["When will prices be published?", "After the pilot results are in. The number will be published before a paid plan starts, not after a merchant has already committed."],
-            ["Will I be charged automatically?", "A paid plan will show its price before it is activated. If you are not using a paid tool, there is nothing to charge."],
-          ].map(([question, answer]) => (
-            <details key={question} className="group px-6 py-5">
+          {PRICING_FAQS.map((faq) => (
+            <details key={faq.id} className="group px-6 py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-night">
-                {question}
+                {faq.question}
                 <span className="text-sunink transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
               </summary>
-              <p className="mt-3 text-slate2">{answer}</p>
+              <p className="mt-3 text-slate2">{faq.answer}</p>
             </details>
           ))}
+        </div>
+        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Link to="/faq" className="inline-flex items-center gap-1.5 font-semibold text-sunink hover:text-night">
+            See all FAQs <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+          <a href="mailto:info@sggwebs.com?subject=Pricing%20question" className="text-sm font-semibold text-slate2 underline decoration-sun decoration-2 underline-offset-4 hover:text-night">
+            Ask a pricing question
+          </a>
         </div>
       </Section>
 

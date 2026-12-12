@@ -31,7 +31,7 @@ const PARTNER = [
 const COMPANY_LINKS = [
   ["About Guma One", "/about"],
   ["Pampanga & Luzon Hubs", "/about"],
-  ["Help Center & Guides", "/ecosystem"],
+  ["Help Center & Guides", "/faq"],
   ["Investors & Press", "/investors"],
   ["Contact Us", `mailto:${COMPANY.generalEmail}`],
 ];

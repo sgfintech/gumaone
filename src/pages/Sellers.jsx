@@ -105,7 +105,7 @@ export default function Sellers() {
         </div>
       </section>
 
-      <Section tone="tone" title="Running a small business shouldn't feel like chaos.">
+      <Section tone="tone" title="The sale is easy. The busywork isn't." lead="Most small businesses manage one sale using five different tools.">
         <SellerArtBanner
           className="mt-10"
           scene="shop"
@@ -122,13 +122,13 @@ export default function Sellers() {
         </ul>
       </Section>
 
-      <Section id="loop" title="Start here: chat, order, get paid." lead="Guma Commerce turns the conversation into a deal; Guma Kart and GumaPay keep it moving.">
+      <Section id="loop" title="One flow from first message to delivery." lead="The sale, payment and delivery are one line — not five tabs.">
         <ul className="mt-10 grid md:grid-cols-3 gap-4">
           {H.core.map(([k, s]) => <li key={k}><ToolCard k={k} status={s} art={CORE_ART[k]} /></li>)}
         </ul>
       </Section>
 
-      <Section tone="tone" title="Add as you grow." lead="More of the business on one system, when you are ready.">
+      <Section tone="tone" title="Add what you need as you grow." lead="Start with the tools you need. Add the next one when the shop asks.">
         <div className="-mx-6 mt-10 flex snap-x gap-3 overflow-x-auto px-6 pb-2 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">
           <SellerArtTile className="w-[168px] shrink-0 snap-start sm:w-auto" scene="packing" label="Packaging" />
           <SellerArtTile className="w-[168px] shrink-0 snap-start sm:w-auto" scene="counter" label="Counter" />

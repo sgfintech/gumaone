@@ -12,7 +12,7 @@ test.describe("Homepage hero", () => {
 
     await expect(home.hero).toBeVisible();
     await expect(home.hero.getByRole("heading", { level: 1 })).toHaveText("From chat to customer doorstep.");
-    await expect(home.hero).toContainText("Guma Commerce turns every conversation into an order inside Guma OS.");
+    await expect(home.hero).toContainText("Orders, payments, delivery, and customer records flow through one system—connecting Guma Commerce, GumaPay, GumaPrint, and BayanGo inside Guma OS.");
     await expect(home.primaryCta).toBeVisible();
     await expect(home.primaryCta).toHaveAttribute("href", "/signup?entry=guma-commerce");
     await expect(home.secondaryCta).toBeVisible();

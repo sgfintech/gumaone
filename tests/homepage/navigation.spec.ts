@@ -2,9 +2,9 @@ import { expect, test } from "./fixtures";
 import { HomePage } from "./HomePage";
 
 const SECTIONS = [
-  "Running a small business shouldn't feel like chaos.",
-  "Start here: chat, order, get paid.",
-  "Add as you grow.",
+  "The sale is easy. The busywork isn't.",
+  "One flow from first message to delivery.",
+  "Add what you need as you grow.",
   "Before, and with GUMA OS.",
   "Built for Philippine MSME realities.",
   "The busywork happens before you open the app.",
@@ -57,8 +57,8 @@ test.describe("Homepage navigation and original sections", () => {
     const text = await page.locator("main").innerText();
 
     await expect(home.hero).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Start here: chat, order, get paid." })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Add as you grow." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "One flow from first message to delivery." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Add what you need as you grow." })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Before, and with GUMA OS." })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Built for Philippine MSME realities." })).toBeVisible();
 
@@ -74,7 +74,7 @@ test.describe("Homepage navigation and original sections", () => {
 
     expect(text).toContain("Guma Commerce is the front door");
     expect(text).toContain("PSGC-verified waybills");
-    expect(text).toContain("Taglish and social-first");
+    expect(text).toContain("Taglish & social-first workflow");
     expect(text).toContain("Start free, expand by module");
   });
 

@@ -160,12 +160,12 @@ export const SELLER_TOOLS = {
 /* The seller homepage (section 9 of the copy doc). */
 export const SELLER_HOME = {
   headline: "From chat to customer doorstep.",
-  sub: "Guma Commerce turns every conversation into an order inside Guma OS. It reads the chat, creates the deal, verifies the payment, prepares delivery, and keeps the customer record yours.",
+  sub: "Orders, payments, delivery, and customer records flow through one system—connecting Guma Commerce, GumaPay, GumaPrint, and BayanGo inside Guma OS.",
   small: { text: "Free to start · Messenger, Instagram and Viber ready" },
   problems: [
     ["Missed chats", "Buyers move on when the reply arrives too late."],
-    ["Manual order tracking", "Screenshots and notebooks slow fulfilment and cause mistakes."],
-    ["Customer data trapped in social apps", "One suspended page can take the customer list with it."],
+    ["Payment screenshot checking", "Every GCash receipt has to be checked by hand, one by one."],
+    ["Customer records everywhere", "If the social page goes, the customer list goes with it."],
   ],
   core: [["gumachat", "mvp"], ["gumakart", "live"], ["gumapay", "mvp"]],
   addons: [["bayango", "live"], ["veyron", "coming"], ["printair", "live"], ["gumapulse", "mvp"], ["aistudio", "live"]],
@@ -176,8 +176,8 @@ export const SELLER_HOME = {
     ["Delivery and print", "Separate rider chats and print suppliers", "BayanGo and GumaPrint, connected to the same order", "coming"],
   ],
   builtFor: [
-    ["Taglish and social-first", "Built around Facebook DMs, screenshots, voice notes and landmarks."],
-    ["PSGC-verified waybills", "Province, city and barangay validation prevents rider return-to-sender errors."],
-    ["Start free, expand by module", "Begin with Guma Commerce, then add Guma Kart, GumaPay or GumaPrint as volume grows."],
+    ["Taglish & social-first workflow", "Built around how Filipino buyers actually order—via Facebook Page DMs, screenshots, voice notes and landmarks."],
+    ["PSGC-verified waybills", "Standardized Province, City/Municipality and Barangay selection eliminates rider return-to-sender errors."],
+    ["Start free, expand by module", "Launch with Guma Commerce today and activate Guma Kart, GumaPay or GumaPrint as order volume grows."],
   ],
 };

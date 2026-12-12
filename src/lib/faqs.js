@@ -129,36 +129,52 @@ const FAQS = [
     tags: ["free", "gumakart", "pricing", "cost"],
   },
   {
+    id: "plans-and-prices",
+    category: "Pricing & billing",
+    question: "What are the plans and prices?",
+    answer:
+      "Starter is free forever. Growth is ₱899 per month, or ₱719 per month when billed annually. Pro + Live Studio is ₱2,499 per month, or ₱1,999 per month when billed annually. Annual billing saves 20%.",
+    tags: ["plans", "prices", "starter", "growth", "pro", "annual", "monthly"],
+  },
+  {
     id: "when-are-prices-published",
     category: "Pricing & billing",
-    question: "When will paid prices be published?",
+    question: "Are these prices final?",
     answer:
-      "Paid-tool prices are being set from real pilot results with merchants in Central Luzon. A paid plan will show its price before you activate it; there is no hidden number added afterward.",
-    tags: ["pricing", "price", "pilot", "when"],
+      "These are the current published plans. A paid plan shows its price before you activate it. If a price or feature changes, the team will confirm it before you are charged.",
+    tags: ["pricing", "price", "pilot", "final", "change"],
   },
   {
     id: "auto-charge",
     category: "Pricing & billing",
     question: "Will I be charged automatically?",
     answer:
-      "No paid plan activates without showing its price first. If you are not using a paid tool, there is nothing to charge. Paid tools are optional.",
-    tags: ["charged", "billing", "auto", "subscription"],
+      "No plan activates without showing its price first. Starter is free. Growth and Pro are billed monthly or annually only after you choose and activate the plan.",
+    tags: ["charged", "billing", "auto", "subscription", "annual"],
   },
   {
     id: "hidden-fees",
     category: "Pricing & billing",
     question: "Are there hidden fees?",
     answer:
-      "The pricing page states the rule plainly: the price is shown before activation, and there is no surprise number added afterward. If something is not clear before you activate a paid tool, ask the team first.",
-    tags: ["hidden fees", "surprise", "billing", "charges"],
+      "The plan price is shown before activation. Annual billing is the monthly-equivalent rate shown, billed once a year. There is no surprise fee added afterward.",
+    tags: ["hidden fees", "surprise", "billing", "charges", "annual"],
   },
   {
     id: "cancel",
     category: "Pricing & billing",
-    question: "Can I cancel or stop using a paid tool?",
+    question: "Can I cancel or switch plans?",
     answer:
-      "Paid tools are separate and optional. You can keep using free GumaKart without them. For cancellation or billing questions on an active plan, contact info@sggwebs.com.",
-    tags: ["cancel", "stop", "billing", "plan"],
+      "You can stay on free Starter, or switch between plans as the shop changes. For cancellation or billing questions on an active plan, contact info@sggwebs.com.",
+    tags: ["cancel", "switch", "stop", "billing", "plan"],
+  },
+  {
+    id: "live-studio",
+    category: "Products",
+    question: "What is Live Studio?",
+    answer:
+      "Live Studio is part of the Pro + Live Studio plan: an HD live-selling stream overlay with a “Mine” auto-cart, plus multi-staff roles and a Taglish AI sales closer. Treat the full Live Studio feature set as part of the Pro plan, not the Starter or Growth plan.",
+    tags: ["live studio", "live selling", "pro", "overlay", "auto cart"],
   },
   {
     id: "payment-methods",

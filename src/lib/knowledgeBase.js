@@ -50,8 +50,8 @@ const CORE_ENTRIES = [
     title: "Pricing rules",
     category: "Pricing & billing",
     content:
-      "GumaKart is free to start. Paid tools are being priced with pilot merchants. A paid plan shows its price before activation; there is no automatic charge and no hidden fee added afterward. Do not quote a paid price unless the current pricing source states it.",
-    tags: ["pricing", "price", "free", "billing", "charge", "pilot", "subscription"],
+      "Starter is free forever. Growth is ₱899 per month, or ₱719 per month billed annually. Pro + Live Studio is ₱2,499 per month, or ₱1,999 per month billed annually. Annual billing saves 20%. A paid plan shows its price before activation; there is no automatic charge and no hidden fee added afterward. If a price is not in this source, do not quote it.",
+    tags: ["pricing", "price", "free", "billing", "charge", "annual", "starter", "growth", "pro"],
   },
   {
     id: "start-plan",

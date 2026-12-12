@@ -120,7 +120,7 @@ export default function Ecosystem() {
               <PrimaryLink href="https://kart.guma.one">Start free with GumaKart</PrimaryLink>
             </Item>
           </Stagger>
-          <div className="w-full max-w-[440px] mx-auto">
+          <div className="w-full max-w-[520px] mx-auto">
             <HeroFlowVisual />
           </div>
         </div>

@@ -94,7 +94,7 @@ export default function Sellers() {
               <p className="t-small font-semibold text-night">{H.small.text}</p>
             </div>
           </div>
-          <div className="w-full max-w-[480px] mx-auto lg:max-w-[500px]">
+          <div className="w-full max-w-[560px] mx-auto">
             <HeroFlowVisual />
           </div>
         </div>

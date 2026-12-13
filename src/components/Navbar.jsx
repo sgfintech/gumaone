@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
+import { useLanguage } from "@/lib/LanguageContext";
 
 /*
   Merchant-first navigation.
@@ -76,6 +77,7 @@ export default function Navbar() {
   const headerRef = useRef(null);
   const location = useLocation();
   const { navigateToLogin } = useAuth();
+  const { setLang } = useLanguage();
 
   useEffect(() => {
     document.documentElement.classList.remove("dark");
@@ -186,13 +188,14 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden lg:flex items-center gap-2">
-          <a
-            href="/tl/"
+          <button
+            type="button"
+            onClick={() => setLang("tl")}
             className="rounded-full px-3 py-2 text-[13px] font-bold text-night/60 transition-colors hover:bg-tone hover:text-night"
             aria-label="Switch to Taglish"
           >
             Taglish
-          </a>
+          </button>
           <button
             type="button"
             onClick={login}
@@ -350,14 +353,14 @@ export default function Navbar() {
               </div>
 
               <div className="mt-4 flex items-center justify-between gap-3">
-                <a
-                  href="/tl/"
-                  onClick={() => setOpen(false)}
+                <button
+                  type="button"
+                  onClick={() => { setLang("tl"); setOpen(false); }}
                   className="rounded-full px-3 py-2 text-[15px] font-bold text-night/60"
                   aria-label="Switch to Taglish"
                 >
                   Taglish
-                </a>
+                </button>
                 <button type="button" onClick={login} className="rounded-full px-3 py-2 text-[15px] font-semibold text-night">
                   Log In
                 </button>

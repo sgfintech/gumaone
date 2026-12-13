@@ -32,7 +32,7 @@ const COMPANY_LINKS = [
   ["About Guma One", "/about"],
   ["Pricing", "/pricing"],
   ["Pampanga & Luzon Hubs", "/about"],
-  ["Help Center & Guides", "/faq"],
+  ["FAQs", "/faq"],
   ["Investors & Press", "/investors"],
   ["Contact Us", `mailto:${COMPANY.generalEmail}`],
 ];

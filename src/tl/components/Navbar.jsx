@@ -4,6 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { useAuth } from "@/tl/lib/AuthContext";
 import { useLanguage } from "@/lib/LanguageContext";
+import { signupUrl } from "@/lib/signup";
 
 /*
   Merchant-first navigation.
@@ -14,7 +15,7 @@ import { useLanguage } from "@/lib/LanguageContext";
   inside the menu.
 */
 
-const START_URL = "/signup?entry=guma-os";
+const START_URL = signupUrl({ source: "navbar" });
 
 const MAIN_LINKS = [
   { label: "Paano Gumagana", to: "/ecosystem" },

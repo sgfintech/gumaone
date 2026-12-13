@@ -30,6 +30,7 @@ const PARTNER = [
 
 const COMPANY_LINKS = [
   ["About Guma One", "/about"],
+  ["Pricing", "/pricing"],
   ["Pampanga & Luzon Hubs", "/about"],
   ["Help Center & Guides", "/faq"],
   ["Investors & Press", "/investors"],

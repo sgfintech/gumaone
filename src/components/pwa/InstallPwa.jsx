@@ -52,12 +52,12 @@ export default function InstallPwa() {
         className="inline-flex items-center gap-2 text-sm font-semibold text-night"
       >
         <Download size={16} aria-hidden="true" />
-        I-install ang GUMA OS
+        Install GUMA OS
       </button>
       <button
         type="button"
         onClick={dismiss}
-        aria-label="Isara ang install prompt"
+        aria-label="Dismiss install prompt"
         className="grid size-6 place-items-center rounded-full text-slate2 hover:bg-tone"
       >
         <X size={14} aria-hidden="true" />

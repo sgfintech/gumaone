@@ -186,6 +186,13 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden lg:flex items-center gap-2">
+          <a
+            href="/tl/"
+            className="rounded-full px-3 py-2 text-[13px] font-bold text-night/60 transition-colors hover:bg-tone hover:text-night"
+            aria-label="Switch to Taglish"
+          >
+            Taglish
+          </a>
           <button
             type="button"
             onClick={login}
@@ -343,6 +350,14 @@ export default function Navbar() {
               </div>
 
               <div className="mt-4 flex items-center justify-between gap-3">
+                <a
+                  href="/tl/"
+                  onClick={() => setOpen(false)}
+                  className="rounded-full px-3 py-2 text-[15px] font-bold text-night/60"
+                  aria-label="Switch to Taglish"
+                >
+                  Taglish
+                </a>
                 <button type="button" onClick={login} className="rounded-full px-3 py-2 text-[15px] font-semibold text-night">
                   Log In
                 </button>

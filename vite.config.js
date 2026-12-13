@@ -52,7 +52,7 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,ico,svg,woff2,json}'],
         globIgnores: ['**/photos/**', '**/og.png'],
         navigateFallback: '/index.html',
-        navigateFallbackDenylist: [/^\/api\//],
+        navigateFallbackDenylist: [/^\/api\//, /^\/tl\//],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,

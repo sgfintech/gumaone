@@ -51,7 +51,7 @@ const CORE_STEPS = [
     art: "closing",
     body: [
       "The order, payment, and delivery details are recorded.",
-      "The customer is added to your list — not Facebook’s.",
+      "The customer is added to your list, not Facebook’s.",
       "You can now re-engage them anytime.",
     ],
   },
@@ -114,7 +114,7 @@ export default function Ecosystem() {
             </Item>
             <Item as="p" className="mt-6 t-lead text-slate2 max-w-[56ch]">
               A small business has the same jobs every day: sell, get paid, deliver, restock, follow up, and keep customers.
-              GUMA OS connects them into one automated system — while you stay in charge.
+              GUMA OS connects them into one automated system, while you stay in charge.
             </Item>
             <Item className="mt-8">
               <PrimaryLink href="https://kart.guma.one">Start free with GumaKart</PrimaryLink>
@@ -129,7 +129,7 @@ export default function Ecosystem() {
       <Section
         id="core-loop"
         eyebrow="The Core Loop"
-        title="From chat to doorstep — one continuous flow"
+        title="From chat to doorstep: one continuous flow"
         lead="This is the heart of GUMA OS. Every order moves through the same connected path."
       >
         <ol className="mt-12 grid gap-4 md:grid-cols-2">
@@ -249,7 +249,7 @@ export default function Ecosystem() {
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4 lg:justify-end">
-              <PrimaryLink href="https://kart.guma.one" onDark>Start with GumaKart — Free</PrimaryLink>
+              <PrimaryLink href="https://kart.guma.one" onDark>Start with GumaKart for free</PrimaryLink>
               <SecondaryLink href="mailto:info@sggwebs.com?subject=Talk%20to%20us%20about%20the%20full%20OS" onDark>
                 Talk to us about the full OS
               </SecondaryLink>

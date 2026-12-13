@@ -32,7 +32,7 @@ export default defineConfig({
         id: '/',
         name: 'GUMA OS',
         short_name: 'GUMA OS',
-        description: 'One system that runs your whole business — from chat to doorstep.',
+        description: 'One system that runs your whole business, from chat to doorstep.',
         lang: 'en-PH',
         start_url: '/',
         scope: '/',

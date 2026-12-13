@@ -16,10 +16,10 @@ const ACRONYM = [["G", "Gateway"], ["U", "to Unified"], ["M", "Marketplace"], ["
 
 /* How the gateway works: four pillars, each carried by the tools in the register. */
 const PILLARS = [
-  ["Magbenta kahit saan, isang stock count", "Magbenta sa chat, online at sa counter — isang inventory lang ang binabawasan ng bawat sale.", ["gumakart", "veyron"]],
+  ["Magbenta kahit saan, isang stock count", "Magbenta sa chat, online at sa counter, isang inventory lang ang binabawasan ng bawat sale.", ["gumakart", "veyron"]],
   ["Mabayaran nang walang mano-manong tsek", "Ang QR Ph at e-wallet payments, naitatapat sa kani-kanilang order, at naka-reconcile ang cash on delivery, sa pamamagitan ng mga licensed payment partner.", ["gumapay"]],
   ["Mag-print at mag-restock sa oras", "Ang custom boxes, stickers at labels, ginagawang print-ready jobs, at sabay ang supply sa demand.", ["printair", "gumapulse"]],
-  ["Mag-deliver, mag-market at mag-follow up", "Lokal na riders na binobook mula sa order, ads na gawa sa menu, at customers na sinasagot at binabalikan — ikaw ang nag-a-approve.", ["bayango", "aistudio", "gumachat"]],
+  ["Mag-deliver, mag-market at mag-follow up", "Lokal na riders na binobook mula sa order, ads na gawa sa menu, at customers na sinasagot at binabalikan, ikaw ang nag-a-approve.", ["bayango", "aistudio", "gumachat"]],
 ];
 
 const VALUES = [
@@ -104,7 +104,7 @@ export default function About() {
               Araw-araw, ang 1.1 million micro, small and medium business ng Pilipinas ay umaandar sa ilang platform nang sabay-sabay: orders na kinukuha sa chat, payment screenshots na mano-manong tinitignan, suppliers na hinahabol para sa packaging, at riders na isa-isang binobook.
             </p>
             <p>
-              Hango sa totoong karanasan sa printing, delivery at pagbebenta online, dinisenyo ang GUMA OS para palitan ang araw-araw na gulo ng malinis at konektadong automation — at ang may-ari ang may kontrol sa bawat desisyon.
+              Hango sa totoong karanasan sa printing, delivery at pagbebenta online, dinisenyo ang GUMA OS para palitan ang araw-araw na gulo ng malinis at konektadong automation, at ang may-ari ang may kontrol sa bawat desisyon.
             </p>
           </div>
         </div>
@@ -115,12 +115,12 @@ export default function About() {
           <div className="rounded-[24px] bg-tone p-6 sm:p-8">
             <p className="font-spartan font-bold text-sunink">Ang misyon namin</p>
             <h3 className="mt-3 t-lead font-semibold">Bigyan ang mga merchant ng isang operating system na nag-a-automate ng commerce, mula sa unang tanong hanggang sa huling delivery.</h3>
-            <p className="mt-3 text-slate2">Pinag-uugnay namin ang pagbebenta, pagbabayad, paggawa ng custom orders at pagpapadala — ginagawang simpleng automated workflow ang kumplikadong araw-araw na operasyon, para makapag-focus ang may-ari sa growth kaysa sa admin.</p>
+            <p className="mt-3 text-slate2">Pinag-uugnay namin ang pagbebenta, pagbabayad, paggawa ng custom orders at pagpapadala, ginagawang simpleng automated workflow ang kumplikadong araw-araw na operasyon, para makapag-focus ang may-ari sa growth kaysa sa admin.</p>
           </div>
           <div className="rounded-[24px] bg-tone p-6 sm:p-8">
             <p className="font-spartan font-bold text-sunink">Ang bisyon namin</p>
             <h3 className="mt-3 t-lead font-semibold">Maging foundation ng automated local commerce sa Southeast Asia, kung saan ang may-ari ang laging nasusunod.</h3>
-            <p className="mt-3 text-slate2">Kahit sinong entrepreneur — mula sa home-based social seller hanggang sa multi-branch na shop — dapat kayang magbenta, mag-print, mabayaran at makapag-deliver nang malaki sa pamamagitan ng isang intelligent gateway. Pilipinas muna; susunod ang iba pang Southeast Asia kapag may ebidensya na.</p>
+            <p className="mt-3 text-slate2">Kahit sinong entrepreneur, mula sa home-based social seller hanggang sa multi-branch na shop, dapat kayang magbenta, mag-print, mabayaran at makapag-deliver nang malaki sa pamamagitan ng isang intelligent gateway. Pilipinas muna; susunod ang iba pang Southeast Asia kapag may ebidensya na.</p>
           </div>
         </div>
       </Section>

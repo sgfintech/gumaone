@@ -30,7 +30,7 @@ export default function BrandPrefooter() {
           </h2>
           <p className="mt-5 text-haze max-w-[48ch]">
             Isang konektadong ecosystem para sa maliliit na negosyo sa Pilipinas. Bawat sale, bayad,
-            delivery at customer — nasa isang lugar. Sa iyo pa rin ang list mo.
+            delivery at customer, nasa isang lugar. Sa iyo pa rin ang list mo.
           </p>
           <p className="mt-6 t-small text-haze/90 max-w-[42ch] flex items-center gap-2">
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-sun-2 shrink-0" aria-hidden="true" />
@@ -43,7 +43,7 @@ export default function BrandPrefooter() {
               rel="noopener"
               className="group inline-flex items-center gap-2 rounded-full bg-sun px-6 py-3.5 font-semibold text-night transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-white active:scale-[0.97]"
             >
-              Simulan sa GumaKart — Libre
+              Simulan sa GumaKart nang libre
               <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
               <span className="sr-only"> (opens in a new tab)</span>
             </a>

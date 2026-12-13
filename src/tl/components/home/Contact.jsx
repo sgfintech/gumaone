@@ -16,8 +16,8 @@ export default function Contact() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) return setError("Please enter a valid email address.");
     if (!form.message.trim()) return setError("Tell us a little about what you have in mind.");
     setError("");
-    const subject = `[guma.one] ${form.interest} — ${form.name}`;
-    const body = `${form.message}\n\n— ${form.name}\n${form.email}`;
+    const subject = `[guma.one] ${form.interest}: ${form.name}`;
+    const body = `${form.message}\n\n${form.name}\n${form.email}`;
     window.location.href = `mailto:info@sggwebs.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 

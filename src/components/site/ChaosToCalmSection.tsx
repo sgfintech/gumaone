@@ -16,7 +16,7 @@ const PAIN_CARDS = [
     chaosText:
       "Juggling 40+ Messenger threads, forgotten variations, and accidental overselling during live sessions.",
     calmText:
-      "Turn any chat into an itemized GumaKart order in seconds—with live stock updates built in.",
+      "Turn any chat into an itemized GumaKart order in seconds, with live stock updates built in.",
     module: "GumaChat + GumaKart",
     icon: <MessageSquareWarning className="h-5 w-5 text-amber-600" />,
   },

@@ -4,7 +4,7 @@ import { Check, MapPin, ShoppingBag, Wrench, Printer, Wallet, Gift, Bike, Bot, R
 export { ShoppingBag, Wrench, Printer, Wallet, Gift, Bike, Bot, Radar };
 
 /*
-  Small, real-looking screens from the Guma apps. Sample data only — swap for
+  Small, real-looking screens from the Guma apps. Sample data only; swap for
   live numbers when you have them. Each root carries data-ui (product UI keeps
   its own panels and small type).
 */

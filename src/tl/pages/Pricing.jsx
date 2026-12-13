@@ -54,7 +54,7 @@ export default function Pricing() {
           <h1 className="mt-3 t-display max-w-[18ch]">Simulan nang libre. Magdagdag ng tools kapag kumikita na.</h1>
           <p className="mt-6 t-lead text-slate2 max-w-[56ch]">
             Magsimula sa GumaKart nang walang bayad. Ang mga paid tool ay pinopresyuhan kasama ang
-            mga pilot merchant, at ipapakita ng plano ang presyo nito bago ma-activate — kaya walang
+            mga pilot merchant, at ipapakita ng plano ang presyo nito bago ma-activate, kaya walang
             sorpresang numero sa bill mo.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">

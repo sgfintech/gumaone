@@ -88,7 +88,7 @@ export default function Sellers() {
             <h1 className="mt-4 t-display lg:!text-[clamp(2.75rem,1.2rem+3vw,4.25rem)] max-w-[20ch]">{H.headline}</h1>
             <p className="mt-6 t-lead text-slate2 max-w-[56ch]">{H.sub}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <SellerButton href="https://kart.guma.one">Simulan sa GumaKart — Libre</SellerButton>
+              <SellerButton href="https://kart.guma.one">Simulan sa GumaKart nang libre</SellerButton>
               <SellerButton href="#loop" quiet>Paano gumagana</SellerButton>
             </div>
             <HeroTrustStrip />
@@ -127,7 +127,7 @@ export default function Sellers() {
                 Ang operating system para sa totoong pagbebenta mo.
               </h2>
               <p className="mt-5 text-haze max-w-[52ch]">
-                Pinagsasama ng GUMA OS ang mga gawain mo araw-araw sa isang automated loop — habang nasa iyo pa rin ang kontrol.
+                Pinagsasama ng GUMA OS ang mga gawain mo araw-araw sa isang automated loop, habang nasa iyo pa rin ang kontrol.
               </p>
               <p className="mt-8 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-semibold text-white backdrop-blur">
                 <span className="size-1.5 rounded-full bg-emerald-300" aria-hidden="true" />
@@ -219,7 +219,7 @@ export default function Sellers() {
         </div>
       </Section>
 
-      <Section tone="tone" title="Gawa sa Pampanga para sa Philippine MSMEs" lead="Hindi namin ito dinisenyo sa boardroom sa Manila o Singapore. Ginawa namin ito kung saan talaga nangyayari ang social selling — para sa totoong paraan ng pagtatrabaho ng Filipino sellers: phone-first, GCash-first, Taglish, at relationship-driven.">
+      <Section tone="tone" title="Gawa sa Pampanga para sa Philippine MSMEs" lead="Hindi namin ito dinisenyo sa boardroom sa Manila o Singapore. Ginawa namin ito kung saan talaga nangyayari ang social selling, para sa totoong paraan ng pagtatrabaho ng Filipino sellers: phone-first, GCash-first, Taglish, at relationship-driven.">
         <ul className="mt-10 grid md:grid-cols-3 gap-4">
           {H.builtFor.map(([t, b], index) => {
             const art = BUILT_FOR_ART[index];

@@ -16,7 +16,7 @@ const PAIN_CARDS = [
     chaosText:
       "Pag-juggle ng 40+ Messenger thread, nakakalimutang variations, at aksidenteng overselling habang live.",
     calmText:
-      "Gawing itemized GumaKart order ang kahit anong chat sa ilang segundo—kasama ang live stock updates.",
+      "Gawing itemized GumaKart order ang kahit anong chat sa ilang segundo, kasama ang live stock updates.",
     module: "GumaChat + GumaKart",
     icon: <MessageSquareWarning className="h-5 w-5 text-amber-600" />,
   },

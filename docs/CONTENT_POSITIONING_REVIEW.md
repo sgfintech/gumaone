@@ -1,4 +1,4 @@
-# Guma One — Content and Market Positioning Revision
+# Guma One: Content and Market Positioning Revision
 
 ## Editorial objective
 Present a credible seed-stage venture portfolio: clear customer problems, realistic business models, differentiated product roles, and a phased shared-platform strategy. No fabricated traction, revenue, customer counts, investor commitments, or completed integrations.

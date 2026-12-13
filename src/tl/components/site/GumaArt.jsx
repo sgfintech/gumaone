@@ -5,7 +5,7 @@ import React, { useId } from "react";
 
   These replace the stock photography on the seller and ecosystem pages with one hand-built
   vector language: warm paper, emerald ink, navy line work, lime and peach highlights. Each
-  scene illustrates a job in a small shop — chat orders, the storefront, payment, delivery,
+  scene illustrates a job in a small shop: chat orders, the storefront, payment, delivery,
   print, packing, the counter, promos, stock and the closing shop at dusk.
 
   SVGs use preserveAspectRatio="slice" so the same scene can fill a 16:10 card, a square

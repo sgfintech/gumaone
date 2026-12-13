@@ -51,7 +51,7 @@ export const WAITLIST = {
     ],
     connects: ["gumakart", "printair", "gumapulse"],
     cost: "Susunod ang presyo sa sariling fees ng payment partners at ilalathala bago ang launch. Walang bayad ang pagsali sa waitlist.",
-    investor: "Sa bayad nadedesisyon ang araw ng maliit na negosyo. Ginagawang matched payment record ng GumaPay ang bawat Guma Kart at PrintAir order—data na pinagpapatakbo ng natitirang bahagi ng GUMA OS.",
+    investor: "Sa bayad nadedesisyon ang araw ng maliit na negosyo. Ginagawang matched payment record ng GumaPay ang bawat Guma Kart at PrintAir order. Data na pinagpapatakbo ng natitirang bahagi ng GUMA OS.",
   },
   aistudio: {
     key: "aistudio",

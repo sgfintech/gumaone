@@ -51,7 +51,7 @@ const CORE_STEPS = [
     art: "closing",
     body: [
       "Nakarerecord ang order, bayad, at detalye ng delivery.",
-      "Naidadagdag ang customer sa list mo — hindi sa list ng Facebook.",
+      "Naidadagdag ang customer sa list mo, hindi sa list ng Facebook.",
       "Puwede mo na silang balikan anytime.",
     ],
   },
@@ -62,7 +62,7 @@ const SYSTEM_HANDLES = [
   { title: "Sinusuri at itinatapat ang bayad", Icon: BadgeCheck },
   { title: "Nagda-draft ng follow-up sa sarili mong tono", Icon: PenLine },
   { title: "Binabalaan ka kapag paubos na ang stock, bago pa maging problema", Icon: PackageSearch },
-  { title: "Isang lugar lang ang lahat ng customer record — at ikaw ang may kontrol", Icon: Users },
+  { title: "Isang lugar lang ang lahat ng customer record, at ikaw ang may kontrol", Icon: Users },
 ];
 
 const SELLING_CONDITIONS = [
@@ -114,7 +114,7 @@ export default function Ecosystem() {
             </Item>
             <Item as="p" className="mt-6 t-lead text-slate2 max-w-[56ch]">
               Araw-araw, pareho lang ang trabaho ng maliit na negosyo: magbenta, mabayaran, mag-deliver, mag-restock, mag-follow up, at alagaan ang customers.
-              Pinag-uugnay ng GUMA OS ang lahat sa isang automated system — at ikaw pa rin ang nasusunod.
+              Pinag-uugnay ng GUMA OS ang lahat sa isang automated system, at ikaw pa rin ang nasusunod.
             </Item>
             <Item className="mt-8">
               <PrimaryLink href="https://kart.guma.one">Simulan nang libre sa GumaKart</PrimaryLink>
@@ -129,7 +129,7 @@ export default function Ecosystem() {
       <Section
         id="core-loop"
         eyebrow="Ang Core Loop"
-        title="Mula chat hanggang doorstep — isang tuloy-tuloy na daloy"
+        title="Mula chat hanggang doorstep: isang tuloy-tuloy na daloy"
         lead="Ito ang puso ng GUMA OS. Isang magkakaugnay na landas ang dinadaanan ng bawat order."
       >
         <ol className="mt-12 grid gap-4 md:grid-cols-2">
@@ -249,7 +249,7 @@ export default function Ecosystem() {
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4 lg:justify-end">
-              <PrimaryLink href="https://kart.guma.one" onDark>Simulan sa GumaKart — Libre</PrimaryLink>
+              <PrimaryLink href="https://kart.guma.one" onDark>Simulan sa GumaKart nang libre</PrimaryLink>
               <SecondaryLink href="mailto:info@sggwebs.com?subject=Talk%20to%20us%20about%20the%20full%20OS" onDark>
                 Kausapin kami tungkol sa buong OS
               </SecondaryLink>

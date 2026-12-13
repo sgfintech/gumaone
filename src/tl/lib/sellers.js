@@ -44,7 +44,7 @@ export const SELLER_TOOLS = {
   printair: {
     key: "printair",
     badge: "Bahagi ng GUMA OS · Packaging at print para sa maliliit na negosyo sa Pilipinas",
-    headline: "Custom stickers, boxes at packaging — mabilis ang quote, delivered.",
+    headline: "Custom stickers, boxes at packaging, mabilis ang quote, delivered.",
     sub: "Tigilan na ang paghabol sa print shops sa Messenger. Ipinapakita ng PrintAir ang presyo, chine-check ang file mo at sinusundan ang job mo hanggang matapos ito.",
     cta: { label: "Kumuha ng quote", href: "https://printair.guma.one" },
     problemTitle: "Bakit parang full-time job pa rin ang pagpapaprint ng packaging?",
@@ -159,8 +159,8 @@ export const SELLER_TOOLS = {
 
 /* The seller homepage (section 9 of the copy doc). */
 export const SELLER_HOME = {
-  headline: "Isang sistema na nagpapatakbo ng buong negosyo mo — mula chat hanggang doorstep.",
-  sub: "Ituloy lang ang pagbebenta sa Messenger, Facebook at TikTok. Ginagawang order ng GUMA OS ang conversations, nima-match ang payments, kino-coordinate ang delivery, at inaayos ang lahat sa isang lugar — para makapag-focus ka sa pagbebenta sa halip na mag-juggle ng apps.",
+  headline: "Isang sistema na nagpapatakbo ng buong negosyo mo, mula chat hanggang doorstep.",
+  sub: "Ituloy lang ang pagbebenta sa Messenger, Facebook at TikTok. Ginagawang order ng GUMA OS ang conversations, nima-match ang payments, kino-coordinate ang delivery, at inaayos ang lahat sa isang lugar, para makapag-focus ka sa pagbebenta sa halip na mag-juggle ng apps.",
   small: { text: "Gawa sa Pampanga · Para sa GCash, Maya at local delivery" },
   problems: [
     ["Missed chats = lost sales", "Masyadong matagal maghintay ang buyer, tapos sa kabilang shop na bibili. Nawawala ang sale habang natutulog ka."],
@@ -187,7 +187,7 @@ export const SELLER_HOME = {
   ],
   builtFor: [
     ["Ginawa kung saan nangyayari ang social selling", "Hindi namin ito dinisenyo sa boardroom sa Manila o Singapore. Ginawa namin ito kung saan talaga nangyayari ang social selling."],
-    ["Phone-first at GCash-first", "Para sa totoong paraan ng pagtatrabaho ng Filipino sellers — phone-first, GCash-first at lokal."],
+    ["Phone-first at GCash-first", "Para sa totoong paraan ng pagtatrabaho ng Filipino sellers: phone-first, GCash-first at lokal."],
     ["Taglish at relationship-driven", "Lokal na wika, lokal na ugali at lokal na tiwala, hindi foreign playbook."],
   ],
 };

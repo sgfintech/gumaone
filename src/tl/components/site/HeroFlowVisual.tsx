@@ -58,7 +58,7 @@ const SCENARIOS: Record<CategoryKey, Scenario> = {
     icon: <Coffee className="h-3.5 w-3.5" />,
     buyerName: "Jolo Reyes",
     buyerInitials: "JR",
-    message: "Boss, 3 Spanish Latte & 1 Matcha Oat — pa-deliver po!",
+    message: "Boss, 3 Spanish Latte & 1 Matcha Oat, pa-deliver po!",
     itemTitle: "Iced Coffee Bundle (4 Cups)",
     variant: "Less Ice • Oat Milk",
     stockLabel: "Bagong brew, ready na",
@@ -91,9 +91,9 @@ const SCENARIOS: Record<CategoryKey, Scenario> = {
 };
 
 const STEPS = [
-  { id: "chat", label: "CHAT", module: "GumaChat", caption: "Nagme-message ang buyer sa Messenger — automatic na na-de-detect ang intent" },
+  { id: "chat", label: "CHAT", module: "GumaChat", caption: "Nagme-message ang buyer sa Messenger, automatic na na-de-detect ang intent" },
   { id: "order", label: "ORDER", module: "GumaKart", caption: "Cart at invoice na generate sa 1 click nang hindi lumalabas sa chat" },
-  { id: "pay", label: "PAY", module: "GumaPay", caption: "Na-verify at naka-match ang GCash payment — zero fake screenshots" },
+  { id: "pay", label: "PAY", module: "GumaPay", caption: "Na-verify at naka-match ang GCash payment, zero fake screenshots" },
   { id: "deliver", label: "DELIVER", module: "BayanGo", caption: "Nagawa ang waybill at na-dispatch ang local rider papunta sa doorstep" },
 ];
 
@@ -353,7 +353,7 @@ export default function HeroFlowVisual() {
 
           <div className="relative rounded-xl border border-emerald-800/60 bg-emerald-950/60 p-3">
             <p className="text-[11px] leading-snug text-emerald-50/90">
-              <span className="font-semibold text-white">{currentStep.module}</span> — {currentStep.caption}
+              <span className="font-semibold text-white">{currentStep.module}</span>: {currentStep.caption}
             </p>
             <div className="mt-3 grid grid-cols-4 gap-2">
               {STEPS.map((step, index) => {

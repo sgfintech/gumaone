@@ -1,91 +1,12 @@
-import { useMemo, useState } from "react";
-import {
-  AlertTriangle,
-  Bot,
-  Check,
-  ChevronDown,
-  Loader2,
-  Send,
-  Sparkles,
-  Zap,
-} from "lucide-react";
+import { useState } from "react";
+import { Check, ChevronDown, Mail, Sparkles, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import { annualSaving, PRICING_FAQS, PRICING_TIERS } from "@/lib/pricing";
-import { retrieveKnowledge } from "@/lib/knowledgeBase";
-
-const PUBLIC_AI_PROMPT = `You are Guma AI, the public assistant on the GUMA OS pricing page.
-
-Use ONLY the supplied source excerpts. Do not invent prices, features, launch dates, customer counts, integrations or testimonials.
-- Starter is free.
-- Growth is ₱899/month or ₱719/month billed annually.
-- Pro + Live Studio is ₱2,499/month or ₱1,999/month billed annually.
-- Products marked MVP or development are not fully launched.
-- GumaChat drafts messages; a human approves before anything is sent.
-- If the sources do not cover the question, say so and direct the visitor to info@sggwebs.com.
-- Answer in clear English, or Taglish if the visitor asks. Keep it concise.`;
-
-function sourceContext(sources) {
-  return sources.map((source) => `[${source.title}]\n${source.content}`).join("\n\n");
-}
-
-function localAnswer(sources) {
-  return [
-    "AI is not connected in this preview. Here are the relevant facts from the site:",
-    ...sources.slice(0, 3).map((source) => `• ${source.title}: ${source.content}`),
-    "For a specific account or technical question, email info@sggwebs.com.",
-  ].join("\n\n");
-}
-
-async function askLLM(prompt) {
-  const module = await import("@/api/base44Client");
-  const client = module.base44;
-  if (!client?.integrations?.Core?.InvokeLLM) {
-    throw new Error("AI is not configured in this environment.");
-  }
-  const result = await client.integrations.Core.InvokeLLM({ prompt, model: "gpt_5_mini" });
-  return typeof result === "string" ? result : JSON.stringify(result);
-}
 
 export default function PricingAndFaqSection() {
   const [annual, setAnnual] = useState(true);
   const [openFaq, setOpenFaq] = useState(0);
-  const [messages, setMessages] = useState([
-    {
-      role: "assistant",
-      text: "Kumusta! 👋 I’m Guma AI. I answer from the current products, pricing rules and FAQs on this site. Ask me about the plans, GCash matching, BayanGo or live selling.",
-      sources: [],
-    },
-  ]);
-  const [prompt, setPrompt] = useState("");
-  const [asking, setAsking] = useState(false);
-
-  const pricingFaqs = useMemo(() => PRICING_FAQS, []);
-
-  const handleAskAi = async (event, preset) => {
-    event?.preventDefault();
-    const text = (preset ?? prompt).trim();
-    if (!text || asking) return;
-    setPrompt("");
-    setMessages((current) => [...current, { role: "user", text }]);
-    setAsking(true);
-    const sources = retrieveKnowledge(text, 5);
-    try {
-      const result = await askLLM(
-        `${PUBLIC_AI_PROMPT}\n\nSOURCE EXCERPTS:\n${sourceContext(sources)}\n\nVISITOR QUESTION:\n${text}`,
-      );
-      setMessages((current) => [
-        ...current,
-        { role: "assistant", text: result, sources: sources.map((source) => source.title) },
-      ]);
-    } catch {
-      setMessages((current) => [
-        ...current,
-        { role: "assistant", text: localAnswer(sources), sources: sources.map((source) => source.title), local: true },
-      ]);
-    } finally {
-      setAsking(false);
-    }
-  };
+  const pricingFaqs = PRICING_FAQS;
 
   return (
     <section className="border-t border-slate-200/80 bg-[#F8FAFC] py-20 lg:py-28">
@@ -224,92 +145,25 @@ export default function PricingAndFaqSection() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-3xl border border-emerald-800/70 bg-gradient-to-b from-[#064E3B] to-[#042F24] text-white shadow-[0_20px_50px_-18px_rgba(6,78,59,0.45)]">
-              <div className="flex items-center justify-between gap-2 border-b border-white/10 px-5 py-4">
-                <div className="flex items-center gap-2">
-                  <span className="grid h-8 w-8 place-items-center rounded-xl bg-emerald-300/15 text-emerald-200">
-                    <Bot className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-extrabold">Ask Guma AI</p>
-                    <p className="text-[10px] text-emerald-200/70">Grounded on current products, pricing &amp; FAQs</p>
-                  </div>
-                </div>
-                <Sparkles className="h-4 w-4 text-amber-300" />
-              </div>
-
-              <div className="max-h-[330px] space-y-3 overflow-y-auto p-4">
-                {messages.map((message, index) => (
-                  <div
-                    key={`${message.role}-${index}`}
-                    className={`rounded-xl p-3 text-xs leading-relaxed ${
-                      message.role === "assistant"
-                        ? "border border-emerald-800/60 bg-emerald-900/70 text-emerald-50"
-                        : "ml-6 bg-amber-300 font-semibold text-emerald-950"
-                    }`}
-                  >
-                    <p className="whitespace-pre-wrap">{message.text}</p>
-                    {message.local && (
-                      <p className="mt-2 flex items-center gap-1 text-[9px] font-bold uppercase tracking-wide text-amber-300">
-                        <AlertTriangle className="h-3 w-3" /> Preview mode · AI not connected
-                      </p>
-                    )}
-                    {message.sources?.length > 0 && (
-                      <div className="mt-2 flex flex-wrap gap-1">
-                        {message.sources.map((source) => (
-                          <span key={source} className="rounded bg-white/10 px-1.5 py-0.5 text-[8px] font-medium text-emerald-100/70">
-                            {source}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ))}
-                {asking && (
-                  <div className="inline-flex items-center gap-2 text-[10px] text-emerald-100/70">
-                    <Loader2 className="h-3 w-3 animate-spin" /> Checking the current sources…
-                  </div>
-                )}
-              </div>
-
-              <div className="border-t border-white/10 p-3">
-                <div className="mb-2 flex flex-wrap gap-1.5">
-                  {[
-                    "Which plan fits live selling?",
-                    "How does GCash matching work?",
-                    "What is included in Growth?",
-                  ].map((chip) => (
-                    <button
-                      key={chip}
-                      type="button"
-                      onClick={(event) => handleAskAi(event, chip)}
-                      className="rounded-lg border border-emerald-700/60 bg-emerald-900/80 px-2.5 py-1 text-[10px] font-semibold text-emerald-100 transition-colors hover:bg-emerald-800"
-                    >
-                      {chip}
-                    </button>
-                  ))}
-                </div>
-                <form onSubmit={(event) => handleAskAi(event)} className="flex items-center gap-2">
-                  <input
-                    type="text"
-                    value={prompt}
-                    onChange={(event) => setPrompt(event.target.value)}
-                    placeholder="Ask in English or Taglish..."
-                    className="min-w-0 flex-1 rounded-xl bg-white/95 px-3.5 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-300"
-                  />
-                  <button
-                    type="submit"
-                    disabled={asking || !prompt.trim()}
-                    aria-label="Ask Guma AI"
-                    className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-amber-300 text-emerald-950 disabled:opacity-40"
-                  >
-                    <Send className="h-4 w-4" />
-                  </button>
-                </form>
-                <p className="mt-2 text-[9px] leading-relaxed text-emerald-100/50">
-                  Public answers only. Do not share passwords or card numbers. Verify account-specific answers with the team.
-                </p>
-              </div>
+            <div className="rounded-3xl border border-emerald-800/70 bg-gradient-to-b from-[#064E3B] to-[#042F24] p-6 text-white shadow-[0_20px_50px_-18px_rgba(6,78,59,0.45)] sm:p-8">
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-300/15 text-emerald-200">
+                <Mail className="h-5 w-5" />
+              </span>
+              <h3 className="mt-4 text-2xl font-extrabold">Need a human?</h3>
+              <p className="mt-3 text-sm leading-relaxed text-emerald-50/80">
+                Ask the team about the right plan, onboarding, or whether a feature fits your shop. No chatbot on the
+                public pricing page — a person will answer.
+              </p>
+              <a
+                href="mailto:info@sggwebs.com?subject=Pricing%20question"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-amber-300 px-5 py-3 text-sm font-bold text-emerald-950 transition-transform hover:-translate-y-0.5 hover:bg-amber-200"
+              >
+                <Mail className="h-4 w-4" />
+                Talk to the team
+              </a>
+              <p className="mt-3 text-[11px] text-emerald-100/60">
+                Include your shop name and the plan you are considering.
+              </p>
             </div>
           </div>
         </div>

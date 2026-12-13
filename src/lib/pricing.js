@@ -63,9 +63,9 @@ export const PRICING_FAQS = [
       "GumaChat is designed for Philippine social-commerce language such as “mine,” “pa-lock,” “HM sis” and “COD.” It drafts replies and cart suggestions from your catalogue and customer context; you approve before anything is sent.",
   },
   {
-    question: "How does Guma AI answer technical or account questions?",
+    question: "What is included in Pro + Live Studio?",
     answer:
-      "Guma AI answers from the current product facts, pricing rules and merchant FAQs on this site. If the sources do not cover the question, it says so and points you to info@sggwebs.com instead of guessing.",
+      "Pro adds early access to the HD Live Selling stream overlay and “Mine” auto-cart, a Taglish AI sales assistant with owner controls, up to five staff accounts with roles, and GumaPrint packaging auto-reorders. Everything in Growth is included.",
   },
 ];
 

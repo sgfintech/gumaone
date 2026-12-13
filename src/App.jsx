@@ -6,6 +6,7 @@ import { BrowserRouter as Router, Navigate, Route, Routes } from 'react-router-d
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
+import InstallPwa from './components/pwa/InstallPwa';
 // The homepage is the merchant-facing seller page; investors have their own /investors page.
 import Sellers from './pages/Sellers';
 const PageNotFound = lazy(() => import('./lib/PageNotFound'));

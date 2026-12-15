@@ -50,12 +50,12 @@ export default function Pricing() {
     <PageShell>
       <section className="bg-white">
         <div className="max-w-7xl mx-auto px-6 pt-16 md:pt-24 pb-8">
-          <p className="font-spartan font-bold text-sunink">Presyo</p>
-          <h1 className="mt-3 t-display max-w-[18ch]">Simulan nang libre. Magdagdag ng tools kapag kumikita na.</h1>
+          <p className="font-spartan font-bold text-sunink">Simple at modular na presyo</p>
+          <h1 className="mt-3 t-display max-w-[18ch]">Magsimula nang libre sa GumaKart. Magbayad lang sa modules na i-on mo.</h1>
           <p className="mt-6 t-lead text-slate2 max-w-[56ch]">
-            Magsimula sa GumaKart nang walang bayad. Ang mga paid tool ay pinopresyuhan kasama ang
-            mga pilot merchant, at ipapakita ng plano ang presyo nito bago ma-activate, kaya walang
-            sorpresang numero sa bill mo.
+            Simulan ang GumaKart storefront at order dashboard mo nang walang bayad. Ang built-in
+            modules ay pinopresyuhan kasama ang mga pilot merchant, at ipinapakita ng bawat isa ang
+            presyo bago mo i-on, kaya walang sorpresang numero sa bill mo.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
             <SellerButton href="https://kart.guma.one">Simulan sa GumaKart, libre</SellerButton>
@@ -66,13 +66,13 @@ export default function Pricing() {
         </div>
       </section>
 
-      <Section id="plans" title="Ang binabayaran mo ngayon." lead="Isang libreng simula, at malinaw na stages para sa lahat ng susunod.">
+      <Section id="plans" title="Ang binabayaran mo ngayon." lead="Isang libreng tahanan sa GumaKart, at modules na i-o-on mo kapag sulit na.">
         <div className="mt-10 grid gap-4 lg:grid-cols-3">
           <Card
             label="Dito magsimula"
             title="GumaKart"
             price="Libre sa simula"
-            body="Magbenta online sa mga chat app na ginagamit na ng customers mo."
+            body="Ang GumaKart storefront, order list at customer list mo, nasa iisang lugar."
             points={FREE_POINTS}
             action={<SellerButton href="https://kart.guma.one">Simulan nang libre</SellerButton>}
           />
@@ -80,7 +80,7 @@ export default function Pricing() {
             label="Coming next"
             title="Mga paid tool"
             price="Presyong kasama ang pilot"
-            body="Sasama ang payments, print, delivery at mga add-on kapag nakatakda na ang presyo base sa totoong resulta ng pilot."
+            body="Mga built-in module sa loob ng GumaKart, mula GumaPay payment matching hanggang PrintAir at BayanGo, sasama kapag nakatakda na ang presyo base sa totoong resulta ng pilot."
             points={PAID_POINTS}
             action={
               <Link to="/apps" className="inline-flex items-center gap-1.5 font-semibold text-sunink hover:text-night">
@@ -136,9 +136,9 @@ export default function Pricing() {
       <Section title="Mga tanong.">
         <div className="mt-8 max-w-3xl divide-y divide-tone-3 rounded-[24px] bg-white ring-1 ring-tone-3">
           {[
-            ["Libre ba talaga ang GumaKart sa simula?", "Oo. Simulan ang GumaKart nang walang binabayarang plano. Hiwalay ang mga paid tool, optional, at may presyo bago i-activate."],
-            ["Kailan ilalabas ang mga presyo?", "Kapag may resulta na ang pilot. Ilalabas ang numero bago magsimula ang paid plan, hindi pagkatapos nang mag-commit ang merchant."],
-            ["Awtomatik ba akong sisingilin?", "Ipapakita ng paid plan ang presyo bago ito i-activate. Kung wala kang ginagamit na paid tool, wala ring sisingilin."],
+            ["Libre ba talaga ang GumaKart sa simula?", "Oo. Ilunsad ang GumaKart storefront mo, tumanggap ng orders mula Messenger, Facebook o TikTok gamit ang checkout link mo, at itago ang customer list mo nang walang binabayarang plano. Optional ang paid modules at may presyo bago mo i-on."],
+            ["Kailangan ko bang mag-log in sa walong magkakaibang app?", "Hindi. Ang GumaKart ang iisang home screen mo, at ginagawa ang GumaChat, GumaPay, BayanGo at iba pang modules para bumukas sa loob nito gamit ang iisang GUMA OS account. Habang tinatapos pa ang iisang account na iyon, may ilang module na may sariling sign-in pa."],
+            ["Paano nagtutulungan ang GumaChat, GumaPay at BayanGo?", "Nakatayo silang lahat sa iisang GumaKart order. Ginagawang order sa GumaKart ng GumaChat ang chat, mina-match ng GumaPay ang bayad at minamarkahan itong Paid, at nagbu-book ang BayanGo ng rider at ina-update ang delivery sa parehong order. Nasa MVP stage ang GumaChat at GumaPay, at susunod na ang pag-book ng rider direkta mula sa order."],
           ].map(([question, answer]) => (
             <details key={question} className="group px-6 py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-night">

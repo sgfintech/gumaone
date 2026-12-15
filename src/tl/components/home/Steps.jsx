@@ -13,7 +13,7 @@ function SignUp() {
   );
 }
 function Pick() {
-  const apps = [["Guma Kart", true], ["PrintAir", true], ["Kuya Eddie", false], ["BayanGo", false]];
+  const apps = [["GumaKart", true], ["PrintAir", true], ["Kuya Eddie", false], ["BayanGo", false]];
   return (
     <div data-ui className="ui-card p-4 flex flex-wrap gap-2">
       {apps.map(([n, on]) => (

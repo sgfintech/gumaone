@@ -42,11 +42,11 @@ export const APPS = [
     key: "gumakart",
     pitch: "Turn chats into checkouts, and sellers into real businesses.",
     forWhom: "tindahan",
-    name: "Guma Kart",
+    name: "GumaKart",
     category: "commerce",
     categoryLabel: "Commerce platform",
     tagline: "Turn social selling into scalable commerce.",
-    description: "Your customers already message you on Facebook and Viber. Guma Kart turns those chats into an order, a payment link and a delivery, without making you leave the apps you already sell on.",
+    description: "Your customers already message you on Messenger, Instagram and WhatsApp. GumaKart turns those chats into an order, a payment link and a delivery, without making you leave the apps you already sell on.",
 
     status: "live",
     url: "https://kart.guma.one",
@@ -213,7 +213,7 @@ export const APPS = [
     category: "intelligence",
     categoryLabel: "AI chat for business",
     tagline: "One chat for the whole business.",
-    description: "Brings customer, rider and supplier chats and the GUMA OS apps into one inbox. AI agents draft replies, reminders and promo messages from each customer's purchase history in Guma Kart and Veyron POS. The owner approves before anything is sent, and only customers who opted in receive them.",
+    description: "Brings customer, rider and supplier chats and the GUMA OS apps into one inbox. AI agents draft replies, reminders and promo messages from each customer's purchase history in GumaKart and Veyron POS. The owner approves before anything is sent, and only customers who opted in receive them.",
     status: "mvp",
     url: null,
     image: "/logos/icon-gumachat.svg", // placeholder mark until the final GumaChat logo is ready
@@ -397,7 +397,7 @@ export const MARQUEE_LOGOS = {
   `roles` drives the "What do you do?" filter on the home page.
 */
 export const CORE_APPS = [
-  { key: "gumakart", name: "Guma Kart", role: "Social commerce", icon: "/logos/icon-gumakart.png", roles: ["sell"] },
+  { key: "gumakart", name: "GumaKart", role: "Social commerce", icon: "/logos/icon-gumakart.png", roles: ["sell"] },
   { key: "veyron", name: "Veyron POS", role: "Point of sale and stock", icon: "/logos/icon-veyron.png", roles: ["sell"] },
   { key: "aistudio", name: "GumaAds", role: "AI video ads and posts", icon: "/logos/icon-gumaads.svg", roles: ["sell", "behind"] },
   { key: "gumachat", name: "GumaChat", role: "One chat, with AI follow-ups", icon: "/logos/icon-gumachat.svg", roles: ["sell", "behind"] },

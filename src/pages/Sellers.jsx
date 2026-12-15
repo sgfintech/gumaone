@@ -24,10 +24,10 @@ const AI_POINTS = [
 const BUILT_FOR_ART = ["taglish", "rider", "chat"];
 
 const HOW_STEPS = [
-  ["gumachat", "Customer messages you. Intent is detected. Order is created."],
-  ["gumapay", "Payment (GCash / Maya / QR Ph) is matched and verified."],
-  ["bayango", "Rider is booked and tracked."],
-  ["gumakart", "Everything is recorded. Customer stays in your system for the next order."],
+  ["gumachat", "Turn “HM po?” into a GumaKart order. GumaChat drafts the reply in Taglish with your real prices on Messenger or Instagram, and drops the itemized order into GumaKart for you to approve."],
+  ["gumapay", "Get paid inside the order. GumaKart sends a one-tap checkout link in the chat, and GumaPay is built to match the GCash, Maya or QR Ph payment to its order and mark it Paid."],
+  ["bayango", "Hand the paid order to a rider. BayanGo books a local rider and your buyer follows the delivery to the door. Booking straight from the GumaKart order is next."],
+  ["gumakart", "Every sale lands in one record. The sale, the stock and the customer's history update in GumaKart, ready for the next order."],
 ];
 
 /* A tool card: live tools open their app; the rest go to their seller page or product page. */
@@ -84,12 +84,12 @@ export default function Sellers() {
       <section data-testid="hero" className="relative overflow-hidden bg-white py-8 lg:py-12">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
           <div className="lg:col-span-6">
-            <p className="font-spartan font-bold text-sunink">GUMA OS for Philippine social sellers</p>
+            <p className="font-spartan font-bold text-sunink">GUMA OS · BY GUMA ONE</p>
             <h1 className="mt-4 t-display lg:!text-[clamp(2.75rem,1.2rem+3vw,4.25rem)] max-w-[20ch]">{H.headline}</h1>
             <p className="mt-6 t-lead text-slate2 max-w-[56ch]">{H.sub}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <SellerButton href="https://kart.guma.one">Start with GumaKart for free</SellerButton>
-              <SellerButton href="#loop" quiet>See how it works</SellerButton>
+              <SellerButton href="https://kart.guma.one">Start Free with GumaKart</SellerButton>
+              <SellerButton href="#loop" quiet>See How It Works</SellerButton>
             </div>
             <HeroTrustStrip />
           </div>
@@ -159,7 +159,7 @@ export default function Sellers() {
         </div>
       </section>
 
-      <Section id="loop" title="From chat to doorstep in one flow">
+      <Section id="loop" title="From “HM po?” to doorstep, without leaving GumaKart.">
         <ol className="mt-10 grid gap-3 md:grid-cols-2">
           {HOW_STEPS.map(([k, body], index) => {
             const p = productByKey[k];
@@ -178,11 +178,11 @@ export default function Sellers() {
           })}
         </ol>
         <p className="mt-8 max-w-[60ch] text-slate2">
-          You stay the boss. The system just removes the friction.
+          Each GUMA OS module joins your GumaKart account and customer record as it comes online. You stay the boss.
         </p>
       </Section>
 
-      <Section tone="tone" title="Start free. Add tools when they earn their keep.">
+      <Section tone="tone" title="Start with GumaKart. Turn on built-in modules as you grow.">
         <div className="-mx-6 mt-10 flex snap-x gap-3 overflow-x-auto px-6 pb-2 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">
           <SellerArtTile className="w-[168px] shrink-0 snap-start sm:w-auto" scene="packing" label="Packaging" />
           <SellerArtTile className="w-[168px] shrink-0 snap-start sm:w-auto" scene="counter" label="Counter" />

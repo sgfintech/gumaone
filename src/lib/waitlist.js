@@ -24,11 +24,11 @@ export const WAITLIST = {
     features: [
       ["Made before you ask", "GumaWeb prepares a first draft from your public business details, so the hard part is already done when you arrive."],
       ["Yours to claim, free", "Check it, fix what is wrong and publish. Claiming costs nothing."],
-      ["Ready to sell when you are", "The same site opens a Guma Kart store, so the people who find you can order from you."],
+      ["Ready to sell when you are", "The same site opens a GumaKart store, so the people who find you can order from you."],
     ],
     connects: ["gumakart", "aistudio", "gumapulse"],
     cost: "Claiming and publishing your GumaWeb site is free. Paid plans add things like your own domain and bookings; their prices will be published before anyone is asked to pay.",
-    investor: "GumaWeb is how GUMA OS brings merchants in at no cost. Every claimed site is a business that can add Guma Kart, GumaPay and the rest without being found and sold to a second time.",
+    investor: "GumaWeb is how GUMA OS brings merchants in at no cost. Every claimed site is a business that can add GumaKart, GumaPay and the rest without being found and sold to a second time.",
   },
   gumapay: {
     key: "gumapay",
@@ -46,12 +46,12 @@ export const WAITLIST = {
     ],
     features: [
       ["One payment record", "Every way your customers pay ends up in the same list, matched to the order it belongs to."],
-      ["Orders that mark themselves paid", "When a payment is confirmed, the Guma Kart order moves on to packing and delivery."],
+      ["Orders that mark themselves paid", "When a payment is confirmed, the GumaKart order moves on to packing and delivery."],
       ["Licensed partners only", "Payments and payouts run through licensed payment providers. GUMA does not hold customer money."],
     ],
     connects: ["gumakart", "printair", "gumapulse"],
     cost: "Pricing will follow the payment partners' own fees and will be published before launch. Nobody is charged for joining the waitlist.",
-    investor: "Payments are where a small business's day is won or lost. GumaPay turns every Guma Kart and PrintAir order into a matched payment record, the data the rest of GUMA OS runs on.",
+    investor: "Payments are where a small business's day is won or lost. GumaPay turns every GumaKart and PrintAir order into a matched payment record, the data the rest of GUMA OS runs on.",
   },
   aistudio: {
     key: "aistudio",
@@ -69,7 +69,7 @@ export const WAITLIST = {
     ],
     features: [
       ["One prompt, the whole campaign", "“20% off milk tea this payday weekend” is enough. The studio is built to write the script, cut the video, add the captions and size it for Facebook, TikTok and Instagram."],
-      ["Made from your own shop", "It uses the products, prices and photos already in Guma Kart and GumaWeb, so the ad shows what you actually sell."],
+      ["Made from your own shop", "It uses the products, prices and photos already in GumaKart and GumaWeb, so the ad shows what you actually sell."],
       ["Your language, your approval", "English, Filipino or Taglish. Every ad and post waits for your OK before it goes anywhere."],
     ],
     connects: ["gumakart", "gumaweb", "printair"],
@@ -91,7 +91,7 @@ export const WAITLIST = {
       "Your returning customers, by name.",
     ],
     features: [
-      ["Demand, read live", "Orders from Guma Kart and counter sales from Veyron POS, read together as they happen."],
+      ["Demand, read live", "Orders from GumaKart and counter sales from Veyron POS, read together as they happen."],
       ["Supply, lined up", "Low stock spotted early and a reorder drafted with your supplier or on PrintAir, ready for you to approve."],
       ["Sharper as you grow", "Every GUMA tool you add gives GumaPulse more to read, so the forecast gets better with time."],
     ],

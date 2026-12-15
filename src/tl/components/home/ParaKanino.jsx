@@ -9,7 +9,7 @@ const PEOPLE = [
     tile: "bg-sun",
     who: "Aling Nena, market vendor",
     body: "A seller should be able to turn an inquiry into an order, a payment request and a delivery plan without juggling five different apps.",
-    apps: "Guma Kart, Veyron POS, GumaPrint",
+    apps: "GumaKart, Veyron POS, GumaPrint",
   },
   {
     photo: PHOTOS.rider,

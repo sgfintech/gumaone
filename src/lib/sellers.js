@@ -20,8 +20,8 @@ export const SELLER_TOOLS = {
     key: "gumakart",
     badge: "Part of GUMA OS · Built for Philippine social sellers",
     headline: "Turn Facebook comments and Messenger chats into orders.",
-    sub: "Stop answering “HM?” by hand at 2 AM. Guma Kart turns a chat into an order with a checkout link, so the buyer sees the price, pays and gives the address in one go.",
-    cta: { label: "Open Guma Kart, free", href: "https://kart.guma.one" },
+    sub: "Stop answering “HM?” by hand at 2 AM. GumaKart turns a chat into an order with a checkout link, so the buyer sees the price, pays and gives the address in one go.",
+    cta: { label: "Open GumaKart, free", href: "https://kart.guma.one" },
     small: { text: "Free to start · No coding · Works on your phone" },
     problemTitle: "Selling on social media shouldn't feel like a 24-hour typing job.",
     problems: [
@@ -29,7 +29,7 @@ export const SELLER_TOOLS = {
       ["Screenshot chaos", "Checking GCash receipts and copying addresses into delivery apps eats your evenings."],
       ["You don't own your customers", "If your Facebook page is suspended, your customer list goes with it."],
     ],
-    featuresTitle: "What Guma Kart does",
+    featuresTitle: "What GumaKart does",
     features: [
       ["A checkout link for every order", "Price, variants, address and payment in one link.", "live"],
       ["Your customer list, kept", "Every buyer saved to your customer record, so payday regulars aren't lost in the scroll.", "coming"],
@@ -37,9 +37,9 @@ export const SELLER_TOOLS = {
       ["Payment matched by GumaPay", "Each payment matched to its order through licensed partners.", "coming"],
       ["One-tap rider booking with BayanGo", "Book the rider straight from the paid order.", "coming"],
     ],
-    steps: ["Add your products.", "Share your Guma Kart link in your bio, posts or live.", "Get notified of each order, pack it and send it."],
+    steps: ["Add your products.", "Share your GumaKart link in your bio, posts or live.", "Get notified of each order, pack it and send it."],
     note: "Pricing will be published once it is set from pilot results.",
-    closing: { title: "Ready for your next payday rush?", label: "Open Guma Kart, free", href: "https://kart.guma.one" },
+    closing: { title: "Ready for your next payday rush?", label: "Open GumaKart, free", href: "https://kart.guma.one" },
   },
   printair: {
     key: "printair",
@@ -83,7 +83,7 @@ export const SELLER_TOOLS = {
       ["Buyer updates", "SMS or Messenger when the rider is assigned and on the way.", "coming"],
       ["Faster COD remittance", "Through a licensed partner; GUMA does not hold customer funds.", "coming"],
       ["Multi-drop routes", "Several deliveries batched into one run.", "coming"],
-      ["Booking from a Guma Kart order", "Address, pin and notes filled in for you.", "coming"],
+      ["Booking from a GumaKart order", "Address, pin and notes filled in for you.", "coming"],
     ],
     extra: { title: "Delivery modes", items: ["Same-day local delivery", "Provincial relay (coming)"] },
     steps: ["Enter the pickup and drop-off.", "A local rider is booked.", "Your buyer follows the delivery to the door."],
@@ -150,7 +150,7 @@ export const SELLER_TOOLS = {
       ["One inbox", "Customer, rider and supplier chats in one place.", "mvp"],
       ["Drafted replies in Taglish", "From your catalogue and FAQs, for you to approve.", "mvp"],
       ["Follow-ups that bring regulars back", "“Back in stock,” payday promos and “we miss you,” sent only to customers who opted in.", "coming"],
-      ["Drops the Guma Kart checkout link", "When the buyer is ready.", "coming"],
+      ["Drops the GumaKart checkout link", "When the buyer is ready.", "coming"],
     ],
     steps: ["Connect your chats.", "Let the agent draft replies and follow-ups.", "Approve, send and watch the replies come in."],
     closing: { title: "Never leave a buyer waiting.", label: "Ask about GumaChat", href: "mailto:info@sggwebs.com?subject=GumaChat" },
@@ -159,8 +159,8 @@ export const SELLER_TOOLS = {
 
 /* The seller homepage (section 9 of the copy doc). */
 export const SELLER_HOME = {
-  headline: "One system that runs your whole business, from chat to doorstep.",
-  sub: "Keep selling on Messenger, Facebook, and TikTok. GUMA OS turns conversations into orders, matches payments, coordinates delivery, and keeps everything organized in one place, so you can focus on selling instead of juggling apps.",
+  headline: "Sell in chat, get paid and ship, all from GumaKart.",
+  sub: "Keep selling on Messenger, Facebook and TikTok. Start free with GumaKart, your storefront and order command center, then turn on built-in modules when you need them: GumaChat for Taglish replies, GumaPay for payment links and BayanGo for local riders.",
   small: { text: "Built in Pampanga · Made for GCash, Maya & local delivery" },
   problems: [
     ["Missed chats = lost sales", "A buyer waits too long, then buys from the next shop. You lose the sale while you sleep."],

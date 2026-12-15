@@ -156,7 +156,7 @@ function Ecosystem() {
 }
 
 const MODEL = [
-  { title: "Enter with the loop", body: "A free Guma Kart store, with GumaPay and BayanGo completing the sale. No upfront cost for the merchant." },
+  { title: "Enter with the loop", body: "A free GumaKart store, with GumaPay and BayanGo completing the sale. No upfront cost for the merchant." },
   { title: "Add tools as it grows", body: "Add-on tools for the counter, supplies, marketing, follow-ups and insights, each easier to start because the business is already set up." },
   { title: "Earn across the ecosystem", body: "Subscriptions for software, small fees on orders, print jobs and deliveries, and usage-based AI. One merchant, several revenue lines." },
 ];
@@ -235,7 +235,7 @@ function Status() {
 }
 
 /*
-  The focus: the founder's decision to prove one loop first (Guma Kart + GumaPay + BayanGo), with the other
+  The focus: the founder's decision to prove one loop first (GumaKart + GumaPay + BayanGo), with the other
   six tools as add-ons. This answers the investor's first worry about an all-in-one platform: scope.
 */
 const SEED_PROVES = [
@@ -267,7 +267,7 @@ function Focus() {
       tone="tone"
       eyebrow="The focus"
       title="One system designed. One loop proven first."
-      lead="Liza's loop comes first: she sells on Guma Kart, gets paid through GumaPay, and BayanGo delivers. The seed round proves that loop with paying merchants before anything else. The other six tools are add-ons that keep the business growing and automate more of the work, adopted once the loop is working."
+      lead="Liza's loop comes first: she sells on GumaKart, gets paid through GumaPay, and BayanGo delivers. The seed round proves that loop with paying merchants before anything else. The other six tools are add-ons that keep the business growing and automate more of the work, adopted once the loop is working."
     >
       <div className="mt-12 rounded-[24px] bg-white p-4 sm:p-6">
         <p className="font-spartan font-bold text-night">The core loop</p>

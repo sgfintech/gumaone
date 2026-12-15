@@ -39,7 +39,7 @@ const ORDER_ROWS = [
   { app: "GumaChat", text: "Na-capture ang order", Icon: MessageCircle },
   { app: "GumaPay", text: "₱280, na-match", Icon: Wallet },
   { app: "BayanGo", text: "Na-book ang rider · 6 mins", Icon: Bike },
-  { app: "Guma Kart", text: "Na-save ang customer", Icon: ShoppingBag },
+  { app: "GumaKart", text: "Na-save ang customer", Icon: ShoppingBag },
 ];
 
 const clamp01 = (value: number) => Math.max(0, Math.min(1, value));

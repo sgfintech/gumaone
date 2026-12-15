@@ -24,11 +24,11 @@ export const WAITLIST = {
     features: [
       ["Ginawa bago mo pa hingin", "Naghahanda ang GumaWeb ng first draft mula sa public business details mo, kaya tapos na ang mahirap na bahagi pagdating mo."],
       ["Sa iyo, libre", "I-check, ayusin ang mali at i-publish. Walang bayad ang pag-claim."],
-      ["Ready nang magbenta kapag ready ka na", "Ang site ding iyon ang magbubukas ng Guma Kart store, para ang mga nakahanap sa iyo ay puwedeng mag-order."],
+      ["Ready nang magbenta kapag ready ka na", "Ang site ding iyon ang magbubukas ng GumaKart store, para ang mga nakahanap sa iyo ay puwedeng mag-order."],
     ],
     connects: ["gumakart", "aistudio", "gumapulse"],
     cost: "Libre ang pag-claim at pag-publish ng GumaWeb site mo. Sa paid plans, may dagdag tulad ng sariling domain at bookings; ilalathala ang presyo bago pa may hingan ng bayad.",
-    investor: "Ang GumaWeb ang paraan ng GUMA OS para makapasok ang mga merchant nang walang gastos. Bawat na-claim na site ay negosyong puwedeng magdagdag ng Guma Kart, GumaPay at iba pa nang hindi na kailangang hanapin at kausapin muli.",
+    investor: "Ang GumaWeb ang paraan ng GUMA OS para makapasok ang mga merchant nang walang gastos. Bawat na-claim na site ay negosyong puwedeng magdagdag ng GumaKart, GumaPay at iba pa nang hindi na kailangang hanapin at kausapin muli.",
   },
   gumapay: {
     key: "gumapay",
@@ -46,12 +46,12 @@ export const WAITLIST = {
     ],
     features: [
       ["Isang record ng bayad", "Lahat ng paraan ng pagbabayad ng customer mo, nasa isang listahan, nakatugma sa order na kinabibilangan."],
-      ["Orders na kusang na-mark na bayad", "Kapag kumpirmado na ang bayad, tuloy agad ang Guma Kart order sa packing at delivery."],
+      ["Orders na kusang na-mark na bayad", "Kapag kumpirmado na ang bayad, tuloy agad ang GumaKart order sa packing at delivery."],
       ["Licensed partners lang", "Sa licensed payment providers dumadaan ang payments at payouts. Hindi humahawak ang GUMA ng pera ng customer."],
     ],
     connects: ["gumakart", "printair", "gumapulse"],
     cost: "Susunod ang presyo sa sariling fees ng payment partners at ilalathala bago ang launch. Walang bayad ang pagsali sa waitlist.",
-    investor: "Sa bayad nadedesisyon ang araw ng maliit na negosyo. Ginagawang matched payment record ng GumaPay ang bawat Guma Kart at PrintAir order. Data na pinagpapatakbo ng natitirang bahagi ng GUMA OS.",
+    investor: "Sa bayad nadedesisyon ang araw ng maliit na negosyo. Ginagawang matched payment record ng GumaPay ang bawat GumaKart at PrintAir order. Data na pinagpapatakbo ng natitirang bahagi ng GUMA OS.",
   },
   aistudio: {
     key: "aistudio",
@@ -69,7 +69,7 @@ export const WAITLIST = {
     ],
     features: [
       ["Isang prompt, buong campaign", "Sapat na ang “20% off milk tea this payday weekend”. Binuo ang studio para magsulat ng script, mag-cut ng video, maglagay ng captions at i-size ito para sa Facebook, TikTok at Instagram."],
-      ["Galing sa sarili mong tindahan", "Ginagamit ang products, prices at photos na nasa Guma Kart at GumaWeb na, kaya ang ipinapakita ng ad ay talagang binebenta mo."],
+      ["Galing sa sarili mong tindahan", "Ginagamit ang products, prices at photos na nasa GumaKart at GumaWeb na, kaya ang ipinapakita ng ad ay talagang binebenta mo."],
       ["Wika mo, approval mo", "English, Filipino o Taglish. Bawat ad at post ay naghihintay ng OK mo bago lumabas."],
     ],
     connects: ["gumakart", "gumaweb", "printair"],
@@ -91,7 +91,7 @@ export const WAITLIST = {
       "Ang mga suki mo, may pangalan.",
     ],
     features: [
-      ["Demand, live ang basa", "Pinagsasama ang orders mula sa Guma Kart at benta sa counter ng Veyron POS habang nangyayari."],
+      ["Demand, live ang basa", "Pinagsasama ang orders mula sa GumaKart at benta sa counter ng Veyron POS habang nangyayari."],
       ["Supply, nakahanda na", "Maagang nakikita ang mababang stock at may draft na reorder sa supplier mo o sa PrintAir, ready para i-approve."],
       ["Lumalaki, gumagaling", "Bawat GUMA tool na idinadagdag mo, mas marami ang binabasa ng GumaPulse, kaya pumipino ang forecast sa paglipas ng panahon."],
     ],

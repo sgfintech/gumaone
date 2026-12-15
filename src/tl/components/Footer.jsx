@@ -90,7 +90,7 @@ export default function Footer() {
               <span className="sr-only">home</span>
             </Link>
             <p className="mt-5 max-w-[52ch] text-haze">
-              Libreng simulan · Walang sorpresang bayad · Para sa paraan ng pagbebenta mo
+              Gawa ng Guma One ang GUMA OS at GumaKart: unified commerce infrastructure para sa Filipino at Southeast Asian MSMEs.
             </p>
           </div>
           <a

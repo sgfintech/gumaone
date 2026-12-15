@@ -42,11 +42,11 @@ export const APPS = [
     key: "gumakart",
     pitch: "Gawing checkout ang chat, at gawing tunay na negosyo ang seller.",
     forWhom: "tindahan",
-    name: "Guma Kart",
+    name: "GumaKart",
     category: "commerce",
     categoryLabel: "Commerce platform",
     tagline: "Gawing scalable commerce ang social selling mo.",
-    description: "Nagme-message na sa iyo ang customers mo sa Facebook at Viber. Ginagawang order, payment link at delivery ng Guma Kart ang mga chat na iyon, nang hindi ka lumalabas sa mga app na pinagbebentahan mo na.",
+    description: "Nagme-message na sa iyo ang customers mo sa Messenger, Instagram at WhatsApp. Ginagawang order, payment link at delivery ng GumaKart ang mga chat na iyon, nang hindi ka lumalabas sa mga app na pinagbebentahan mo na.",
 
     status: "live",
     url: "https://kart.guma.one",
@@ -213,7 +213,7 @@ export const APPS = [
     category: "intelligence",
     categoryLabel: "AI chat for business",
     tagline: "Isang chat para sa buong negosyo.",
-    description: "Pinagsasama sa isang inbox ang chat ng customer, rider at supplier at ang mga GUMA OS app. Ang AI agents ang gumagawa ng draft na replies, reminders at promo messages mula sa purchase history ng bawat customer sa Guma Kart at Veyron POS. Ina-approve ng may-ari bago may ipadala, at ang mga customer na nag-opt in lang ang tumatanggap.",
+    description: "Pinagsasama sa isang inbox ang chat ng customer, rider at supplier at ang mga GUMA OS app. Ang AI agents ang gumagawa ng draft na replies, reminders at promo messages mula sa purchase history ng bawat customer sa GumaKart at Veyron POS. Ina-approve ng may-ari bago may ipadala, at ang mga customer na nag-opt in lang ang tumatanggap.",
     status: "mvp",
     url: null,
     image: "/logos/icon-gumachat.svg", // placeholder mark until the final GumaChat logo is ready
@@ -397,7 +397,7 @@ export const MARQUEE_LOGOS = {
   `roles` drives the "What do you do?" filter on the home page.
 */
 export const CORE_APPS = [
-  { key: "gumakart", name: "Guma Kart", role: "Social commerce", icon: "/logos/icon-gumakart.png", roles: ["sell"] },
+  { key: "gumakart", name: "GumaKart", role: "Social commerce", icon: "/logos/icon-gumakart.png", roles: ["sell"] },
   { key: "veyron", name: "Veyron POS", role: "Point of sale at stock", icon: "/logos/icon-veyron.png", roles: ["sell"] },
   { key: "aistudio", name: "GumaAds", role: "AI video ads at posts", icon: "/logos/icon-gumaads.svg", roles: ["sell", "behind"] },
   { key: "gumachat", name: "GumaChat", role: "Isang chat, may AI follow-up", icon: "/logos/icon-gumachat.svg", roles: ["sell", "behind"] },

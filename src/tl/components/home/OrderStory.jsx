@@ -9,7 +9,7 @@ import { PRODUCTS } from "@/tl/lib/company";
   through GUMA OS: the morning briefing, counter sales, an ad, an online order paid and sent out
   right away, a sell-out handled, what the week taught her, and the customers brought back.
   Products are made and packed before they sell; PrintAir supplies printed cups in bulk, never per order.
-  Veyron POS (counter) and Guma Kart (online) write to one customer record and one stock count.
+  Veyron POS (counter) and GumaKart (online) write to one customer record and one stock count.
   GumaChat is the one inbox, and its AI agent drafts the follow-ups that Liza approves before they go.
   It plays by itself while on screen (see useAutoplay); the rail and dots let visitors jump.
 
@@ -35,8 +35,8 @@ const STEPS = [
   { key: "chaos", label: "Today", bg: "#FCE4DF", title: "This is a normal day.", body: "Orders arrive by chat, payments by screenshot, riders by text. Stock runs out without warning, and who bought what lives in Liza's head.", headache: 100 },
   { key: "morning", label: "Morning", bg: "#E4EEF8", app: "GumaPulse", icon: ICON.pulse, title: "Start the day knowing.", body: "Before the shop opens, GumaPulse matches demand against stock and sends the briefing to GumaChat: today's orders, what will run out first, and which regulars have gone quiet.", rows: [["Briefing", "3 orders · 31 regulars quiet"]], pill: "Opening", headache: 88, stock: [120, 3, 18] },
   { key: "counter", label: "Counter", bg: "#E9E6F7", app: "Veyron POS", icon: ICON.veyron, title: "Counter or online, one count.", body: "A walk-in pays at the stall. Veyron POS rings it up, takes it off the stock count and saves the sale to her customer card by phone number.", rows: [["Sale", "Walk-in ₱130 · card saved"]], pill: "Counter open", headache: 76, stock: [112, 2.8, 12] },
-  { key: "gumaads", label: "Promote", bg: "#FFF0D4", app: "GumaAds", icon: ICON.ads, title: "One prompt, a payday ad.", body: "“Buy 2, payday weekend” becomes a short video for Facebook and TikTok, made from the menu already in Guma Kart. It brings in new customers.", rows: [["Ad", "Payday promo posted"]], pill: "Promo live", headache: 66, stock: [112, 2.8, 12] },
-  { key: "order", label: "Ordered", bg: "#DDF0EC", app: "Guma Kart", icon: ICON.kart, also: ["GumaPay", ICON.pay], title: "Ana orders, and pays.", body: "Ana orders from the ad. She has bought six times, so Guma Kart already knows her usual: wintermelon, less sugar. GumaPay matches her GCash payment to the order.", rows: [["Order", "Ana's usual ×2"], ["Paid", "₱240 GCash · matched", "GumaPay", ICON.pay]], pill: "Paid", headache: 54, stock: [110, 2.7, 10] },
+  { key: "gumaads", label: "Promote", bg: "#FFF0D4", app: "GumaAds", icon: ICON.ads, title: "One prompt, a payday ad.", body: "“Buy 2, payday weekend” becomes a short video for Facebook and TikTok, made from the menu already in GumaKart. It brings in new customers.", rows: [["Ad", "Payday promo posted"]], pill: "Promo live", headache: 66, stock: [112, 2.8, 12] },
+  { key: "order", label: "Ordered", bg: "#DDF0EC", app: "GumaKart", icon: ICON.kart, also: ["GumaPay", ICON.pay], title: "Ana orders, and pays.", body: "Ana orders from the ad. She has bought six times, so GumaKart already knows her usual: wintermelon, less sugar. GumaPay matches her GCash payment to the order.", rows: [["Order", "Ana's usual ×2"], ["Paid", "₱240 GCash · matched", "GumaPay", ICON.pay]], pill: "Paid", headache: 54, stock: [110, 2.7, 10] },
   { key: "bayango", label: "Delivered", bg: "#E6F2D6", app: "BayanGo", icon: ICON.bayango, title: "Out the door right away.", body: "It is already made and sealed, so it goes straight out. The rider's “Saan po pick-up?” lands in GumaChat, not in another app, and Ana watches it come down the road.", rows: [["Delivery", "Rider booked · Porac"]], pill: "On the way", headache: 42, stock: [110, 2.7, 10] },
   { key: "soldout", label: "Sold out", bg: "#FBE3EE", app: "Veyron POS", icon: ICON.veyron, also: ["PrintAir", ICON.printair], title: "Sold out, nobody let down.", body: "Wintermelon runs out at 3 pm. Veyron hides it from the shop so nobody orders what Liza cannot make, and 9 customers tap “notify me”. Printed cups are low too, so she reorders 500 in bulk on PrintAir.", rows: [["Stock", "Wintermelon sold out · 9 waiting"], ["Supplies", "500 printed cups ordered", "PrintAir", ICON.printair]], pill: "Sold out", headache: 30, stock: [24, 1.6, 0] },
   { key: "learn", label: "Learn", bg: "#D9F1EE", app: "GumaPulse", icon: ICON.pulse, title: "See what worked.", body: "The payday ad brought in 38 orders. GumaPulse sees wintermelon sold out by 3 pm three days running and lines up a bigger order with her supplier for Liza to approve. And 31 regulars have not ordered in two weeks.", rows: [["Supply", "Bigger wintermelon order, to approve"]], pill: "Week review", headache: 18, stock: [24, 1.6, 0] },
@@ -48,7 +48,7 @@ const DELIVERY = STEPS.findIndex((s) => s.key === "bayango");
 const RECONNECT = STEPS.findIndex((s) => s.key === "reconnect");
 /* The finale: one tile per app, in the order the money comes in over a cycle. */
 const REVENUE = [
-  ["Store plan", "Guma Kart", ICON.kart], ["POS plan", "Veyron POS", ICON.veyron], ["Payment fee", "GumaPay", ICON.pay],
+  ["Store plan", "GumaKart", ICON.kart], ["POS plan", "Veyron POS", ICON.veyron], ["Payment fee", "GumaPay", ICON.pay],
   ["Delivery fee", "BayanGo", ICON.bayango], ["Supply orders", "PrintAir", ICON.printair], ["Ads plan", "GumaAds", ICON.ads],
   ["Chat + insights", "GumaChat", ICON.chat],
 ].map(([label, app, icon]) => ({ label, app, icon }));
@@ -379,7 +379,7 @@ function Finale({ reduce }) {
           See the investor case <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
         </Link>
         <a href="https://kart.guma.one" target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 font-semibold text-white underline decoration-sun decoration-2 underline-offset-[6px]">
-          Try Guma Kart, it is live <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span>
+          Try GumaKart, it is live <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span>
         </a>
       </div>
     </div>

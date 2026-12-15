@@ -22,8 +22,8 @@ const TIERS = [
     ring: "ring-brand", dot: "bg-brand", tagInk: "text-brand", indent: "lg:ml-10",
   },
   {
-    key: "som", tag: "SOM · 36-month target", amount: "₱18M", Icon: Store,
-    basis: <><b className="text-night">1,000+ active merchants</b>, starting in Central Luzon (139,912 MSMEs).</>,
+    key: "som", tag: "SOM · first share", amount: "₱18M", Icon: Store,
+    basis: <><b className="text-night">1,000+ active merchants</b>, an illustrative first share of Central Luzon (139,912 MSMEs).</>,
     profit: "≈ ₱11.7M gross profit.",
     ring: "ring-sun-2", dot: "bg-sun-2", tagInk: "text-leaf", indent: "lg:ml-20",
   },
@@ -75,7 +75,7 @@ export default function MarketFunnel() {
       </div>
 
       <p className="mt-8 t-small text-slate2 max-w-[70ch]">
-        Illustrative, not a forecast. The revenue per merchant, the 65% gross margin and the 1,000-merchant target are planning assumptions, not results.
+        Illustrative, not a forecast. The revenue per merchant, the 65% gross margin and the 1,000-merchant share are planning assumptions, not results.
         Every market is priced at the Philippine rate; real prices will differ by country, and many of Indonesia's businesses are ultra-micro.
         Sources: <a href="https://asean.org/our-communities/economic-community/resilient-and-inclusive-asean/development-of-micro-small-and-medium-enterprises-in-asean-msme/" target="_blank" rel="noopener" className="underline underline-offset-4">ASEAN Secretariat</a> (about 70 million);{" "}
         <a href={DTI_URL} target="_blank" rel="noopener" className="underline underline-offset-4">DTI 2022 MSME Statistics</a> (Philippines, Central Luzon).

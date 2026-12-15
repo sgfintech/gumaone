@@ -24,10 +24,10 @@ const AI_POINTS = [
 const BUILT_FOR_ART = ["taglish", "rider", "chat"];
 
 const HOW_STEPS = [
-  ["gumachat", "Nagme-message sa iyo ang customer. Na-de-detect ang intent. Nagagawa ang order."],
-  ["gumapay", "Naka-match at verified ang bayad (GCash / Maya / QR Ph)."],
-  ["bayango", "Naka-book at naka-track ang rider."],
-  ["gumakart", "Naka-record ang lahat. Nananatili ang customer sa system mo para sa susunod na order."],
+  ["gumachat", "Gawing GumaKart order ang “HM po?”. Gumagawa ang GumaChat ng reply sa Taglish gamit ang totoong presyo mo sa Messenger o Instagram, at inilalagay ang itemized na order sa GumaKart para i-approve mo."],
+  ["gumapay", "Mabayaran sa loob mismo ng order. Nagpapadala ang GumaKart ng one-tap checkout link sa chat, at ginagawa ang GumaPay para i-match ang bayad sa GCash, Maya o QR Ph sa order at markahan itong Paid."],
+  ["bayango", "Ipasa sa rider ang bayad na order. Nagbu-book ang BayanGo ng local rider at nasusundan ng buyer mo ang delivery hanggang pinto. Susunod na ang pag-book direkta mula sa GumaKart order."],
+  ["gumakart", "Napupunta sa iisang record ang bawat benta. Nag-a-update sa GumaKart ang benta, ang stock at ang history ng customer, handa para sa susunod na order."],
 ];
 
 /* A tool card: live tools open their app; the rest go to their seller page or product page. */
@@ -84,12 +84,12 @@ export default function Sellers() {
       <section data-testid="hero" className="relative overflow-hidden bg-white py-8 lg:py-12">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
           <div className="lg:col-span-6">
-            <p className="font-spartan font-bold text-sunink">GUMA OS para sa Philippine social sellers</p>
+            <p className="font-spartan font-bold text-sunink">GUMA OS · BY GUMA ONE</p>
             <h1 className="mt-4 t-display lg:!text-[clamp(2.75rem,1.2rem+3vw,4.25rem)] max-w-[20ch]">{H.headline}</h1>
             <p className="mt-6 t-lead text-slate2 max-w-[56ch]">{H.sub}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <SellerButton href="https://kart.guma.one">Simulan sa GumaKart nang libre</SellerButton>
-              <SellerButton href="#loop" quiet>Paano gumagana</SellerButton>
+              <SellerButton href="https://kart.guma.one">Simulan nang Libre sa GumaKart</SellerButton>
+              <SellerButton href="#loop" quiet>Tingnan Kung Paano Gumagana</SellerButton>
             </div>
             <HeroTrustStrip />
           </div>
@@ -159,7 +159,7 @@ export default function Sellers() {
         </div>
       </section>
 
-      <Section id="loop" title="Mula chat hanggang doorstep sa isang flow">
+      <Section id="loop" title="Mula “HM po?” hanggang doorstep, nang hindi umaalis sa GumaKart.">
         <ol className="mt-10 grid gap-3 md:grid-cols-2">
           {HOW_STEPS.map(([k, body], index) => {
             const p = productByKey[k];
@@ -178,11 +178,11 @@ export default function Sellers() {
           })}
         </ol>
         <p className="mt-8 max-w-[60ch] text-slate2">
-          Ikaw pa rin ang boss. Tinatanggal lang ng system ang friction.
+          Sumasali sa GumaKart account at customer record mo ang bawat GUMA OS module habang nagiging available ito. Ikaw pa rin ang boss.
         </p>
       </Section>
 
-      <Section tone="tone" title="Simulan nang libre. Magdagdag ng tools kapag sulit na.">
+      <Section tone="tone" title="Magsimula sa GumaKart. I-on ang built-in modules habang lumalaki ka.">
         <div className="-mx-6 mt-10 flex snap-x gap-3 overflow-x-auto px-6 pb-2 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">
           <SellerArtTile className="w-[168px] shrink-0 snap-start sm:w-auto" scene="packing" label="Packaging" />
           <SellerArtTile className="w-[168px] shrink-0 snap-start sm:w-auto" scene="counter" label="Counter" />

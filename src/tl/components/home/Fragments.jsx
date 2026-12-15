@@ -23,7 +23,7 @@ function Head({ icon: Icon, app, tint = "bg-sun" }) {
 export function KartCheckout({ className = "" }) {
   return (
     <div data-ui className={`ui-card p-4 w-[232px] ${className}`}>
-      <Head icon={ShoppingBag} app="Guma Kart" />
+      <Head icon={ShoppingBag} app="GumaKart" />
       <p className="mt-3 text-[13px] text-slate2">Aling Nena’s Store · order #1042</p>
       <div className="mt-2 space-y-1 text-[14px] text-night">
         <div className="flex justify-between"><span>Longganisa, 1 kg</span><span>₱320</span></div>
@@ -132,7 +132,7 @@ export function AgentPanel() {
 
 export function LedgerPanel() {
   const rows = [
-    ["Guma Kart order #1042", "GCash", "+₱500.00"],
+    ["GumaKart order #1042", "GCash", "+₱500.00"],
     ["Kuya Eddie booking", "Maya", "+₱1,200.00"],
     ["Veyron POS sale", "Cash", "+₱86.00"],
     ["Payout · BPI", "Bank", "−₱5,000.00"],
@@ -159,7 +159,7 @@ export function LedgerPanel() {
 
 export function RoutePanel() {
   const stops = [
-    ["Pickup · Guma Kart seller", "San Fernando", true],
+    ["Pickup · GumaKart seller", "San Fernando", true],
     ["Drop · Kuya Eddie padala", "Porac", true],
     ["Drop · Seafoods GO order", "Angeles City", false],
   ];
@@ -187,7 +187,7 @@ export function DossierPanel() {
     ["Facebook page", "Active, 2.1k followers"],
     ["Website", "None"],
     ["Online ordering", "Messenger only"],
-    ["Best fit", "GUMAweb + Guma Kart"],
+    ["Best fit", "GUMAweb + GumaKart"],
   ];
   return (
     <div data-ui className="ui-card p-5 w-full max-w-[460px]">
@@ -210,7 +210,7 @@ export function DossierPanel() {
   );
 }
 
-/* A phone running a Messenger sale through Guma Kart: the whole engine in one chat. */
+/* A phone running a Messenger sale through GumaKart: the whole engine in one chat. */
 export function PhoneSale({ className = "" }) {
   const reduce = useReducedMotion();
   const msgs = [
@@ -227,7 +227,7 @@ export function PhoneSale({ className = "" }) {
           <span className="w-8 h-8 rounded-full bg-sunink text-white text-[13px] font-semibold flex items-center justify-center">AN</span>
           <span>
             <span className="block text-[13px] font-semibold text-night">Aling Nena’s Store</span>
-            <span className="block text-[13px] text-leaf">Guma Kart · online</span>
+            <span className="block text-[13px] text-leaf">GumaKart · online</span>
           </span>
         </div>
         <div className="flex-1 px-3 py-3 space-y-2">

@@ -20,8 +20,8 @@ export const SELLER_TOOLS = {
     key: "gumakart",
     badge: "Bahagi ng GUMA OS · Para sa Philippine social sellers",
     headline: "Gawing order ang Facebook comments at Messenger chats.",
-    sub: "Tigilan na ang mano-manong pagsagot sa “HM?” ng 2 AM. Ginagawang order ng Guma Kart ang isang chat gamit ang checkout link, kaya makikita ng buyer ang presyo, makakabayad at makakapagbigay ng address nang isang beses lang.",
-    cta: { label: "Buksan ang Guma Kart, libre", href: "https://kart.guma.one" },
+    sub: "Tigilan na ang mano-manong pagsagot sa “HM?” ng 2 AM. Ginagawang order ng GumaKart ang isang chat gamit ang checkout link, kaya makikita ng buyer ang presyo, makakabayad at makakapagbigay ng address nang isang beses lang.",
+    cta: { label: "Buksan ang GumaKart, libre", href: "https://kart.guma.one" },
     small: { text: "Libreng simulan · No coding · Gumagana sa phone mo" },
     problemTitle: "Ang pagbebenta sa social media ay hindi dapat maging 24-hour typing job.",
     problems: [
@@ -29,7 +29,7 @@ export const SELLER_TOOLS = {
       ["Gulo ng screenshots", "Ang pag-check ng GCash receipts at pag-copy ng address sa delivery apps ang kumakain ng gabi mo."],
       ["Hindi mo pag-aari ang customers mo", "Kapag na-suspend ang Facebook page mo, kasama nang nawawala ang customer list mo."],
     ],
-    featuresTitle: "Ano ang ginagawa ng Guma Kart",
+    featuresTitle: "Ano ang ginagawa ng GumaKart",
     features: [
       ["Checkout link sa bawat order", "Presyo, variants, address at bayad sa isang link.", "live"],
       ["Naka-save ang customer list mo", "Naka-save ang bawat buyer sa customer record mo, para hindi mawala ang payday regulars sa scroll.", "coming"],
@@ -37,9 +37,9 @@ export const SELLER_TOOLS = {
       ["Bayad na naka-match ng GumaPay", "Bawat bayad, naka-match sa order nito sa pamamagitan ng licensed partners.", "coming"],
       ["One-tap rider booking kasama ang BayanGo", "I-book ang rider straight mula sa bayad nang order.", "coming"],
     ],
-    steps: ["Ilagay ang mga produkto mo.", "I-share ang Guma Kart link mo sa bio, posts o live.", "Makatanggap ng notification sa bawat order, i-pack at ipadala."],
+    steps: ["Ilagay ang mga produkto mo.", "I-share ang GumaKart link mo sa bio, posts o live.", "Makatanggap ng notification sa bawat order, i-pack at ipadala."],
     note: "Ipapublish ang pricing kapag na-set na base sa pilot results.",
-    closing: { title: "Handa ka na sa susunod na payday rush?", label: "Buksan ang Guma Kart, libre", href: "https://kart.guma.one" },
+    closing: { title: "Handa ka na sa susunod na payday rush?", label: "Buksan ang GumaKart, libre", href: "https://kart.guma.one" },
   },
   printair: {
     key: "printair",
@@ -83,7 +83,7 @@ export const SELLER_TOOLS = {
       ["Updates sa buyer", "SMS o Messenger kapag na-assign na ang rider at papunta na.", "coming"],
       ["Mas mabilis na COD remittance", "Sa pamamagitan ng licensed partner; hindi hinahawakan ng GUMA ang pera ng customer.", "coming"],
       ["Multi-drop routes", "Ilang delivery na pinagsama sa isang biyahe.", "coming"],
-      ["Booking mula sa Guma Kart order", "Address, pin at notes na automatic nang nakalagay.", "coming"],
+      ["Booking mula sa GumaKart order", "Address, pin at notes na automatic nang nakalagay.", "coming"],
     ],
     extra: { title: "Mga delivery mode", items: ["Same-day local delivery", "Provincial relay (coming)"] },
     steps: ["Ilagay ang pickup at drop-off.", "May local rider na mabo-book.", "Sinusundan ng buyer mo ang delivery hanggang pinto."],
@@ -150,7 +150,7 @@ export const SELLER_TOOLS = {
       ["Isang inbox", "Chats ng customer, rider at supplier sa isang lugar.", "mvp"],
       ["Drafted replies sa Taglish", "Mula sa catalogue at FAQs mo, para i-approve mo.", "mvp"],
       ["Follow-ups na nagpapabalik ng regulars", "“Back in stock,” payday promos at “we miss you,” para lang sa mga customer na nag-opt in.", "coming"],
-      ["Nagbababa ng Guma Kart checkout link", "Kapag ready na ang buyer.", "coming"],
+      ["Nagbababa ng GumaKart checkout link", "Kapag ready na ang buyer.", "coming"],
     ],
     steps: ["I-connect ang chats mo.", "Hayaang mag-draft ang agent ng replies at follow-ups.", "I-approve, ipadala at panoorin ang pagdating ng replies."],
     closing: { title: "Huwag hayaang maghintay ang buyer.", label: "Magtanong tungkol sa GumaChat", href: "mailto:info@sggwebs.com?subject=GumaChat" },
@@ -159,8 +159,8 @@ export const SELLER_TOOLS = {
 
 /* The seller homepage (section 9 of the copy doc). */
 export const SELLER_HOME = {
-  headline: "Isang sistema na nagpapatakbo ng buong negosyo mo, mula chat hanggang doorstep.",
-  sub: "Ituloy lang ang pagbebenta sa Messenger, Facebook at TikTok. Ginagawang order ng GUMA OS ang conversations, nima-match ang payments, kino-coordinate ang delivery, at inaayos ang lahat sa isang lugar, para makapag-focus ka sa pagbebenta sa halip na mag-juggle ng apps.",
+  headline: "Magbenta sa chat, mabayaran at mag-ship, lahat mula sa GumaKart.",
+  sub: "Ituloy lang ang pagbebenta sa Messenger, Facebook at TikTok. Magsimula nang libre sa GumaKart, ang storefront at order command center mo, at i-on ang built-in modules kapag kailangan mo: GumaChat para sa Taglish na replies, GumaPay para sa payment links at BayanGo para sa local riders.",
   small: { text: "Gawa sa Pampanga · Para sa GCash, Maya at local delivery" },
   problems: [
     ["Missed chats = lost sales", "Masyadong matagal maghintay ang buyer, tapos sa kabilang shop na bibili. Nawawala ang sale habang natutulog ka."],

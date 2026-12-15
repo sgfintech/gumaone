@@ -50,12 +50,12 @@ export default function Pricing() {
     <PageShell>
       <section className="bg-white">
         <div className="max-w-7xl mx-auto px-6 pt-16 md:pt-24 pb-8">
-          <p className="font-spartan font-bold text-sunink">Pricing</p>
-          <h1 className="mt-3 t-display max-w-[18ch]">Start free. Add tools when they earn their keep.</h1>
+          <p className="font-spartan font-bold text-sunink">Simple, modular pricing</p>
+          <h1 className="mt-3 t-display max-w-[18ch]">Start free in GumaKart. Pay only for the modules you turn on.</h1>
           <p className="mt-6 t-lead text-slate2 max-w-[56ch]">
-            Begin with GumaKart at no cost. Paid tools are priced with pilot merchants, and a
-            plan will show its price before it is activated, so there is no surprise number on
-            your bill.
+            Begin with your GumaKart storefront and order dashboard at no cost. Built-in modules
+            are priced with pilot merchants, and each one shows its price before you turn it on,
+            so there is no surprise number on your bill.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
             <SellerButton href="https://kart.guma.one">Start with GumaKart, free</SellerButton>
@@ -66,13 +66,13 @@ export default function Pricing() {
         </div>
       </section>
 
-      <Section id="plans" title="What you pay today." lead="One free starting point, and transparent stages for everything that comes after it.">
+      <Section id="plans" title="What you pay today." lead="One free home in GumaKart, and modules you turn on when they earn their keep.">
         <div className="mt-10 grid gap-4 lg:grid-cols-3">
           <Card
             label="Start here"
             title="GumaKart"
             price="Free to start"
-            body="Sell online through the chat apps your customers already use."
+            body="Your GumaKart storefront, order list and customer list, in one place."
             points={FREE_POINTS}
             action={<SellerButton href="https://kart.guma.one">Start free</SellerButton>}
           />
@@ -80,7 +80,7 @@ export default function Pricing() {
             label="Coming next"
             title="Paid tools"
             price="Priced with the pilot"
-            body="Payments, print, delivery and the add-ons join when their pricing is set from real pilot results."
+            body="Built-in modules inside GumaKart, from GumaPay payment matching to PrintAir and BayanGo, join when their pricing is set from real pilot results."
             points={PAID_POINTS}
             action={
               <Link to="/apps" className="inline-flex items-center gap-1.5 font-semibold text-sunink hover:text-night">
@@ -136,9 +136,9 @@ export default function Pricing() {
       <Section title="Questions.">
         <div className="mt-8 max-w-3xl divide-y divide-tone-3 rounded-[24px] bg-white ring-1 ring-tone-3">
           {[
-            ["Is GumaKart really free to start?", "Yes. Start with GumaKart without paying for a plan. Paid tools are separate, optional and priced before they are activated."],
-            ["When will prices be published?", "After the pilot results are in. The number will be published before a paid plan starts, not after a merchant has already committed."],
-            ["Will I be charged automatically?", "A paid plan will show its price before it is activated. If you are not using a paid tool, there is nothing to charge."],
+            ["Is GumaKart really free to start?", "Yes. Launch your GumaKart storefront, take orders from Messenger, Facebook or TikTok through your checkout link, and keep your customer list without paying for a plan. Paid modules are optional and show their price before you turn them on."],
+            ["Do I need to log into eight different apps?", "No. GumaKart is your one home screen, and GumaChat, GumaPay, BayanGo and the other modules are being built to open inside it under one GUMA OS account. Until that single account is finished, a few modules still have their own sign-in."],
+            ["How do GumaChat, GumaPay and BayanGo work together?", "They are built around the same GumaKart order. GumaChat turns the chat into an order in GumaKart, GumaPay matches the payment and marks it Paid, and BayanGo books the rider and updates delivery on that same order. GumaChat and GumaPay are in the MVP stage, and booking a rider straight from the order is coming next."],
           ].map(([question, answer]) => (
             <details key={question} className="group px-6 py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-night">

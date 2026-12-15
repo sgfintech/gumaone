@@ -54,11 +54,34 @@ in order (`01-pricing-monthly.png` ...). Numbers carry on across runs, so the ne
 file has the highest number. Open them with the Read tool and look.
 
 Check every public route at once (full-page screenshot, HTTP status, h1, and the count
-of new console errors per page):
+of new console errors per page). `tour all` adds one `/apps/:key`, `/sellers/:key` and
+`/waitlist/:key` page plus a bad path, which must show h1 `404`:
 
 ```bash
-echo tour | node .claude/skills/run-gumaone/driver.mjs
+echo "tour all" | node .claude/skills/run-gumaone/driver.mjs
 ```
+
+Submit a form. This is the GumaPay waitlist: first empty (3 fields flagged), then
+filled. With no Base44 app ID it falls back to a `mailto:` link and shows a status note:
+
+```bash
+node .claude/skills/run-gumaone/driver.mjs <<'EOF'
+nav /waitlist/gumapay
+click text=Save my place
+count [aria-invalid=true]
+fill input[autocomplete=name] Test Seller
+fill input[type=email] test@example.com
+click input[type=checkbox]
+click text=Save my place
+wait 800
+text [role=status]
+el-shot form waitlist-mailed
+errors
+EOF
+```
+
+Expected: `3`, then `Your email app should have opened...`, then one
+`requestfailed: mailto:info@sggwebs.com?... net::ERR_ABORTED` line (see Gotchas).
 
 Options: `--url http://127.0.0.1:4173` (another server), `--mobile` (start as
 iPhone 13), `--out DIR` (screenshot folder). Type `help` for the full list.
@@ -71,7 +94,7 @@ iPhone 13), `--out DIR` (screenshot folder). Type `help` for the full list.
 | `text [sel]` / `count <sel>` / `eval <js>` | read the DOM |
 | `shot [name]` / `fullshot [name]` / `el-shot <sel> [name]` | viewport, full page (scrolls first so sections appear), one element |
 | `mobile` / `desktop` | switch to iPhone 13 or 1440x900 (new context, fresh page) |
-| `tour` | all 12 public routes |
+| `tour [all]` | the 12 main routes; `all` adds the per-product routes and a 404 |
 | `errors` | print and clear console errors, page errors and failed requests |
 
 For step-by-step debugging, run it under tmux and send one command at a time:
@@ -117,7 +140,8 @@ The container config reuses `playwright.config.ts` but runs Chromium only, on th
 system browser, with video and trace off. It builds and starts the preview server on
 port 4173 itself (or reuses one already running). Takes about 3 minutes.
 
-As of Dec 15, 2026: **6 pass, 15 fail** on `main`. The failures are stale tests, not a
+As of Dec 15, 2026: **6 pass, 15 fail** on `main` (confirmed again in a second fresh
+container; 2.5 min). The failures are stale tests, not a
 broken container. They expect older homepage copy (for example the hero
 `From chat to customer doorstep.`), old sections, and old visual snapshots, and axe
 flags contrast on the small GCash/Maya badges. Two tests time out after 90 s on
@@ -147,7 +171,13 @@ the Base44 CLI and a login; it was not used here and isn't needed for the public
   `wait 1500` first.
 - **The Monthly/Annual toggle defaults to Annual.** Growth shows `₱719`, Pro `₱1,999`.
   Monthly shows `₱899` and `₱2,499`.
-- **Every page has the same `<title>`.** Use `text h1` to confirm which route rendered.
+- **Most pages share one `<title>`.** Only About and the waitlist pages set their own.
+  Use `text h1` to confirm which route rendered.
+- **Forms never reach a backend locally.** `WaitlistForm` and `InquiryForm` save to
+  Base44 only when `VITE_BASE44_APP_ID` is set; otherwise they open a `mailto:` URL.
+  Headless Chromium can't open it, so `errors` reports `requestfailed: mailto:...
+  net::ERR_ABORTED`. That line means the submit worked; its body is what the form sent.
+- **`text <sel>` prints the first match only.** Use `count` or `eval` for lists.
 - **Unknown routes return HTTP 200** (SPA fallback) and render `PageNotFound`. Check
   the h1, not the status.
 

@@ -45,6 +45,9 @@ async function newContext(mobile) {
 await newContext(args.includes('--mobile'));
 
 const ROUTES = ['/', '/pricing', '/faq', '/about', '/ecosystem', '/investors', '/partners', '/apps', '/signup', '/privacy-policy', '/terms-of-service', '/refund-policy'];
+// One sample of each per-product route (src/App.jsx: /apps/:key, /sellers/:key, /waitlist/:key)
+// plus a bad path, which should render PageNotFound with HTTP 200.
+const PRODUCT_ROUTES = ['/apps/gumapulse', '/sellers/gumachat', '/waitlist/gumapay', '/no-such-page'];
 // Continue numbering after files already in the folder so runs never overwrite each other.
 let shotN = readdirSync(SHOTS).filter(f => /^\d+-.*\.png$/.test(f)).length;
 const shotPath = (name) => path.join(SHOTS, `${String(++shotN).padStart(2, '0')}-${(name || 'shot').replace(/[^\w.-]+/g, '_')}.png`);
@@ -66,7 +69,8 @@ const HELP = `commands:
   fullshot [name]           full-page screenshot (forces lazy sections to render)
   el-shot <selector> [name] screenshot one element
   mobile | desktop          switch to iPhone 13 / 1440x900 (new context)
-  tour                      visit every public route, full-page shot + error count each
+  tour [all]                visit the 12 main routes (all: + one /apps, /sellers, /waitlist page and a 404),
+                            full-page shot + error count each
   errors                    print and clear collected console/page/request errors
   url                       print current URL and title
   quit`;
@@ -95,7 +99,7 @@ async function run(line) {
     case 'mobile': await newContext(true); return console.log('ok mobile (iPhone 13)');
     case 'desktop': await newContext(false); return console.log('ok desktop 1440x900');
     case 'tour':
-      for (const r of ROUTES) {
+      for (const r of arg === 'all' ? [...ROUTES, ...PRODUCT_ROUTES] : ROUTES) {
         const before = errors.length;
         const res = await page.goto(url(r), { waitUntil: 'networkidle' });
         const p = shotPath('tour' + (r === '/' ? '-home' : r));

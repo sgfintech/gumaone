@@ -3,7 +3,7 @@
   Copy rules: every promise is phrased as what the product is built to do; no launch
   dates, no sign-up counts, no countdowns, no invented perks or prices. The urgency is
   real and stated plainly: invitations go out in waitlist order, Central Luzon first,
-  and the seed round that builds these products is being prepared now.
+  and the pre-seed round that builds these products is being prepared now.
 */
 
 export const WAITLIST = {

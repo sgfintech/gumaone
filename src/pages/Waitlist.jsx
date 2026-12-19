@@ -198,7 +198,7 @@ export default function Waitlist() {
               <h2 className="t-head max-w-[16ch]">Back {p.name} before it ships.</h2>
               <p className="mt-6 t-lead text-haze max-w-[48ch]">{w.investor}</p>
               <p className="mt-5 text-haze max-w-[52ch]">
-                {p.name} is part of what the seed round builds. The round is being prepared now, and the investors who talk to us first see the plan while it can still take their advice.
+                {p.name} is part of what the pre-seed round builds. The round is being prepared now, and the investors who talk to us first see the plan while it can still take their advice.
               </p>
             </div>
             <div className="lg:col-span-5 flex flex-wrap items-center gap-x-8 gap-y-4 lg:justify-end">

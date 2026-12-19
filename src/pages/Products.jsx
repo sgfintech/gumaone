@@ -66,7 +66,7 @@ export default function Products() {
       </section>
 
       <Section id="core" eyebrow="The core loop" title="Sell, get paid, deliver."
-        lead="The three tools the seed round proves first. Together they take an order from a chat to the customer's door.">
+        lead="The three tools the pre-seed round proves first. Together they take an order from a chat to the customer's door.">
         <ul className="space-y-4 mt-10">{CORE_TOOLS.map((p) => <ProductCard key={p.key} p={p} />)}</ul>
       </Section>
 
@@ -81,7 +81,7 @@ export default function Products() {
       </Section>
 
       <Section id="upcoming" tone="tone" eyebrow="Upcoming concepts" title="Ideas for later, not part of the core."
-        lead="The team has explored other products. They are not part of the GUMA OS plan and are not what the seed round funds.">
+        lead="The team has explored other products. They are not part of the GUMA OS plan and are not what the pre-seed round funds.">
         <ul className="mt-8 flex flex-wrap gap-2">
           {UPCOMING_APPS.map((a) => (
             <li key={a.key}><Link to={`/apps/${a.key}`} className="inline-flex rounded-full bg-white px-4 py-2 t-small font-semibold text-slate2 hover:text-night">{a.name}</Link></li>

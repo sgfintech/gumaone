@@ -10,7 +10,7 @@ export default function InvestorBand() {
   const facts = [
     ["~70M", "small businesses across Southeast Asia"],
     [String(CORE_APPS.length), `core apps, ${live} live or in beta, ${UPCOMING_APPS.length} more in the works`],
-    ["₱5M", "seed round being explored"],
+    ["₱5M", "pre-seed round being explored"],
   ];
   return (
     <section id="investors" className="bg-white px-3 md:px-5 scroll-mt-24">

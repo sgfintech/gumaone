@@ -10,9 +10,10 @@ import { COMPANY, FOUNDER, PRODUCTS, CORE_TOOLS, ADDON_TOOLS, STATUS_TODAY, DTI_
 
 /*
   The investor landing page, in the order an investor asks the questions: proposition, problem, solution,
-  go-to-market, tools, model, why now, expansion, status, team, seed round, risks, contact.
-  Every number is cited public data, except the TAM/SAM/SOM revenue potential (labelled illustrative)
-  and the founder's 18-month targets (confirmed by him for publication).
+  go-to-market, tools, model, why now, expansion, status, team, pre-seed round, risks, contact.
+  GumaKart leads; the rest of GUMA OS is the expansion. Every number is cited public data, except the
+  TAM/SAM/SOM revenue potential (labelled illustrative) and the pre-seed targets, which match the
+  investor deck (1,000 merchants in 12 to 14 months; ₱1.8B a year in order value by year 3, base case).
   No traction, revenue, valuation, raise amount, instrument or terms are published: a public page must
   not read as an offer of securities. Those go to investors one to one.
 */
@@ -30,7 +31,7 @@ const MARKETS = [
 const NAV = [
   ["proposition", "Proposition"], ["market", "Problem"], ["why-now", "Why now"], ["building", "Solution"], ["gtm", "Go-to-market"],
   ["products", "Tools"], ["connect", "How they connect"], ["different", "Differentiation"], ["model", "Revenue model"],
-  ["expansion", "Expansion"], ["status", "Status"], ["team", "Team"], ["milestones", "Seed round"], ["risks", "Risks"], ["contact", "Contact"],
+  ["expansion", "Expansion"], ["status", "Status"], ["team", "Team"], ["milestones", "Pre-seed round"], ["risks", "Risks"], ["contact", "Contact"],
 ];
 
 /* The problem: the five tools a growing merchant stitches together every day. */
@@ -53,24 +54,25 @@ const PILLARS = [
 /* Go-to-market: disciplined sequencing, land and expand. */
 const PHASES = [
   ["1 · Land", "GumaKart", "Chat inquiries become checkout links and orders.", "Free entry, then paid plans", "live"],
-  ["2 · Monetize", "GumaPay", "No more screenshot checking: each payment matched to its order.", "Payment fees, through licensed partners", "mvp"],
+  ["2 · Monetize", "GumaPay", "No more screenshot checking: each payment matched to its order.", "Paid plans: payment checks are the reason to upgrade", "mvp"],
   ["3 · Fulfil", "BayanGo, then PrintAir", "Riders booked from the order; packaging reordered before it runs out.", "Delivery and print margins", "live"],
   ["4 · Grow", "Veyron POS, GumaPulse, GumaAds, GumaChat", "The counter, supply, marketing and follow-ups on the same system.", "Add-on plans and AI usage", "development"],
 ];
 
-/* Use of funds, by share of the round (founder's plan). */
+/* Use of funds, by share of the round. Same split as the investor deck (December 2026). */
 const FUNDS = [
-  [45, "Product and AI infrastructure", "Core system stability, GumaPay partner integrations and the AI agent workflows."],
-  [30, "Merchant acquisition and field go-to-market", "Onboarding in Central Luzon, merchant partnerships and targeted campaigns."],
-  [15, "Print and delivery network", "Onboarding regional print partners and rider fleets."],
-  [10, "Operations, legal and compliance", "Payments compliance readiness and a working capital reserve."],
+  [45, "Product and engineering", "The AI closer in Messenger and Instagram, payment checks and courier booking, and the core team."],
+  [25, "Merchant acquisition and community", "Pilot sellers onboarded in person, seller communities and the referral programme in Central Luzon."],
+  [12, "Infrastructure and AI", "Hosting, AI usage and the systems that keep every order traceable."],
+  [8, "Compliance and legal", "Payments compliance, data privacy and the company's legal set-up."],
+  [10, "Reserve", "A buffer for the unexpected."],
 ];
 
-/* 18-month targets from the founder's plan, confirmed by him for publication (11 Dec 2026). */
+/* Pre-seed targets. Same as the investor deck (December 2026). Targets, not results. */
 const TARGETS = [
-  ["5,000+", "active merchants across Central Luzon and Metro Manila"],
-  ["₱150M+", "annualised order value through GumaKart and GumaPay"],
-  ["Positive", "unit economics at the cohort level, from subscriptions plus transaction revenue"],
+  ["10", "pilot sellers running the full loop, chat to delivered order, in the first three months"],
+  ["1,000", "active merchants in 12 to 14 months, Central Luzon first"],
+  ["₱1.8B", "order value a year through GumaKart by year 3, base case"],
 ];
 
 const WHY_NOW = [
@@ -83,6 +85,7 @@ const WHY_NOW = [
 const COMPARE = [
   { alt: "Marketplaces (for example Shopee, Lazada)", gives: "Traffic and payments", gap: "The platform owns the customer relationship and sets the fees. No tools for the counter, print or local delivery." },
   { alt: "Global SaaS (for example Shopify, Square)", gives: "Strong single tools", gap: "Priced and built for larger businesses, one function at a time, with little provincial or Filipino-language fit." },
+  { alt: "Philippine chat-order tools (for example Page365, Take App)", gives: "Order capture and payment links inside the chat", gap: "Payments are still checked by screenshot or receipt upload, one at a time." },
   { alt: "Single-purpose local apps (POS, delivery, print)", gives: "One job done well", gap: "Each needs its own sign-up and data entry. Nothing connects them." },
   { alt: "Do it yourself (chat, personal e-wallet, notebook)", gives: "Free and familiar", gap: "Everything is retyped, nothing is tracked and growth stalls at what the owner can remember." },
 ];
@@ -96,8 +99,9 @@ const EDGES = [
 
 const REVENUE = [
   ["Free entry", "Basic store, quotes.", "Acquisition. Brings merchants in at no cost.", "Planned"],
-  ["Software subscriptions", "Premium store tools, GumaAds and GumaPulse plans.", "Recurring revenue that grows with each product adopted.", "Proposed"],
-  ["Transaction fees", "A small share of orders, print jobs, deliveries and payments processed through GumaPay's licensed partners.", "Revenue that grows with merchant sales volume.", "Proposed"],
+  ["Paid plans", "Automatic payment checks and courier booking first; helper accounts and higher volume for busier shops.", "Recurring revenue, priced against hours saved and payments not missed.", "Proposed"],
+  ["Online-payment fee", "A small fee on online-paid orders on the free plan only; paid plans pay none. Cash on delivery and direct e-wallet payments are never charged.", "Revenue that grows with sales, without a cut of every order.", "Proposed"],
+  ["Delivery and print margins", "A margin on BayanGo deliveries and PrintAir print jobs booked from the order.", "The upside case: revenue on every parcel, not only every seller.", "Proposed"],
   ["Usage-based AI", "Credits for AI video ads, posts and automation above a plan's allowance.", "High-margin usage revenue.", "Proposed"],
   ["Services and partners", "Setup and onboarding; payment and remittance revenue only through licensed partners.", "Higher-touch and partner revenue.", "Proposed"],
 ];
@@ -109,19 +113,20 @@ const EXPANSION = [
 ];
 
 const MILESTONES = [
-  ["Prove the first business loop", "Pilot merchants in Central Luzon sell, get paid and deliver through GUMA products, with real transactions."],
-  ["Connect the first two products", "One GUMA account and one customer record shared by two products, starting with GumaKart."],
-  ["Report the numbers that matter", "Active merchants, products per merchant, order volume, repeat purchases and contribution margin."],
+  ["Months 1 to 3: prove the loop", "Ten pilot sellers in Central Luzon take real orders from chat to delivered, and we report orders closed, time to the first paid order and the share that needed no manual fix."],
+  ["Months 4 to 9: turn on revenue", "The paid plan opens, the AI closer goes live in Messenger and Instagram, and the referral programme takes GumaKart from 150 to 500 merchants."],
+  ["Months 10 to 12: 1,000 merchants", "One thousand active merchants, with paid-plan conversion, retention and revenue per merchant reported from real cohorts."],
 ];
 
 const RISKS = [
-  ["Focus", "Eight tools is a lot for an early team.", "Prove one loop with two or three tools first; the rest follow evidence."],
+  ["Focus", "Eight tools is a lot for an early team.", "This round funds one loop in GumaKart: chat to paid, delivered order. The other tools follow evidence."],
+  ["Revenue model", "Most social sellers take cash on delivery or direct e-wallet payments, which carry no fee.", "Revenue comes from paid plans, not a cut of every order. The price is tested with pilot sellers before billing opens, and the paid plan is sold on what it saves: payment checks and courier booking."],
   ["Regulation", "Payments, stored value and remittance are regulated.", "GUMA will offer these only through licensed partners and claims no regulatory approval it does not hold."],
   ["Trust in payments", "GumaPay is in the MVP stage; merchants may hesitate to change how they get paid.", "Merchants keep paying into GCash and Maya directly; GumaPay only matches payments to orders, so there is nothing new to trust with the money."],
   ["Support load", "Provincial micro-businesses need hands-on onboarding.", "Guided onboarding in GumaKart, GumaChat's agents for routine questions, and local onboarding partners."],
   ["Data and consent", "Customer messages and purchase history are personal data.", "Follow-ups only to customers who opted in, owner approval before sending, and export and deletion as product features."],
   ["Competition", "Large platforms could copy single features.", "Compete on the connected ecosystem and provincial reach, not on one feature."],
-  ["Key person", "Execution depends heavily on the founder today.", "Seed funding builds the core team and documented processes."],
+  ["Key person", "Execution depends heavily on the founder today.", "Pre-seed funding hires the first two roles and documents the processes."],
 ];
 
 function Proposition() {
@@ -129,12 +134,12 @@ function Proposition() {
     <section id="proposition" className="bg-night text-white scroll-mt-40">
       <div className="max-w-7xl mx-auto px-6 pt-16 md:pt-24 pb-16 md:pb-20 grid lg:grid-cols-12 gap-12 items-end">
         <Stagger className="lg:col-span-7">
-          <Item as="p" className="font-spartan font-bold text-sun-2">GUMA ONE · SEED THESIS & ARCHITECTURE</Item>
+          <Item as="p" className="font-spartan font-bold text-sun-2">GUMA ONE · PRE-SEED THESIS</Item>
           <Item as="h1" className="mt-4 t-display lg:!text-[clamp(2.5rem,1.4rem+2.6vw,3.75rem)] max-w-[20ch]">
-            The vertical operating system for Southeast Asia’s social commerce economy.
+            Turn every chat into a paid, delivered order.
           </Item>
           <Item as="p" className="mt-6 t-lead text-haze max-w-[52ch]">
-            Guma One builds GUMA OS, a hub-and-spoke commerce platform anchored by GumaKart. Merchants start free in GumaKart, then add AI chat, payment and delivery modules in the same dashboard, all designed around one GUMA account and one customer record. The Philippines' 1.1 million MSMEs come first.
+            GumaKart gives the Philippines' social sellers one shop link that answers the buyer, checks that the payment really arrived and books the rider. It is the front door of GUMA OS, Guma One's platform for small businesses, and the loop this round proves first, starting in Central Luzon.
           </Item>
           <Item className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
             <PrimaryLink href="#contact" onDark>Request the investor brief</PrimaryLink>
@@ -145,8 +150,8 @@ function Proposition() {
           {[
             ["Category", COMPANY.category],
             ["First market", `Philippine MSMEs, ${COMPANY.beachhead} first`],
-            ["Intelligent tools", `${PRODUCTS.length} in total: ${["live", "mvp", "development"].map((s) => [PRODUCTS.filter((p) => p.stage === s).length, s]).filter(([n]) => n).map(([n, s]) => `${n} ${s === "mvp" ? "in MVP stage" : s === "live" ? "live" : "in development"}`).join(", ")}`],
-            ["Stage", "Preparing a seed round"],
+            ["Lead product", "GumaKart, live at kart.guma.one"],
+            ["Stage", `Preparing a pre-seed round. ${PRODUCTS.length} GUMA OS tools: ${["live", "mvp", "development"].map((s) => [PRODUCTS.filter((p) => p.stage === s).length, s]).filter(([n]) => n).map(([n, s]) => `${n} ${s === "mvp" ? "in MVP stage" : s === "live" ? "live" : "in development"}`).join(", ")}`],
           ].map(([k, v]) => (
             <div key={k} className="bg-night-2 p-5">
               <dt className="t-small text-haze">{k}</dt>
@@ -175,7 +180,7 @@ function PageNav() {
 const LAYERS = [
   ["The wedge", "GumaKart", "A free storefront and order ledger that fixes social-selling chaos and holds the merchant's products, buyers and orders from day one."],
   ["The infrastructure", "GUMA OS", "The shared identity and data layer every module is being built on, so a merchant keeps one account and one record instead of stitching tools together."],
-  ["The expansion", "modules inside GumaKart", "GumaChat subscriptions, GumaPay payment fees and BayanGo delivery margins, each new revenue from a merchant already acquired. Veyron POS sits alongside for shops that also sell at a counter."],
+  ["The expansion", "modules inside GumaKart", "Paid plans for payment checks (GumaPay) and courier booking, then BayanGo delivery margins and the AI closer (GumaChat), each new revenue from a merchant already acquired. Veyron POS sits alongside for shops that also sell at a counter."],
 ];
 
 export default function Investors() {
@@ -231,7 +236,7 @@ export default function Investors() {
         </div>
       </Section>
 
-      <Section id="building" eyebrow="The solution" title="A wedge-and-expand ecosystem built for ARPU growth."
+      <Section id="building" eyebrow="The solution" title="One loop first. Every module earns more from the same seller."
         lead="Three layers. The owner approves anything important.">
         <dl className="mt-10 grid gap-x-8 gap-y-8 lg:grid-cols-3">
           {LAYERS.map(([layer, name, body]) => (
@@ -259,7 +264,7 @@ export default function Investors() {
       </Section>
 
       <Section id="products" tone="tone" eyebrow="Intelligent tools" title="One system designed. One loop proven first."
-        lead="The seed round proves the core loop: sell on GumaKart, get paid through GumaPay, deliver with BayanGo. The add-on tools keep the business growing once the loop works.">
+        lead="The pre-seed round proves the core loop: sell on GumaKart, get paid through GumaPay, deliver with BayanGo. The add-on tools keep the business growing once the loop works.">
         <div id="gtm" className="mt-12 scroll-mt-48">
           <h3 className="font-spartan font-bold text-[1.375rem] text-night">Go-to-market: land, then expand</h3>
           <p className="mt-2 text-slate2 max-w-[70ch]">GumaKart leads every merchant rollout as the daily workspace. Modules roll out inside GumaKart, starting in Central Luzon and then across the Philippines and Southeast Asia, so each new capability can earn more from merchants already on the platform. The first three phases make up the core loop.</p>
@@ -393,14 +398,14 @@ export default function Investors() {
             </dl>
           </div>
           <div className="lg:col-span-5 rounded-[24px] bg-white p-6 sm:p-8 flex flex-col justify-between gap-6">
-            <p className="t-lead font-semibold">The seed round funds the core team: engineering, merchant operations and partnerships.</p>
+            <p className="t-lead font-semibold">The pre-seed round funds the first two hires: a senior engineer for the AI closer and payments, and a growth lead for pilot sellers and referrals.</p>
             <SecondaryLink to="/about">Read the founder story</SecondaryLink>
           </div>
         </div>
       </Section>
 
-      <Section id="milestones" eyebrow="Seed round" title="The seed round, and what it is for."
-        lead="Guma One is preparing a seed round to onboard merchants across Central Luzon and Metro Manila, deepen the payment and delivery integrations and build the core engineering team. The amount, instrument and terms are shared one to one with qualified investors, not published here.">
+      <Section id="milestones" eyebrow="Pre-seed round" title="The pre-seed round, and what it is for."
+        lead="Guma One is preparing a pre-seed round to prove GumaKart's loop with pilot sellers, open the paid plan and reach 1,000 active merchants in 12 to 14 months, starting in Central Luzon. The amount, instrument and terms are shared one to one with qualified investors, not published here.">
         <ol className="mt-12 grid md:grid-cols-3 gap-4">
           {MILESTONES.map(([t, b]) => (
             <li key={t} className="rounded-[24px] bg-tone p-6">
@@ -425,7 +430,7 @@ export default function Investors() {
           </ul>
         </div>
         <div className="mt-4 rounded-[24px] bg-night p-6 sm:p-8 text-white">
-          <p className="t-lead font-semibold">18-month targets</p>
+          <p className="t-lead font-semibold">Pre-seed targets</p>
           <dl className="mt-5 grid gap-5 md:grid-cols-3">
             {TARGETS.map(([n, t]) => (
               <div key={t}>

@@ -267,7 +267,7 @@ function Focus() {
       tone="tone"
       eyebrow="The focus"
       title="One system designed. One loop proven first."
-      lead="Liza's loop comes first: she sells on GumaKart, gets paid through GumaPay, and BayanGo delivers. The seed round proves that loop with paying merchants before anything else. The other six tools are add-ons that keep the business growing and automate more of the work, adopted once the loop is working."
+      lead="Liza's loop comes first: she sells on GumaKart, gets paid through GumaPay, and BayanGo delivers. The pre-seed round proves that loop with paying merchants before anything else. The other six tools are add-ons that keep the business growing and automate more of the work, adopted once the loop is working."
     >
       <div className="mt-12 rounded-[24px] bg-white p-4 sm:p-6">
         <p className="font-spartan font-bold text-night">The core loop</p>
@@ -295,7 +295,7 @@ function Focus() {
       </div>
 
       <div className="mt-4 rounded-[24px] bg-night p-6 sm:p-8 text-white">
-        <p className="t-lead font-semibold">What the seed round proves</p>
+        <p className="t-lead font-semibold">What the pre-seed round proves</p>
         <dl className="mt-5 grid gap-5 md:grid-cols-3">
           {SEED_PROVES.map(([k, v]) => (
             <div key={k}>
@@ -380,7 +380,7 @@ function Founder() {
               ["Company", `${COMPANY.legalName}, operating as ${COMPANY.brand}`],
               ["Base", COMPANY.base],
               ["First market", `Philippine MSMEs, starting in ${COMPANY.beachhead}`],
-              ["Stage", "Preparing a seed round"],
+              ["Stage", "Preparing a pre-seed round"],
             ].map(([k, val]) => (
               <div key={k} className="grid grid-cols-[7.5rem_1fr] gap-3">
                 <dt className="text-slate2">{k}</dt>

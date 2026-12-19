@@ -6,7 +6,7 @@
   app), every feature carries a status, and only claims GUMA can back. Money moves only through licensed
   partners; GUMA does not hold customer funds.
 
-  status: "live" | "mvp" | "coming". Planned paid add-ons (built after the seed round) are "coming".
+  status: "live" | "mvp" | "coming". Planned paid add-ons (built after the pre-seed round) are "coming".
 */
 
 export const FEATURE_STATUS = {

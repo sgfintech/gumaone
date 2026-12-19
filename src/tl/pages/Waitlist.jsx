@@ -198,7 +198,7 @@ export default function Waitlist() {
               <h2 className="t-head max-w-[16ch]">Suportahan ang {p.name} bago pa ito lumabas.</h2>
               <p className="mt-6 t-lead text-haze max-w-[48ch]">{w.investor}</p>
               <p className="mt-5 text-haze max-w-[52ch]">
-                Kasama ang {p.name} sa mga binuo ng seed round. Inihahanda na ang round ngayon, at ang mga investor na unang kausap namin ang nakakakita ng plano habang puwede pa silang makapagpayo.
+                Kasama ang {p.name} sa mga binuo ng pre-seed round. Inihahanda na ang round ngayon, at ang mga investor na unang kausap namin ang nakakakita ng plano habang puwede pa silang makapagpayo.
               </p>
             </div>
             <div className="lg:col-span-5 flex flex-wrap items-center gap-x-8 gap-y-4 lg:justify-end">

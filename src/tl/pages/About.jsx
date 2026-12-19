@@ -142,7 +142,7 @@ export default function About() {
             </li>
           ))}
         </ul>
-        <p className="mt-6 t-small text-slate2 max-w-[70ch]">Binubuo muna ang bawat tool para tumayo nang mag-isa; ang mga koneksyon sa pagitan nila ay naka-plano at iyon ang pinopondohan ng seed round.</p>
+        <p className="mt-6 t-small text-slate2 max-w-[70ch]">Binubuo muna ang bawat tool para tumayo nang mag-isa; ang mga koneksyon sa pagitan nila ay naka-plano at iyon ang pinopondohan ng pre-seed round.</p>
       </Section>
 
       <Section eyebrow="Founder" title="Kilalanin ang founder.">

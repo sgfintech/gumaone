@@ -95,7 +95,7 @@ export default function EcosystemFlow({ showStage = true, showArt = false }) {
         </div>
       </div>
       <p className="mt-4 t-small text-slate2 max-w-[70ch]">
-        <span className="font-semibold text-night">Status of the connections:</span> each tool is being built to stand on its own first. The links between them (one account, one customer record, orders passing from one tool to the next) are planned and are what the seed round funds. They do not exist yet.
+        <span className="font-semibold text-night">Status of the connections:</span> each tool is being built to stand on its own first. The links between them (one account, one customer record, orders passing from one tool to the next) are planned and are what the pre-seed round funds. They do not exist yet.
       </p>
     </div>
   );

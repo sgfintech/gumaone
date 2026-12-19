@@ -142,7 +142,7 @@ export default function About() {
             </li>
           ))}
         </ul>
-        <p className="mt-6 t-small text-slate2 max-w-[70ch]">Each tool is being built to stand on its own first; the connections between them are planned and are what the seed round funds.</p>
+        <p className="mt-6 t-small text-slate2 max-w-[70ch]">Each tool is being built to stand on its own first; the connections between them are planned and are what the pre-seed round funds.</p>
       </Section>
 
       <Section eyebrow="Founder" title="Meet the founder.">

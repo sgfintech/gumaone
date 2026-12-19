@@ -201,7 +201,7 @@ const JOBS = {
   printair: "Mag-restock ng supplies", aistudio: "Mag-market", gumachat: "Ibalik sila", gumapulse: "I-match ang supply at demand",
 };
 /*
-  The core loop the seed round proves first (founder's decision, 11 Dec 2026): sell, get paid, deliver.
+  The core loop the pre-seed round proves first (founder's decision, 11 Dec 2026): sell, get paid, deliver.
   The other six tools are add-ons that keep the business growing, adopted once the loop works.
 */
 export const CORE_LOOP = ["gumakart", "gumapay", "bayango"];
@@ -214,7 +214,7 @@ export const HOUSEHOLD_APPS = REGISTER.filter((p) => p.key === "kuyaeddie");
 
 export const productByKey = Object.fromEntries([...PRODUCTS, ...HOUSEHOLD_APPS].map((p) => [p.key, p]));
 
-/* What exists today versus what the seed round is for. Used on /investors and the homepage. */
+/* What exists today versus what the pre-seed round is for. Used on /investors and the homepage. */
 export const STATUS_TODAY = {
   built: [
     "Live at puwedeng gamitin ng publiko ang GumaKart, PrintAir, BayanGo at GumaAds, gayundin ang Kuya Eddie, ang household app na itinayo sa GUMA OS. Ginagawa pa ang payments sa licensed gateway at ang business registration.",
